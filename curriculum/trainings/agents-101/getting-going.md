@@ -76,8 +76,8 @@ Your rules file already carries what you learned into the next session. Module 2
 
 <!-- maintainer -->
 
-**Quality:** compendium-audited 2026-11-26 (writing@cf4fd816 story@78d17fc9 technical@78d17fc9 behavior@78d17fc9 pedagogy@78d17fc9 strategy@78d17fc9 slides@cf4fd816)
-- judges @cf4fd816: writing PASS (2 findings see instances/agents-101--module--getting-going.writing.json), story PASS, technical PASS (verify-refuted), behavior PASS, pedagogy PASS, strategy PASS, slides PASS
+**Quality:** compendium-audited 2026-11-28 (writing@de9af47 story@78d17fc9 technical@78d17fc9 behavior@de9af47 pedagogy@78d17fc9 strategy@78d17fc9 slides@de9af47)
+- judges @de9af47: writing PASS (5 findings see instances/agents-101--module--getting-going.writing.json), story PASS, technical PASS (verify-refuted), behavior PASS, pedagogy PASS, strategy PASS, slides PASS
 - cross_module @12bf0d81: PASS — set=[prework,getting-going,building-agent-systems,multi-agent-systems,security,output-quality,evaluations,personal-to-team,agents-building-agents]
 - cross_module @42b9610a: PASS — set=[prework,getting-going,building-agent-systems,multi-agent-systems,security,output-quality,evaluations,agents-building-agents-solo]; 7 pairs, 0 blocking; see instances/agents-101--module-set--agents-101-open-edition.cross_module.json
 

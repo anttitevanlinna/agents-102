@@ -3390,6 +3390,8 @@ body.theory-handbook .curriculum-footer a {
 <h2 id="ask-plan-mode-what-changed">Ask plan mode what changed</h2>
 <p>Enter plan mode, then put the question to your own session:</p>
 <p><strong>Prompt</strong> <em>(Claude Code)</em> ⟦M:plan⟧</p>
+<!--prompt-key when-a-plan-is-good-1-->
+
 <pre><code>How did your behaviour change now that we are in plan mode? Did your base prompt change, or what?
 </code></pre>
 <h2 id="five-things-a-good-plan-has">Five things a good plan has</h2>
@@ -3557,6 +3559,8 @@ body.theory-handbook .curriculum-footer a {
 <p>Variations of the rule and context management prompts you have run work on every type of context engineering file: CLAUDE files, skills, rule files, and whatever you have rolled yourself. Moving material between them is also something you ask Claude to do.</p>
 <p>This one runs on the screen; you can run this too on your files.</p>
 <p><strong>Prompt</strong> <em>(Claude Code)</em></p>
+<!--prompt-key ae101-m2-name-what-moves-->
+
 <pre><code>Check out ./CLAUDE.local.md and the repository ./CLAUDE.md. If any parts appear that would be better moved into a skill, name the parts. Or none, if nothing appears that way.
 </code></pre>
 <p>Optional, before your rules files grow: <a href="#supplementary-the-context-ceiling" target="_blank" rel="noopener">The context ceiling and token efficiency</a> on what an overloaded rules file does to quality, and where the rules go instead.</p>
@@ -3899,14 +3903,20 @@ body.theory-handbook .curriculum-footer a {
 <h2 id="see-the-loop-in-your-live-session">See the loop in your live session</h2>
 <p>Ask for the loop as a diagram.</p>
 <p><strong>Prompt</strong> <em>(Claude Code)</em></p>
+<!--prompt-key ae101-agent-loop-ascii-->
+
 <pre><code>Draw the agent loop as an ASCII diagram. Name the harness, the LLM, the tool-call step, and how tool results feed back to the LLM.
 </code></pre>
 <p>Ask what tools this session is carrying.</p>
 <p><strong>Prompt</strong> <em>(Claude Code)</em></p>
+<!--prompt-key ae101-agent-loop-tools-list-->
+
 <pre><code>List the tools you have available in this session. One line each.
 </code></pre>
 <p>Ask how the agent knows what tools it can call.</p>
 <p><strong>Prompt</strong> <em>(Claude Code)</em></p>
+<!--prompt-key ae101-agent-loop-tool-injection-->
+
 <pre><code>Explain how you know what tools you can call in this session.
 
 Then explain how MCP-connector tools get injected into the same set.
@@ -4050,6 +4060,8 @@ Last, tell me whether any of them are deferred until you need them, and what tha
 <p><strong>Must happen goes in a hook</strong>; recommended stays in a prompt. Anything that breaks the work if it skips belongs in a hook: a verifier, a pre-commit guard, a session-start context loader. Anything taste-shaped stays in a prompt.</p>
 <p>A verifier against one failure is one hook. The same primitive covers everything else that must happen every time.</p>
 <p><strong>Prompt</strong> <em>(Claude Code)</em></p>
+<!--prompt-key what-packaging-is-1-->
+
 <pre><code>Name the top five hooks you see people actually using with Claude Code, beyond formatting and linting.
 
 Cross-reference each with this repo: the event it fires on, and the specific file, convention, or failure mode here it would catch. If one doesn&#39;t apply to this repo, say so.
@@ -4790,6 +4802,8 @@ No preamble. List them.
 <h2 id="the-handoff-prompt-that-grows-your-kit">The handoff prompt that grows your kit</h2>
 <p>The shapes you drew are still in the session. Ask the agent to write you a handoff prompt to run later: one skill, with its checks.</p>
 <p><strong>Prompt</strong> <em>(Claude Code, same session, at the close after the stack scan)</em></p>
+<!--prompt-key agents-that-build-agents-handoff-->
+
 <pre><code>This session we drew the recurring shapes in my work. The shapes are in your context right now.
 
 Write me a handoff prompt I can save and run in a fresh session later. It does three things, in order.
@@ -5557,7 +5571,30 @@ SOFTWARE.
             text = injectAnchorSentinels(text, entry.anchors);
         }
         var fence = '```\n' + text + '\n```';
-        return label + '\n\n' + fence;
+        return label + '\n\n' + keyComment(entry && entry.key) + calloutComment(entry && entry.callouts) + fence;
+    }
+
+    // The prompt's registry key rides with its block as one HTML comment, the
+    // same way callouts do, so a page script can give the block a stable
+    // address (#p-<key>) that an agent can link back to from the prompt file
+    // it was given. Nothing lands in the text a learner copies.
+    function keyComment(key) {
+        if (!key || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(key))) return '';
+        return '<!--prompt-key ' + key + '-->\n\n';
+    }
+
+    // Callouts (`callouts:` in a prompt's frontmatter: `at` = the first words
+    // of a part of the prompt, `say` = why that part is there) ride between
+    // the label and the fence as one HTML comment. marked passes it through,
+    // decoratePrompts steps over it (it reads nextElementSibling), a page
+    // script that shows callouts reads it (prompt-short.js in the Agents 101
+    // self-study shell), and nothing lands in the text a learner copies.
+    function calloutComment(callouts) {
+        if (!callouts || !callouts.length) return '';
+        var list = callouts.filter(function (c) { return c && c.at && c.say; })
+            .map(function (c) { return { at: String(c.at), say: String(c.say) }; });
+        if (!list.length) return '';
+        return '<!--prompt-callouts ' + JSON.stringify(list).replace(/--/g, '\\u002d\\u002d').replace(/>/g, '\\u003e') + '-->\n\n';
     }
 
     // Replace every `{{runtime-map:<module-slug>}}` line with that module's
@@ -5695,8 +5732,14 @@ SOFTWARE.
         var btn = document.createElement('button');
         btn.className = host ? 'copy-btn copy-btn--in-header' : 'copy-btn';
         btn.type = 'button';
-        btn.setAttribute('aria-label', 'Copy to clipboard');
-        btn.textContent = 'Copy';
+        var options = pre.closest('[data-copy-label]');
+        // A page can name the button on its prompt boxes ("Copy prompt") with
+        // data-prompt-copy-label on <body>; plain code blocks keep "Copy".
+        var promptLabel = host && document.body && document.body.getAttribute('data-prompt-copy-label');
+        var label = options ? options.dataset.copyLabel : (promptLabel || 'Copy');
+        var status = options && options.querySelector('[data-copy-status]');
+        btn.setAttribute('aria-label', options ? label : 'Copy to clipboard');
+        btn.textContent = label;
         btn.addEventListener('click', function (ev) {
             ev.preventDefault();
             var code = pre.querySelector('code') || pre;
@@ -5715,8 +5758,9 @@ SOFTWARE.
             var done = function () {
                 btn.textContent = 'Copied';
                 btn.classList.add('copy-btn--copied');
+                if (status) status.textContent = status.dataset.copyMessage;
                 setTimeout(function () {
-                    btn.textContent = 'Copy';
+                    btn.textContent = label;
                     btn.classList.remove('copy-btn--copied');
                 }, 1400);
             };
@@ -5764,8 +5808,14 @@ SOFTWARE.
                 ta.style.opacity = '0';
                 document.body.appendChild(ta);
                 ta.select();
-                try { document.execCommand('copy'); done(); }
-                catch (e) { btn.textContent = 'Copy failed'; setTimeout(function () { btn.textContent = 'Copy'; }, 1400); }
+                try {
+                    if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+                    done();
+                } catch (e) {
+                    btn.textContent = 'Copy failed';
+                    if (status) status.textContent = 'Select the request and copy it to continue.';
+                    setTimeout(function () { btn.textContent = label; }, 1400);
+                }
                 document.body.removeChild(ta);
             }
         });

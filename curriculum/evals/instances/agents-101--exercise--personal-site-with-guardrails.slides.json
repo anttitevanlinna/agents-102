@@ -1,262 +1,256 @@
 {
- "class": "slides",
- "file": "curriculum/exercises/personal-site-with-guardrails.md",
- "training": "agents-101",
- "verdict": "PASS",
- "body_sha": "e5e203816e0a6c898a23106e2101586ca375efe7c3268ee70c5665d3b485a1b9",
- "shape_hash": "ee0c88a2fb4d0bce",
- "chunk_map": [
-  {
-   "index": 0,
-   "heading": "Exercise: Paint by agent with guardrails",
-   "lines": "1-8"
-  },
-  {
-   "index": 1,
-   "heading": "Phase 1: The boring baseline",
-   "lines": "9-20"
-  },
-  {
-   "index": 2,
-   "heading": "Phase 2: Apply a framework you know",
-   "lines": "21-26"
-  },
-  {
-   "index": 3,
-   "heading": "Name the framework and tune it",
-   "lines": "27-32"
-  },
-  {
-   "index": 4,
-   "heading": "Keep yourself the protagonist, then run the beats",
-   "lines": "33-40"
-  },
-  {
-   "index": 5,
-   "heading": "Phase 3: Strengths",
-   "lines": "41-48"
-  },
-  {
-   "index": 6,
-   "heading": "Phase 4: Anti-branding, the mirror",
-   "lines": "49-56"
-  },
-  {
-   "index": 7,
-   "heading": "List what you hate, then invert it",
-   "lines": "57-62"
-  },
-  {
-   "index": 8,
-   "heading": "Phase 5: Look back",
-   "lines": "63-74"
-  },
-  {
-   "index": 9,
-   "heading": "Phase 6: Free iteration",
-   "lines": "75-82"
-  },
-  {
-   "index": 10,
-   "heading": "Phase 7: Close, package what you learned",
-   "lines": "83-92"
-  },
-  {
-   "index": 11,
-   "heading": "See the mechanism repeat in every phase",
-   "lines": "93-98"
-  },
-  {
-   "index": 12,
-   "heading": "Take the context move past this site",
-   "lines": "99-106"
+  "class": "slides",
+  "file": "curriculum/exercises/personal-site-with-guardrails.md",
+  "training": "agents-101",
+  "verdict": "REVISE",
+  "body_sha": "6443c40e82627a0301fa815234aeeb6e5bea541a353edca326c65bd99aaf64f2",
+  "shape_hash": "b4a2e3ca169ad937",
+  "chunk_map": [
+    {
+      "index": 0,
+      "heading": "Exercise: Paint by agent with guardrails",
+      "lines": "1-8"
+    },
+    {
+      "index": 1,
+      "heading": "Phase 1: The boring baseline",
+      "lines": "9-20"
+    },
+    {
+      "index": 2,
+      "heading": "Phase 2: Anti-branding, the mirror",
+      "lines": "21-26"
+    },
+    {
+      "index": 3,
+      "heading": "List what you hate, then invert it",
+      "lines": "27-32"
+    },
+    {
+      "index": 4,
+      "heading": "Phase 3: Say who the site is for",
+      "lines": "33-40"
+    },
+    {
+      "index": 5,
+      "heading": "Finish Godin's line with what you believe",
+      "lines": "41-46"
+    },
+    {
+      "index": 6,
+      "heading": "Phase 4: Strengths",
+      "lines": "47-54"
+    },
+    {
+      "index": 7,
+      "heading": "Phase 5: Look back",
+      "lines": "55-66"
+    },
+    {
+      "index": 8,
+      "heading": "Phase 6: Free iteration",
+      "lines": "67-74"
+    },
+    {
+      "index": 9,
+      "heading": "Phase 7: Close, package what you learned",
+      "lines": "75-84"
+    },
+    {
+      "index": 10,
+      "heading": "See the mechanism repeat in every phase",
+      "lines": "85-90"
+    },
+    {
+      "index": 11,
+      "heading": "Take the context move past this site",
+      "lines": "91-98"
+    }
+  ],
+  "rules_evaluated": [
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 1,
+      "rule_lead": "Referent resolution under a sequential deck read.",
+      "verdict": "REVISE",
+      "evidence": "chunk 1 \"Phase 1: The boring baseline\": line 19: \"The copy stays for the look back.\" \"the look back\" is named only at line 55 (chunk 7, Phase 5), a forward reference never named up to this point; rule 1 counts forward references as never named. Harm: a reader on slide 1 meets a definite term nothing has introduced. Other pronouns resolve in-chunk (line 51 \"They\" = strengths; line 83 \"this file\" = the rules file the slide prompt names). Line 97 \"Recipe 1\" is the series label the sibling exercises close with, adjacent to the Cookbook link.",
+      "fix_hint": "Line 19: replace 'the look back' with a pointer that resolves, e.g. 'The copy stays for the comparison in Phase 5.'",
+      "blocking": true,
+      "chunks_flagged": [
+        1
+      ]
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 2,
+      "rule_lead": "Cross-file and positional callbacks.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 97 \"the Cookbook for Agent System Design\" names its target by title. No \"the opening lecture\" or by-position file pointers; grep of body for lecture/earlier module pointers finds none.",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 3,
+      "rule_lead": "Every backward reference points at a beat that exists.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 63 \"The Debrief starts from that file\" names a canonical module section, and line 19 \"first-site\" copy is created in the Phase 1 prompt. Every \"the X you did\" resolves to an in-file phase (look-back.html built at Phase 5, line 59).",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 4,
+      "rule_lead": "Live-demo beats survive a text read.",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": [],
+      "na_reason": "no guess-before-reveal demo beat in the body"
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 5,
+      "rule_lead": "No orphan slides.",
+      "verdict": "PASS",
+      "evidence": "Smallest chunk: chunk 6 \"Phase 4: Strengths\" line 51 \"List 3-5 strengths, one line each. They set what the site claims about you.\" plus a prompt: self-carrying.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 6,
+      "rule_lead": "Header self-carries at projection distance.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 25 header \"Phase 2: Anti-branding, the mirror\" over the inversion framing; chunk body defines the mirror as inverting what you are against, so it is true. Line 41 \"Finish Godin's line with what you believe\" matches line 43.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 7,
+      "rule_lead": "LLM-cadence caps.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 25 \"Invert the easy thing. Define what you're for by inverting what you're against.\" is one claim and its restatement, not a not-X-not-Y triple. grep for \"Not .* Not\" and \"Every .* Every\" in body_numbered: none; no superlatives, no numbers with retraction.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 8,
+      "rule_lead": "Internal dialect never lands on a slide.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 87-95 \"What happened:\" and \"The point:\" are the architecture-mandated recap labels; \"session\" is ordinary engineering use. No compendium/firing/forcing function/beat in body (reading of body_numbered).",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 9,
+      "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
+      "verdict": "REVISE",
+      "evidence": "chunk 1 \"Phase 1: The boring baseline\": lines 13-15 three numbered steps each open with a whole bolded lead sentence (\"**Drop your LinkedIn text into the prompt below, after the colon. Send as one message.**\" is 17 words), the named monoculture shape rule 9 bans; no task-sizing or LO template mandates it. Harm: bold stops marking handles and the three bolds compete at projection distance. Sibling check: 9 of 59 exercises use this shape, so it is not house style.",
+      "fix_hint": "Unbold the sentences; bold a handle only, e.g. '**Select all** for the full page and copy.'",
+      "blocking": false,
+      "chunks_flagged": [
+        1
+      ]
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 10,
+      "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
+      "verdict": "PASS",
+      "evidence": "Exercise file with phase headings under the exercise wrapper; check-slide-size --file reports 11 slides, all counted in the composed deck. Not a phase-less prose section.",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 11,
+      "rule_lead": "Numbering — position is computed, content ordinals are linted.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-numbering.js --file curriculum/exercises/personal-site-with-guardrails.md -> \"OK — 1 files, Phase/Step numbering consistent.\" Phases 1-7 consecutive; line 95 \"Phase 1 and Phase 6\" resolve.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 12,
+      "rule_lead": "Page geometry dies at the cut; reading order survives.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-deixis.js --file ... --report -> only \"ok line 15 [prompt below] — same-slide paste block\". Grep body for above/below/see below otherwise: none.",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 13,
+      "rule_lead": "In-deck links work now; whether they EARN their place is open.",
+      "verdict": "PASS",
+      "evidence": "Only link is line 97 [Cookbook for Agent System Design](../trainings/...): names the document in the link text so the sentence works stripped; rule 13 is a review surface, no gate.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 14,
+      "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-size.js --file ... --report -> \"slides: 11 oversized: 0\"; largest \"Phase 3: Say who the site is for\" 83 words, \"Phase 1\" 67 words / 3 bullets; limits 210/6.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 15,
+      "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 25 \"Phase 2: Anti-branding, the mirror\" is a phase label; line 27 \"List what you hate, then invert it\", line 41 \"Finish Godin's line...\" and line 91 \"Take the context move past this site\" are imperatives. Exercise heading grammar holds; no unearned declaratives.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 16,
+      "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
+      "verdict": "PASS",
+      "evidence": "Closest: line 89 \"The more specific the context, the more the output is yours.\" states the recap payoff once, not a restated doctrine, and line 95 \"The LLM didn't get better between Phase 1 and Phase 6. The context did.\" is the exercise's own point line, not a kicker repeating a header.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 17,
+      "rule_lead": "A retitled slide re-earns its bullets against the new header.",
+      "verdict": "PASS",
+      "evidence": "Diff 42b9610a..HEAD retitled Phase 2/3/4 headings and rewrote bodies with them; read each header covered: line 33 \"Phase 3: Say who the site is for\" body (lines 37-39) answers it; line 41 body answers the Godin header; no inherited StoryBrand bullets remain (grep StoryBrand in body: 0).",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    }
+  ],
+  "suggestions": [],
+  "blocking_findings_count": 1,
+  "nonblocking_findings_count": 1,
+  "notes": "Maintainer block L121/L123 carries Antti 2026-11-28 note on whole-page repaint; no accept-note covers slide passages. Prefill parked 0 rows (shape changed); all 17 rows judged by this judge.",
+  "resolution": {
+    "settled": "refuted",
+    "at": "2026-11-28",
+    "note": "Both refuters killed every blocking finding, so the row stamps PASS:verify-refuted and this REVISE stays as the record. slides §1 Referent resolution under a sequential deck read line 19: scope: Refuted on harm, not on counting. The judge's facts are accurate; the finding fails as BLOCKING.\n\nWhat I verified:\n- `/home/user/agents-102/curriculum/exercises/personal-site-with-guardrails.md` line 19 reads \"The copy stays for the look back.\" It sits in chunk 1 (\"Phase 1: The boring baseline\", lines 9-20), above the `<!-- maintainer -->` cut at line 99 and outside any fence.\n- \"look back\" first appears at line 19; the next occurrence is the heading \"## Phase 5: Look back\" at line 55. The module file `curriculum/trainings/agents-101/getting-going.md` does not name it before the exercise include at line 28, and the opening lecture `context-is-king.md` has no occurrence.\n- `rule.js slides 1` at current wording does list \"Never named ... forward references included\".\n\nWhy it does not survive:\n\n1. The rule's forward-reference specimen is a different shape. Its example is \"before the three things get named\": a noun phrase with no content of its own, so the reader cannot tell what is meant until the later slide. \"The look back\" is an ordinary English noun phrase used in its ordinary sense, and it defines itself: the moment you look back at the first site. The same paragraph already states the purpose two sentences earlier (\"The first site shows how much the later context changes the output\"), the heading says \"baseline\", and the prompt on the same slide says \"keep a copy as `module-1/first-site.html`\". A reader on slide 1 understands why the copy is kept without having seen Phase 5.\n\n2. The blocking bar is not met. `curriculum/evals/judges/slides.md` line 62 defines blocking as \"the slide cannot be UNDERSTOOD OR TRUSTED as shown\". The claimed harm (\"meets a term that nothing has introduced\") restates the rule; it shows no comprehension failure. \"Look back\" is not a coined handle (unbolded, lower case), unlike the rule's own reuse examples (the loop, the verifier).\n\n3. Precedent in the same instance set points the same way. `agents-101--module--security.slides.json` (settled refuted 2026-11-26) killed a §1 forward-reference finding with accurate facts because the reader was \"not left with nothing to resolve\". `claude-basics--lecture--what-just-happened-cb.slides.json` passed a by-name pointer at the module's upcoming `## Debrief`. The judge here also passed line 63 \"The Debrief starts from that file\", which is equally a forward reference to a later slide, so its own reading is not applied consistently within the file.\n\n4. The sentence is the reason for the step in hand. It tells the student why the prompt keeps a copy that no later phase touches. `check_student_facing.md` §33 carries the maintainer's 2026-09-06 ruling that such a forward reference stays. That carve-out is scoped to §33 and does not exempt slides §1, but it shows the forward pointer itself is wanted, so the only live question is wording.\n\n5. The proposed fix is no better by the judge's own reading. \"The comparison in Phase 5\" is also a definite noun nothing has named and also points forward. \"Comparison\" appears nowhere else in the file, so the fix swaps the beat's real name (heading \"Look back\", file `look-back.html`) for a one-off synonym the reader must re-map on arrival, and it hard-codes a phase number in an exercise whose phases were reordered today (commit 1c27862).\n\nScope lens: (a) the rule does say forward references count, so the judge's citation is right on the letter; (b) no carve-out applies (not a session artifact, not arc-earned, not named by module signposting); (c) no dated accept-note covers line 19; (d) the line is curriculum body, not Claude-authored output; (e) the line is inside the governed region. The kill therefore rests entirely on harm and on the fix. Confidence is moderate, and the task's default for uncertainty is refuted. / harm: The judge's facts hold; the harm does not, and the proposed fix reproduces the defect it names.\n\n**Facts verified (all correct)**\n- Line 19 of `/home/user/agents-102/curriculum/exercises/personal-site-with-guardrails.md` reads \"The copy stays for the look back.\" It sits in chunk 1 (lines 9-20).\n- The first later naming is the heading `## Phase 5: Look back` at line 55. Nothing in chunk 0 or chunk 1 names it earlier.\n- The enclosing module file `curriculum/trainings/agents-101/getting-going.md` mentions \"look back\" only at lines 110-111, below its `<!-- maintainer -->` marker at line 77, so the module-signposting carve-out does not rescue it.\n- `git blame`: the sentence arrived in 1c27862 (2026-11-28), the same commit that added the `first-site.html` copy to prompt 1 and the `look-back.html` page to prompt 5. It is a deliberate pairing, not drift.\n\n**Harm lens, granting §1 applies**\n\n(a) Nobody in the room is worse off. \"The look back\" is a plain-English phrase, not a coined term. The sentence is a why-aside with no action hanging on it. A reader who half-registers it loses nothing, and Phase 5's heading pays it off under the same words.\n\n(b) The harm claim is the rule restated. \"A reader on slide 1 meets a term that nothing has introduced\" names no consequence: no mis-action, no wrong belief, no stalled step. §1's own examples are different in kind. \"How fast can it learn?\" has no system to bind to, and \"the three things\" withholds its content. Here the phrase describes itself.\n\n(d) The same paragraph already carries the meaning. Two sentences earlier, line 19 says \"The first site shows how much the later context changes the output.\" The prompt rendered on the same slide says \"keep a copy as `module-1/first-site.html`\". So the reader holds both what \"the copy\" is and why it is kept before reaching \"the look back\".\n\n(c) The fix costs more than the defect.\n- \"The copy stays for the comparison in Phase 5\" is still a forward reference to a later slide, which is exactly §1's \"pointing at a LATER slide\" example. \"The comparison\" is as un-named at slide 1 as \"the look back\". It is a no-op against the rule it is filed under.\n- It swaps the beat's real name for a descriptor plus an ordinal. `check_slides.md` §12 ranks \"name the thing\" as the best cure because a name resolves in both layouts; line 19 already does that.\n- It breaks a callback. \"Look back\" is the Phase 5 heading, the `module-1/look-back.html` filename, and the prompt-1 frontmatter note \"kept unchanged for the look back\". The reader arriving at Phase 5 recognises the words from Phase 1.\n- It hard-codes a phase number into prose in a file whose phases were reordered in this very commit.\n\n**Verdict**\nThis is a literal-rule hit with no room-level consequence and a fix that does not cure it. It is tidiness, not a blocking defect. If the maintainer ever wants the forward pointer gone, the honest cure is to cut the third sentence, not the proposed rewrite."
   }
- ],
- "rules_evaluated": [
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 1,
-   "rule_lead": "Referent resolution under a sequential deck read.",
-   "verdict": "PASS",
-   "evidence": "chunk 11 \"See the mechanism repeat in every phase\": line 97 \"your LinkedIn, the colleague-guide frame, strengths, the mirror-list and the site it wwrote last\" is closest: \"colleague-guide frame\" is a loose name for the Phase 2 StoryBrand colleague-help section (lines 25-35), recap of session artifacts, so it resolves against the session. Harm (unresolvable referent) absent.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 2,
-   "rule_lead": "Cross-file and positional callbacks.",
-   "verdict": "PASS",
-   "evidence": "line 105 \"[Cookbook for Agent System Design](...)\" names its target by title; no \"the opening lecture\" / \"earlier module\" positional pointer in body. Harm (callback aimed at a file by position) absent.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 3,
-   "rule_lead": "Every backward reference points at a beat that exists.",
-   "verdict": "PASS",
-   "evidence": "line 103 \"between Phase 1 and Phase 6\" resolve to chunks 1 and 9; line 97 \"the site it wrote last\" is a session artifact; line 105 \"Recipe 1\" names this exercise, not a missing beat. No \"the X you did/caught\" with a missing target.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 4,
-   "rule_lead": "Live-demo beats survive a text read.",
-   "verdict": "PASS",
-   "evidence": "line 67 \"Run this one. The debrief starts from the file it writes, and the agent waits for one answer from you.\" is closest to a muted-read cue; \"this one\" binds to the prompt on the same slide and the setup is verbed. No guess-before-reveal beat exists.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 5,
-   "rule_lead": "No orphan slides.",
-   "verdict": "PASS",
-   "evidence": "chunk 2 \"Phase 2: Apply a framework you know\" (lines 21-25) is thinnest; line 25 \"The site isn't there to sell. A colleague who visits it should think ...\" is a self-carrying claim, not a wait-state.",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 6,
-   "rule_lead": "Header self-carries at projection distance.",
-   "verdict": "PASS",
-   "evidence": "chunk 11 header line 93 \"See the mechanism repeat in every phase\" vs line 97 listing each phase's context: body supports header. chunk 6 header \"Phase 4: Anti-branding, the mirror\" is a label, gloss at line 53 \"inverting what you're against\"; not contradicted.",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 7,
-   "rule_lead": "LLM-cadence caps.",
-   "verdict": "PASS",
-   "evidence": "line 103 \"The LLM didn't get better between Phase 1 and Phase 6. The context did.\" is a two-part contrast, not \"Not X. Not Y. Z.\"; line 71 two parallel sentences, no triple; \"Not buying a service. Not booking a call.\" sits inside the Phase 2 prompt fence. No superlatives, no number+retraction.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 8,
-   "rule_lead": "Internal dialect never lands on a slide.",
-   "verdict": "PASS",
-   "evidence": "lines 29/33/39 \"beats\" = StoryBrand's own term and the prompt's, communicating not smuggling; grep -nE \"\\b(surface|compendium|forcing function|mood|firing)\\b\" on body_numbered: 0 hits (body view greps CLEAN).",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 9,
-   "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
-   "verdict": "REVISE",
-   "evidence": "chunk 1 \"Phase 1: The boring baseline\": lines 13-15 every step opens with a bolded whole sentence (\"**Open your own LinkedIn profile in your browser.**\", \"**Drop your LinkedIn text into the prompt below, after the colon. Send as one message.**\"), the named monoculture shape, not a task-sizing callout, LO list or menu. Also chunk 3 line 31 \"**Name the framework, tune it, have the agent run it.**\" (whole sentence, second bold after line 29) and chunk 6 line 55 same sentence bolded beside line 53 \"**Invert the easy thing.**\" (two bolds). Harm (bold diluted, no handle stands out) present.",
-   "fix_hint": "Bold handles only (**Select all**, **StoryBrand**); leave step sentences and the framework-move line plain.",
-   "blocking": false,
-   "chunks_flagged": [
-    1,
-    3,
-    6
-   ]
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 10,
-   "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-size.js --file ... → \"slides: 12 ... oversized: 0\"; grep -c \"^## \" body → 12 (lines 9,21,27,33,41,49,57,63,75,83,93,99). Exercise reaches the deck under .phase--exercise.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 11,
-   "rule_lead": "Numbering — position is computed, content ordinals are linted.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-numbering.js --file ... → \"OK — 1 files, Phase/Step numbering consistent.\" Headers Phase 1-7 consecutive; line 103 Phase 1/6 resolve.",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 12,
-   "rule_lead": "Page geometry dies at the cut; reading order survives.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-deixis.js --file ... → \"OK — 1 files, no page-geometry pointers across the slide cut.\" Line 15 \"the prompt below\" has its paste block in the same chunk.",
-   "fix_hint": null,
-   "blocking": true,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 13,
-   "rule_lead": "In-deck links work now; whether they EARN their place is open.",
-   "verdict": "PASS",
-   "evidence": "one in-body link line 105 names the document in link text (\"Cookbook for Agent System Design\"), sentence works stripped, no page-geometry location. Review surface, never a gate.",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 14,
-   "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-size.js --file ... → \"slides: 12 limits: 210 words / 6 bullets oversized: 0 ✓ every slide is within limits\".",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 15,
-   "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
-   "verdict": "PASS",
-   "evidence": "headings lines 9,21,41,49,63,75,83 are phase labels; 27 \"Name the framework and tune it\", 33 \"Keep yourself the protagonist, then run the beats\", 57 \"List what you hate, then invert it\" are imperatives; 93 \"See the mechanism repeat in every phase\" and 99 \"Take the context move past this site\" are the recap/point slides (line 99 imperative). Closest: 93 declarative-leaning but a label; no claim owed.",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 16,
-   "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
-   "verdict": "PASS",
-   "evidence": "line 55 \"**Name the framework, tune it, ask the agent to run it.**\" is closest to class (a) restatement of line 31; stays inside because on the Phase 4 slide it tells the student Phase 4 repeats the Phase 2 move (an instruction, not doctrine re-announced). Line 73 \"LLMs go easy on their own output...\" adds a move (over-flag).",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 17,
-   "rule_lead": "A retitled slide re-earns its bullets against the new header.",
-   "verdict": "PASS",
-   "evidence": "git diff cf4fd816..HEAD -- file | grep -E \"^[-+]##\" → 0 lines: diff touches body lines 53 and 59 (prose) and maintainer block only; no ## header changed, so no retitled slide.",
-   "fix_hint": null,
-   "blocking": false,
-   "chunks_flagged": []
-  }
- ],
- "suggestions": [
-  {
-   "rule": "check_slides.md §1",
-   "line": 97,
-   "now": "your LinkedIn, the colleague-guide frame, strengths, the mirror-list and the site it wrote last",
-   "proposed": "your LinkedIn, the tuned StoryBrand help section, strengths, the mirror-list and the site it wrote last"
-  }
- ],
- "blocking_findings_count": 0,
- "nonblocking_findings_count": 1,
- "notes": "Pin cf4fd816 diff-region: body changes only lines 53 and 59 (Adam Grant name removed, 'statistical-default' to 'generic'); header set unchanged. Accept-note found: only the Quality stamp (L109); no slide-specific accept-notes. Cross-class: maintainer View summary says 'six rounds', body has seven phases."
 }

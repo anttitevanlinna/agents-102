@@ -31,13 +31,11 @@ Keep that question in mind. Read the opening, Context is King, then do the exerc
 
 ## Debrief
 
-Five minutes. The agent reviews `module-1/personal-brand-generation.md` against the session and `module-1/context-trace.md`: what worked, what fell flat, what to keep, what to drop.
-
-Ask the agent to review your rules file.
+Five minutes. Ask the agent to run a retro on your rules file.
 
 {{prompt:a101-m1-debrief-rules-retro}}
 
-The agent updates the file and summarises the changes. Expect the generation rules to change a lot.
+Expect the rules to change a lot.
 
 ## Push back on what the retro missed
 
@@ -47,7 +45,7 @@ Each round the agent turns the work into sharper rules and drops what the work d
 
 ## Get a cold read
 
-**Then get a cold read.** Ask the agent to start a second, independent agent that sees only the site.
+**Then get a cold read.** The agent asks for your own picks first, then starts a second, independent agent that sees only the site.
 
 {{prompt:a101-m1-debrief-cold-critic}}
 
@@ -76,8 +74,8 @@ Your rules file already carries what you learned into the next session. Module 2
 
 <!-- maintainer -->
 
-**Quality:** compendium-audited 2026-11-26 (writing@cf4fd816 story@78d17fc9 technical@78d17fc9 behavior@78d17fc9 pedagogy@78d17fc9 strategy@78d17fc9 slides@cf4fd816)
-- judges @cf4fd816: writing PASS (2 findings see instances/agents-101--module--getting-going.writing.json), story PASS, technical PASS (verify-refuted), behavior PASS, pedagogy PASS, strategy PASS, slides PASS
+**Quality:** compendium-audited 2026-11-28 (writing@de9af47 story@78d17fc9 technical@78d17fc9 behavior@de9af47 pedagogy@78d17fc9 strategy@78d17fc9 slides@de9af47)
+- judges @de9af47: writing PASS (5 findings see instances/agents-101--module--getting-going.writing.json), story PASS, technical PASS (verify-refuted), behavior PASS, pedagogy PASS, strategy PASS, slides PASS
 - cross_module @12bf0d81: PASS — set=[prework,getting-going,building-agent-systems,multi-agent-systems,security,output-quality,evaluations,personal-to-team,agents-building-agents]
 - cross_module @42b9610a: PASS — set=[prework,getting-going,building-agent-systems,multi-agent-systems,security,output-quality,evaluations,agents-building-agents-solo]; 7 pairs, 0 blocking; see instances/agents-101--module-set--agents-101-open-edition.cross_module.json
 
@@ -88,6 +86,8 @@ Your rules file already carries what you learned into the next session. Module 2
 **Key Concepts minimal (2026-09-24, Antti-directed).** A glance list of handles, nothing born here: every law on it is earned in the lecture that follows the exercise, `context-is-king.md` and `what-just-happened.md`.
 
 **Story blend, M1 (2026-09-23).** § Start here carries no thesis line for the module: the demo runs, the exercise lands it, and `what-just-happened.md` names it at the close. Per `module-design/a101-story-proposals/blend.md` § Titles, M1. The Big Idea is the canonical section and holds the claim; do not restore a second statement of it above the lecture link.
+
+**Debrief lead-in is the ask, in the prompt's words (Antti 2026-12-02: "MUCH better").** One sentence before the retro prompt, and after it only the expectation. The page does not retell what the prompt says or what the reply will show.
 
 **Mood target:** Joyful creation — the student leaves with something recognizably theirs, not a technical warm-up.
 
@@ -107,6 +107,8 @@ Your rules file already carries what you learned into the next session. Module 2
 |---|---|---|---|
 | Module 1 working folder | `module-1/` | M1 exercise writes visible outputs | M1 Debrief only; M2 deliberately starts its wider system at the training root |
 | Module 1 personal site | `module-1/site.html` | M1 guardrailed generation exercise | M1 cold-critic read only |
+| Module 1 first site | `module-1/first-site.html` | M1 exercise Phase 1, a copy no later phase rewrites | M1 exercise Phase 5 look back only |
+| Module 1 look-back page | `module-1/look-back.html` | M1 exercise Phase 5 | The learner, before answering the Phase 5 question |
 | Module 1 generation rules | `module-1/personal-brand-generation.md` | M1 exercise close and Debrief rewrite | M1 retro only; it stays scoped to `module-1/` and is not an M2 input |
 
 **Plug Points (trainer):**

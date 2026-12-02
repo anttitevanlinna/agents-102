@@ -23,6 +23,28 @@ Append-only stream of editorial calls made on real curriculum text. **Newest at 
 
 ---
 
+## 2026-11-28 — Agents 101 Module 1: the site exercise made over, StoryBrand out
+
+Promoted from this work: help with what only the learner holds ends in an offer and a wait → `check_prompts.md §52`. Already firing: a prompt that names a part gets that part appended → `check_prompts.md §47`.
+
+### The reframe that replaced the fix
+
+The work started as a prompt fix: stop the agent adding a section on how the learner helps colleagues. Before any wording he stopped it: *"let's talk first. Can you see the real aim of the exercise?"* The aim was never a site with the right sections. The site is the canvas and the learner's context is the paint: each thing they give repaints the whole page, from generic to theirs. Then: *"the storybrand has been quite problematic often and I'm really considering pulling. I have done this with simple 'antibranding' and Seth Godin's 'this product is for those who believe X' prompt before."* And: *"The LLM is the paintbrush. The point is making the student creative."* StoryBrand makes the reader the hero, needs a section to hold it, and takes five answers about someone else before the page moves. When a prompt keeps needing fences (*"The page stays about me… Only this one section changes"*), ask whether the thing fenced in belongs in the exercise.
+
+### A line he asked for, and the survivor
+
+On the hook *"I believe:"* he commented: *"Add small instruction: 'Really help me cough out an a belief that is uniquely me'??? this might improve for many who can't say it right away"*, and then *"I think you may be still able to make this nicer for prompt flow"*. A help line set above the hook made the agent write the belief itself. The survivor makes the help a step of the prompt with an end:
+
+> First help me say X. My rough try is below. Push it until it is uniquely me: offer three sharper versions, built from my hate list and my profile, and wait for my answer.
+
+His *"uniquely me"* stayed. The hook became *"My rough try:"*, which lowers the bar he was worried about: half a sentence is enough to start.
+
+## 2026-11-28 — Agents 101 self-study: the way back from Cowork to the handbook
+
+### Counterweight: fewest words on the page lost to the learner driving through the agent
+
+Three ways back were shown, each as the learner sees it: a page button that remembers the copied prompt (built, two labels, nothing in Cowork), the learner telling Claude "Back to the handbook" (one Prework sentence plus a navigation rule in the course folder), and the longest prompts ending with a link. The recommendation was the button first, as the cheapest in words. Antti: *"option 2 is clearly the best"*. The phrase costs a sentence and a rule, and it keeps the learner in charge of the agent: they ask, the agent answers from the course folder. The button would have done the job silently, which is exactly what this course is not teaching. When word count and agency point different ways in Agents 101, agency wins. Promoted part (how the link is built): `check_platform_and_boundaries.md §53`.
+
 ## 2026-11-28 — Agents 101 prompts: fixes proposed from the full course run
 
 Nine fixes went to Antti on one page, each answering something an agent did in the run that the prompt did not mean. He approved two. Promoted: a fix removes the fault and adds nothing → `check_prompts.md §50`; the prompt makes the choice → `check_prompts.md §1`. The sentences stay here.

@@ -2,507 +2,17 @@
   "class": "writing",
   "file": "curriculum/exercises/personal-site-with-guardrails.md",
   "training": "agents-101",
-  "verdict": "REVISE",
-  "body_sha": "e5e203816e0a6c898a23106e2101586ca375efe7c3268ee70c5665d3b485a1b9",
-  "shape_hash": "ee0c88a2fb4d0bce",
+  "verdict": "PASS",
+  "body_sha": "6443c40e82627a0301fa815234aeeb6e5bea541a353edca326c65bd99aaf64f2",
+  "shape_hash": "b4a2e3ca169ad937",
   "rules_evaluated": [
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 1,
-      "rule_lead": "No placeholders inside fences.",
-      "verdict": "PASS",
-      "evidence": "Fences have no [BRACKETS] (grep '\\[|\\]' over prompts 1-6 empty). Open-hook prompts 1, 3, 4 end on a colon and the student holds the input more concretely than the agent.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 2,
-      "rule_lead": "Every prompt block: one-sentence action lead-in.",
-      "verdict": "REVISE",
-      "evidence": "67:'Run this one. The debrief starts from the file it writes, and the agent waits for one answer from you.' 'Run this one' is mechanical narration, and the sentence does not tell the student what the prompt does. Other prompts pass: prompt 2 under the command-verb header (2c), prompts 1/3/4 are dangling-colon fences whose lead-in names the drop-in (L15, L45, L59), prompt 6 L87 'Capture the move...'.",
-      "blocking": false,
-      "fix_hint": "'Ask the agent to compare your first site with the current one and trace three lines back to your context.'"
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 3,
-      "rule_lead": "Canonical shape — lead-in, label with destination, blank line, fence.",
-      "verdict": "PASS",
-      "evidence": "All six markers sit on their own line (L17, L37, L47, L61, L69, L89); registry expansion supplies '**Prompt** *(Claude Code)*'. No copy-prefix or closer.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 5,
-      "rule_lead": "Chain by back-reference + deterministic path, never invented alias.",
-      "verdict": "PASS",
-      "evidence": "Prompt 5 anchors on the earlier output ('the very first site you generated') and writes to deterministic `module-1/context-trace.md`; prompts 2-4 name `module-1/site.html`. Closest: the first site is overwritten on disk (L19) so it survives only in scrollback, which the warm session carries.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 6,
-      "rule_lead": "Chained-prompt isolation — don't leak downstream pipeline.",
-      "verdict": "PASS",
-      "evidence": "Prompt 3 closes 'Keep the StoryBrand-tuned help section from before'; prompt 4 'Keep the substance (...)'. Both look back; none tells the agent what comes next.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 7,
-      "rule_lead": "No session-resets mid-phase.",
-      "verdict": "PASS",
-      "evidence": "grep '/clear|new session|fresh session' in prompts 1-6: empty; every later prompt back-references the same session.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 9,
-      "rule_lead": "Markdown shout (`",
-      "verdict": "PASS",
-      "evidence": "grep '\\*' over fence bodies of prompts 1-6: empty. Prompt 2 uses capitals for COLLEAGUE-HELP SECTION, plain text not markdown.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 12,
-      "rule_lead": "Append-vs-integrate — name integration mode on regeneration with new context source.",
-      "verdict": "PASS",
-      "evidence": "Integration named every time: prompt 2 'not as a new bullet list', prompt 3 'not as a new bullet list', prompt 4 'Not as a new \"What I'm against\" section'.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 14,
-      "rule_lead": "Niceness tax — name the edge or pin the line on regeneration.",
-      "verdict": "PASS",
-      "evidence": "Edge pinned: 'Keep the edge; don't soften' in prompts 2, 3, 4 and 6.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 15,
-      "rule_lead": "Question-dump default — `in turn` too soft; two legal shapes.",
-      "verdict": "PASS",
-      "evidence": "Prompt 2 uses shape (a): 'Ask one beat, wait for my answer, then ask the next. Do not show me the remaining beats.' Prompt 5 asks a single question.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 16,
-      "rule_lead": "Overwrite anxiety — name overwrite default on regeneration.",
-      "verdict": "REVISE",
-      "evidence": "37/47/61: prompts 2, 3 and 4 say 'regenerate `module-1/site.html`' ('Then regenerate `module-1/site.html`.' in prompt 3) without 'overwrite'. The overwrite default is stated only in body L19, which the agent never reads (check_prompts §34).",
-      "blocking": false,
-      "fix_hint": "'regenerate and overwrite `module-1/site.html`' in prompts 2, 3 and 4 (gated prompt edit)."
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 18,
-      "rule_lead": "Self-critique register, not defense, when Claude interrogates own work.",
-      "verdict": "PASS",
-      "evidence": "Prompt 5 uses 'Find three specific claims... turned out to be generic, empty, or wrong'; no defend/justify verbs.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 20,
-      "rule_lead": "Grill before save — collaborative quality at artefact assembly.",
-      "verdict": "PASS",
-      "evidence": "Narrowed rule never gates. Prompt 5 already asks before save; prompt 6 builds the rules file with no grill line, and no run is cited showing a downstream re-run from it.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 23,
-      "rule_lead": "Artifact destinations are explicit subpaths, never naked filenames (Agents 101-specific).",
-      "verdict": "PASS",
-      "evidence": "All saves are module-N subpaths: module-1/site.html, module-1/context-trace.md, module-1/personal-brand-generation.md (module-1/ matches the a101-m1-debrief-* prompts, grep shows the same prefix).",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 24,
-      "rule_lead": "Don't restate session CWD inside prompt body.",
-      "verdict": "PASS",
-      "evidence": "No absolute paths or cd in fences; subpaths from session root.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 27,
-      "rule_lead": "Name consumer at write time — `Save it as <path>` requires downstream reader.",
-      "verdict": "PASS",
-      "evidence": "Consumers named: site.html is read by prompts 3-5; context-trace.md feeds the debrief (L67); personal-brand-generation.md is read by a future agent (L91).",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 28,
-      "rule_lead": "Strong-bold prompt label is exactly `",
-      "verdict": "PASS",
-      "evidence": "Labels come from the registry (frontmatter dest 'Claude Code'); no hand-written custom label in the body.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 29,
-      "rule_lead": "Normal work request before orchestration.",
-      "verdict": "PASS",
-      "evidence": "Prompt 1 is a natural work request ('Build me a personal HTML one-pager site from the LinkedIn profile below.'); protocol in prompt 2 is the lesson.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 31,
-      "rule_lead": "Prompts live in registry; module/exercise/lecture files reference by marker.",
-      "verdict": "PASS",
-      "evidence": "All six prompts are {{prompt:personal-site-with-guardrails-N}} markers, no inline '**Prompt**' blocks.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 34,
-      "rule_lead": "Disambiguation, anchors, and decision logic that bind Claude live INSIDE prompt fence.",
-      "verdict": "PASS",
-      "evidence": "Runtime logic inside fences: prompt 2 gate 'After the fifth answer, regenerate'; prompt 5 'Before you save, ask me ... wait'. Overwrite default missing from fences is filed under §16.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 35,
-      "rule_lead": "Repeated Q&A → premature re-edits. Separate iteration from persistence.",
-      "verdict": "PASS",
-      "evidence": "Prompt 2 opens a five-beat dialog but states the write gate ('After the fifth answer, regenerate `module-1/site.html`'); the loop is capped, so the counter-case applies and elements (b)(c)(e) are not owed.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 36,
-      "rule_lead": "Wide prompts split by logical move — paragraph breaks = cheapest scan-affordance.",
-      "verdict": "PASS",
-      "evidence": "Closest: prompt 6 first paragraph packs file, structure, source and edge into one paragraph (about 90 words). It is a sequential build and every sentence is full-stopped, so the condensed-in-a-fence carve-out holds; prompt 2 already splits by move.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 38,
-      "rule_lead": "Body lead-in mirrors prompt's opening phrasing.",
-      "verdict": "REVISE",
-      "evidence": "67:'Run this one. The debrief starts from the file it writes...' vs prompt 5 opening 'Look at the very first site you generated from just my LinkedIn profile'. No shared verb or noun phrase. Prompts 1-4 and 6 rhyme (L59 'things you hate' with 'list of things I hate'; L35 'colleague-help section' with prompt 2).",
-      "blocking": false,
-      "fix_hint": "Same replacement as the §2 finding: 'Ask the agent to compare your first site with the current one and trace three lines back to your context.'"
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 40,
-      "rule_lead": "Verify session boundary before deciding prompt's context-carrying.",
-      "verdict": "REVISE",
-      "evidence": "Prompt 5 fence: 'the colleague-guide frame, my strengths, the mirror-list' (also body L97). Phase 2 prompt called it the 'COLLEAGUE-HELP SECTION'; Phase 4 prompt says 'hate' and 'anti-branding'. Warm session, but the labels were never typed to the agent. Prompt 6 'visual-steal for chrome' has the same shape.",
-      "blocking": false,
-      "fix_hint": "Re-anchor to words in scrollback: 'my LinkedIn, the colleague-help section, my strengths, my hate list, or a call I made on a draft'; and 'a look borrowed from named sites' for prompt 6 (gated prompt edits)."
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 41,
-      "rule_lead": "Artifact-vs-STOP tail ordering — last imperative wins.",
-      "verdict": "PASS",
-      "evidence": "Prompt 5 ends 'write it in my words as the last line', so the artifact write is the last imperative; prompt 2 ends on 'regenerate'. No STOP after a write.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 44,
-      "rule_lead": "A leading-looking line can be a forcing function; prefer the simpler prompt.",
-      "verdict": "PASS",
-      "evidence": "Prompt 5 'Find three specific claims... generic, empty, or wrong' is a forcing line against the charitable default and the maintainer table keeps it; nothing here is tidied away.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 45,
-      "rule_lead": "Prompt paths match Builder scope.",
-      "verdict": "PASS",
-      "evidence": "Prompts use module-1/ prefix throughout. Rule text says M1 uses bare filenames, but a101-m1-debrief-* prompts also use module-1/ (grep), so the corpus convention contradicts §45 as written. Left as PASS and raised as a rule question in notes.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 46,
-      "rule_lead": "Output shape — trust Claude's defaults, don't pad.",
-      "verdict": "PASS",
-      "evidence": "Closest: prompt 6 'Structure it: what this is for, the core rule..., voice rules.' is a shape spec, kept because the transferable rules-file shape is the teaching moment. Prompts 1-5 end on destination without trailing specs.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_prompts.md",
-      "rule_index": 47,
-      "rule_lead": "\"Add X and regenerate\" is a trap.",
-      "verdict": "PASS",
-      "evidence": "Prompts 3 and 4 name integration ('letting them change what the page CLAIMS and how it sounds, not as a new bullet list'; 'Use the anti-branding as VOICE').",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 1,
-      "rule_lead": "Aspirational destination, never corrective gap.",
-      "verdict": "PASS",
-      "evidence": "Closest: L53 'Most people can list what drives them mad... but stall on what they're great at.' speaks of people in general and ends on the aspirational frame, no 'you're missing Y'. No tier phrasing (grep 'beginner|senior|at your scale' empty). No pre-prompt readiness gate.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 2,
-      "rule_lead": "Earn every technical term on first use.",
-      "verdict": "REVISE",
-      "evidence": "97:'your LinkedIn, the colleague-guide frame, strengths, the mirror-list and the site it wrote last'. 'colleague-guide frame' appears nowhere else in the body (L25-L39 say 'colleague-help section') and 'mirror-list' is a coinage for the hate list L59; both reach the student unearned inside the What happened callout.",
-      "blocking": false,
-      "fix_hint": "Use the labels the phases used: 'your LinkedIn, the colleague-help section, your strengths, your hate list and the site it wrote last'."
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 3,
-      "rule_lead": "Business-audience word ban (Agents 101 default).",
-      "verdict": "PASS",
-      "evidence": "No jargon-ban hits: 'statistical-default' is gone from L59 ('generic you'). Closest SVP-flinch word: 'LLM' L31/L73/L81/L103, not on curriculum/evals/lints/jargon-ban.md (grep empty).",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 4,
-      "rule_lead": "Memory vs context — use deliberately.",
-      "verdict": "PASS",
-      "evidence": "Memory/context use: L7 'Change the context' and L103 'The context did' refer to ambient session input; L87-L91 treat the rules file as the persistent artifact. No 'context compounds' blur.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 5,
-      "rule_lead": "Golden path only in body — THIS RULE HAS AN EXCEPTION; read to the boundary before cutting anything.",
-      "verdict": "PASS",
-      "evidence": "Closest: L73 'If picks come back soft, ask the agent to over-flag with no charity.' is a plausible failure with a non-obvious rescue, kept in body per the rule's boundary. Nothing routed below the fence that a student needs.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 6,
-      "rule_lead": "Trust Claude's defaults for structure.",
-      "verdict": "PASS",
-      "evidence": "Prompts end on destination (module-1/site.html, context-trace.md, personal-brand-generation.md) and do not over-specify output shape. Closest: prompt 6 'Structure it:' list, judged under check_prompts §46.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 8,
-      "rule_lead": "Don't smuggle another module's voice.",
-      "verdict": "PASS",
-      "evidence": "M1 mood is creation/joy. Closest borrowed voice: L91 inspection step reads as a verification beat; it is brief and in service of the rules file, not M5 long-run voice.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 9,
-      "rule_lead": "Don't ask student to manually diff or spot-check Claude's output as error-catching.",
-      "verdict": "PASS",
-      "evidence": "Closest: L91 'read the first two or three rules... Push back on anything that doesn't match what you did.' has object (the rules file) and tell (mismatch with what you did), and the student is authority on what they did. The how-to-open fault on the same line is filed once under §40(b).",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 11,
-      "rule_lead": "No \"What research says\" callout boxes",
-      "verdict": "N/A",
-      "evidence": null,
-      "blocking": false,
-      "na_reason": "no research callout boxes"
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 12,
-      "rule_lead": "Student moves stay in conversation with agent.",
-      "verdict": "PASS",
-      "evidence": "Closest: L91 'Open `module-1/personal-brand-generation.md` and read' sends the student out of the conversation. Same defect and same fix as the §40(b) finding; filed once there so one edit covers both.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 14,
-      "rule_lead": "No em-dashes. Simple sentences.",
-      "verdict": "PASS",
-      "evidence": "grep for em-dash in body: 0 (view em_dash CLEAN, planted proof true). Sentences are short; longest L35 splits on full stops.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 17,
-      "rule_lead": "Section headers use command verbs when section is about doing something.",
-      "verdict": "REVISE",
-      "evidence": "9:'## Phase 1: The boring baseline' ; 41:'## Phase 3: Strengths' ; 49:'## Phase 4: Anti-branding, the mirror' ; 75:'## Phase 6: Free iteration'. Student acts in each (paste, list, list, iterate) yet the headers are noun phrases; Phases 2, 5, 7 already lead with a verb.",
-      "blocking": false,
-      "fix_hint": "Verb-lead them: 'Phase 1: Paste your LinkedIn', 'Phase 3: List your strengths', 'Phase 4: Invert what you hate', 'Phase 6: Iterate until it is you'."
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 18,
-      "rule_lead": "Inline links use target's title, never filename.",
-      "verdict": "REVISE",
-      "evidence": "103:'The LLM didn't get better between Phase 1 and Phase 6.' Phase N is a positional coordinate; inserting a phase repoints it. Link text L105 uses the target's title (passes).",
-      "blocking": false,
-      "fix_hint": "Refer by what the phases are: 'between your first site and your last.'"
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 21,
-      "rule_lead": "LLM-vs-agent-vs-Claude vocabulary discipline.",
-      "verdict": "PASS",
-      "evidence": "Split holds: L31/L81/L103 'The LLM knows...' (knowledge/thinking), L39/L67/L97 'the agent' (acting), no bare 'Claude' (count 0 vs agent 7). Closest: L73 'LLMs go easy on their own output' is thinking-register so LLM is right.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": "21b",
-      "rule_lead": "Session / task / run split (all trainings).",
-      "verdict": "PASS",
-      "evidence": "grep 'noun-run' shapes: body uses 'session' L5/L97 and verb 'run' L31/L67 only; no 'the run' for the agent sitting.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 22,
-      "rule_lead": "No time-of-day anchors in body prose.",
-      "verdict": "PASS",
-      "evidence": "grep tomorrow|overnight|this morning|tonight|yesterday|last night over body: empty. L7 'next session' is session-relative.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 23,
-      "rule_lead": "Reflection beats stay invisible in flow.",
-      "verdict": "PASS",
-      "evidence": "Closest: L63 '## Phase 5: Look back' names the action plainly (compare against the first site) and carries no wellness prefix; grep 'sit with|let it land|take a moment|Step back|pause' empty.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 24,
-      "rule_lead": "No meta-ask when student has already decided.",
-      "verdict": "PASS",
-      "evidence": "Prompt 5 asks for 'what I gave you that changed the page most', which the student has not already written down; prompt 2 elicits beats the student has not stated. No student-decided item is re-asked.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 25,
-      "rule_lead": "`.md` is default file type for student artifacts across curriculum.",
-      "verdict": "PASS",
-      "evidence": "Artifacts: site.html (native html), context-trace.md, personal-brand-generation.md. No .txt or .docx.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 26,
-      "rule_lead": "Cut NVA: true but not moving student forward.",
-      "verdict": "PASS",
-      "evidence": "Closest: L19 'Every later phase overwrites `module-1/site.html`' changes what the student expects to find on disk (the baseline is only in scrollback), so it moves them. L71 interprets the two lists rather than restating them.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 27,
-      "rule_lead": "Body \"read it\" / \"look at it\" / \"notice X\" after chat-print = dead weight.",
-      "verdict": "PASS",
-      "evidence": "Closest: L91 'read the first two or three rules' follows a file, not a chat-print; it names the specific rows and a push-back, so it is not the generic 'read it' shape.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 28,
-      "rule_lead": "Forward-callout closer: student as grammatical subject.",
-      "verdict": "REVISE",
-      "evidence": "105:'This was **Recipe 1**. When the next output needs the same move, the [Cookbook for Agent System Design](...) holds the moves and components.' Closing clause has the Cookbook as grammatical subject, not the student.",
-      "blocking": false,
-      "fix_hint": "'You find this move again as Recipe 1 in the [Cookbook for Agent System Design](...).' (shorter, student as subject)"
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 30,
-      "rule_lead": "Echo the training's theory spine before inventing a synonym.",
-      "verdict": "PASS",
-      "evidence": "Vocabulary echoes the spine: 'context' (L7, L103) and 'steer' via 'You drive' L79. No invented synonym for loop/checks; none needed in a one-session exercise.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 31,
-      "rule_lead": "Name the artifact, not the act.",
-      "verdict": "PASS",
-      "evidence": "grep 'typing |type in|say to Claude|tell it to' empty. L81 'Try \"Restyle ... to feel like X\"' quotes the utterance that carries the ask, which the rule keeps.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 32,
-      "rule_lead": "Name the outcome; don't walk a professional through trivial mechanics.",
-      "verdict": "PASS",
-      "evidence": "Closest: L14 '2. **Select all and copy.**' walks a two-word mechanic, but the load-bearing part is 'Headers and sidebar included. Messy is fine.' (Phase 1 depends on the full paste). Offered as a suggestion below, not a gate.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 33,
-      "rule_lead": "The curriculum does not narrate itself — subject test, then deletion test.",
-      "verdict": "PASS",
-      "evidence": "Closest: L67 'The debrief starts from the file it writes' is a later beat's job, but it states why the file is written now, which the carve-out keeps; L105 sits under the exempt '**The point:**' signposting. L19 'Every later phase overwrites' is operational (what is on disk).",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 36,
-      "rule_lead": "Trust the prompt over the scaffold.",
-      "verdict": "PASS",
-      "evidence": "No scaffold: the student produces site.html, trace and rules file from prompts. L13-L15 only collect the student's own text.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 37,
-      "rule_lead": "Mood is a design constraint, not a garnish.",
-      "verdict": "PASS",
-      "evidence": "M1 target mood is creation; wrong-edit is a tech warm-up. Closest: L91 inspection of the rules file is one short verification at the close, not a tool-setup beat.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 38,
-      "rule_lead": "Exercise headers pass the build-squint test.",
-      "verdict": "REVISE",
-      "evidence": "1:'# Exercise: Paint by agent with guardrails'. H1 names a process ('paint by agent... guardrails'), not what is built; 'guardrails' appears nowhere in the body. Phase headers (L9-L83) read as one personal-brand build, but the title alone does not say a personal site.",
-      "blocking": false,
-      "fix_hint": "Retitle by deliverable, e.g. '# Exercise: Build your personal site by changing the context' (title rename only; slug stays)."
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 39,
-      "rule_lead": "Self-study is invisible in the training flow.",
-      "verdict": "PASS",
-      "evidence": "grep 'self-study|Teacher Claude' over body: empty.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_student_facing.md",
-      "rule_index": 40,
-      "rule_lead": "No UI guidance in body text; the student drives through the agent.",
-      "verdict": "REVISE",
-      "evidence": "91:'Open `module-1/personal-brand-generation.md` and read the first two or three rules.' Shape (b): body asks the student to open and read a .md to check it. Prompt 6's last sentence ('tell me to open ... and inspect') carries the same instruction. Closest alternative already in body: L73 asks the agent to do the checking.",
-      "blocking": true,
-      "fix_hint": "Ask the agent to show the rules: 'Ask the agent to show you the first two or three rules. Push back on anything that doesn't match what you did.' Prompt 6's tail needs the matching change (gated prompt edit); maintainer table row 7 names 'inspect ... at the artifact' and moves with it."
-    },
     {
       "compendium": "check_writing.md",
       "rule_index": 1,
       "rule_lead": "Banned words — grep zero-tolerance.",
       "verdict": "PASS",
-      "evidence": "derive-body-view greps: em_dash body_hits 0, banned_words 0, leverage_verb 0, all CLEAN (planted proof true). Body-region grep for substrate/landscape also empty.",
+      "evidence": "view greps banned_words (delve|honest|importantly|crucial|substrate|synergize|paradigm shift) body_hits 0 CLEAN, em_dash body_hits 0 CLEAN, leverage_verb 0 CLEAN; grep '\\blandscape' over body L1-98 → 0",
+      "fix_hint": null,
       "blocking": false
     },
     {
@@ -510,7 +20,8 @@
       "rule_index": 2,
       "rule_lead": "Ritual / ceremony — hard ban",
       "verdict": "PASS",
-      "evidence": "grep ritual_ceremony body_hits 0 CLEAN; my grep '\\bpractice' over body lines 1-106 returns empty. Closest: line 3 '**Time:**' uses 'exercise' noun only via title, which the rule allows.",
+      "evidence": "view grep ritual_ceremony body_hits 0 CLEAN; grep '\\bpractice' over body → 0; body uses 'phase' and 'exercise'",
+      "fix_hint": null,
       "blocking": false
     },
     {
@@ -518,7 +29,8 @@
       "rule_index": 3,
       "rule_lead": "No stale markers, no \"fixed\" retrospectives, no session biography.",
       "verdict": "PASS",
-      "evidence": "greps session_biography 0 and dated_line 0 CLEAN in body. Maintainer block (L109-L131) judged by tense test: closest is L110 'judges @cf4fd816: writing REVISE (1/9 ...)', a current-state stamp row not a transition verb; L109 dated stamp is provenance. No settled/retired/no longer/used to in the block.",
+      "evidence": "view greps session_biography 0, dated_line 0 in body; maintainer-block transition grep (settled|retired|no longer|previously|swapped|dropped|renamed + year) → empty. Closest: L123 'a help line with no wait made it write the belief itself (3 of 3...)' is an empirical run finding that justifies the wait in prompt 3 (licensed: finding that would otherwise be re-derived), not a record of an edit; L121 'Antti 2026-11-28' is dated attribution of a standing constraint.",
+      "fix_hint": null,
       "blocking": false
     },
     {
@@ -526,144 +38,8 @@
       "rule_index": 4,
       "rule_lead": "Register match.",
       "verdict": "PASS",
-      "evidence": "Agents 101 trio read: L53 'Most people can list what drives them mad at work in thirty seconds, but stall on what they're great at. **Invert the easy thing.**' is Sutherland reframe plus Godin warmth, concrete, no motivational wrapper. Greps Remember/Hold onto/Keep in mind/Never forget empty. Negation check: L29 'The hero is the colleague, not you.' vs L35 'you stay the protagonist of the page' is scoped (help section vs page), not contradictory.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 6,
-      "rule_lead": "Credit original when paraphrasing named technique.",
-      "verdict": "PASS",
-      "evidence": "Closest: L29 and prompt 2 use StoryBrand; prompt 2 fence credits 'Donald Miller's StoryBrand framework' and L53 credits Taleb's via negativa inline. Creator-name grep (Antti|the creator|the author) empty; author-we grep ('^\\s*We') 0 CLEAN.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 7,
-      "rule_lead": "Always \"you\", never \"the student\"; teacher framing stays out of body.",
-      "verdict": "PASS",
-      "evidence": "grep the_student 0 CLEAN; all instructions second person (L13-L15, L79). Closest: L67 'the debrief starts from the file it writes' mentions a later beat but is not trainer delivery mechanics; no 'the trainer shows' shapes.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 8,
-      "rule_lead": "Don't smuggle terms of art from maintainer into body.",
-      "verdict": "PASS",
-      "evidence": "Grep for maintainer-only vocabulary in body (forcing function|warm|leap|escape hatch|compound|substrate) returns empty. Closest: L97 'colleague-guide frame' and 'mirror-list' are coinages from prompt 5, not maintainer terms; filed under check_student_facing §2 and check_prompts §40b instead.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 9,
-      "rule_lead": "Over-hedge detector.",
-      "verdict": "PASS",
-      "evidence": "grep 'no penalty|fine way|it.s OK|not on the hook' empty. Closest: L14 'Messy is fine.' is the instruction itself (Phase 1 failure is curating the paste), not reassurance appended to a division-of-labour sentence.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 11,
-      "rule_lead": "Cap practitioner attribution at one student-side mention per module.",
-      "verdict": "PASS",
-      "evidence": "Practitioner mentions in body: Taleb at L53 only (StoryBrand is a framework name, credited via Miller in the prompt fence). One student-side mention, under the cap.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 13,
-      "rule_lead": "Value-prop / positioning framing belongs in sales copy + project strategy docs, NOT student-facing curriculum body.",
-      "verdict": "PASS",
-      "evidence": "grep vendor 0; no 'not marketing/not an aspirational/grounded in actual' shapes. Closest: L25 'The site isn't there to sell.' is a goal statement for the site, not a defence of the training's positioning.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 14,
-      "rule_lead": "Watch out for planting jargon too early.",
-      "verdict": "PASS",
-      "evidence": "Terms by arc: StoryBrand, anti-branding, via negativa each glossed at first use (L29, L53). LLM appears L31/L73/L81/L103; curriculum/evals/lints/jargon-ban.md has no LLM entry (grep empty). Closest: L31 'Toyota Kata or SWOT' are business-literate examples for this audience. The statistical-default wording is gone from L59 ('drifts back to the generic you').",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 15,
-      "rule_lead": "Audit closer when trimming body-prose forcing function.",
-      "verdict": "PASS",
-      "evidence": "Closer scan: L73 'If picks come back soft' has one referent (the three lines the prompt picks); L91 'The agent reads the file when a future personal-brand task points to it' names the file. No bypass-the-agent punchline.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 16,
-      "rule_lead": "The `",
-      "verdict": "PASS",
-      "evidence": "L95 '**What happened:**' block (L97) states a stable mechanism in present tense ('The agent reads everything in the session...'), which the past-tense rule exempts for invariants. Closest to violating: it lists context sources and could drift from the phases. Kept as a judgement call; it names no step sequence.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 17,
-      "rule_lead": "No combative verbs about the agent in body prose.",
-      "verdict": "PASS",
-      "evidence": "No combative verbs in body. Closest: L73 'over-flag with no charity' (instruction about self-critique stance, not a verb done to the agent) and L91 'Push back' (peer move).",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 18,
-      "rule_lead": "Headers must be literally true about the mechanism.",
-      "verdict": "PASS",
-      "evidence": "Headers read literally: closest L93 '## See the mechanism repeat in every phase' holds because the body (L97) says the agent reads the whole session each phase. No 'beyond/other' constructions.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 19,
-      "rule_lead": "Machine-cadence fat — the shape of good prose without the content.",
-      "verdict": "PASS",
-      "evidence": "Closest: L29 'The hero is the colleague, not you.' negation against a real prior (the reader assumes they are the hero; L35 then resolves). L53 'Invert the easy thing.' then gloss is a name plus its meaning. No 'That is the X.' drumroll or bold-label echo.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 20,
-      "rule_lead": "Don't state a count the adjacent list already holds.",
-      "verdict": "REVISE",
-      "evidence": "39:'Answer each of the five tuned beats briefly' ; 71:'The three generic claims ... The three traced lines'. Fence of prompt 2 lists the beats and prompt 5 asks for three and three; the numerals are second copies adjacent to the lists, not carried away to a later section.",
-      "blocking": false,
-      "fix_hint": "Drop the numerals: 'Answer each beat briefly' and 'The generic claims show where the context ended. The traced lines show where your context took over.' (harm present: edit to either list silently falsifies the sentence)"
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 21,
-      "rule_lead": "A slogan that is false as stated is not punchy framing — run the truth test before reaching for §12.",
-      "verdict": "PASS",
-      "evidence": "Superlative grep (only|always|never|nothing else): only hit L35 'StoryBrand shapes only the colleague-help section', scoped to the artifact being built. Closest world claim: L73 'LLMs go easy on their own output' has no superlative and matches documented self-preference.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 26,
-      "rule_lead": "A sentence saying how you'd know points at the outcome, not the nearest artifact.",
-      "verdict": "PASS",
-      "evidence": "Closest: L79 'Iterate until you say \"yes, this is me.\"' where the student is the authority on the criterion and it can come back negative; L71 states what each list shows, not that the read validates itself.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 27,
-      "rule_lead": "Say it once, at its most concrete, then at most one sentence that generalises it. Style, not a gate.",
-      "verdict": "PASS",
-      "evidence": "Advisory rule. Closest: L39 restates the following fence ('The agent then regenerates the site.') and L71 first two sentences gloss the fence; kept as glosses of what the output means. Count overlap filed under §20.",
-      "blocking": false
-    },
-    {
-      "compendium": "check_writing.md",
-      "rule_index": 28,
-      "rule_lead": "Body prose stands without the trainer — no cue-card prose.",
-      "verdict": "PASS",
-      "evidence": "Muted read: every sentence carries verb and named subject. Closest: L67 'Run this one.' points at the adjacent fenced prompt a cold reader sees; filed as a lead-in fault under check_prompts §2, not as cue-card prose. Grep list (Take a guess|before it runs|on the screen|^Go\\.) empty.",
+      "evidence": "Closest: L25 '**Invert the easy thing.**' reads as a slogan but is a Sutherland-style reframe followed in the next sentence by the mechanism ('Define what you're for by inverting what you're against'). Retain-wrapper grep (Remember|Hold onto|Keep in mind|Never forget) → 0; L37 'The site isn't there to sell.' is not contradicted later in its paragraph; no atmospheric imagery.",
+      "fix_hint": null,
       "blocking": false
     },
     {
@@ -672,11 +48,45 @@
       "rule_lead": "Rough-cut drafts for articles.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "articles only",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "not an article rough-cut",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 6,
+      "rule_lead": "Credit original when paraphrasing named technique.",
+      "verdict": "PASS",
+      "evidence": "L39 credits Seth Godin by name, L25 credits Taleb (cultural vocabulary, name only); grep \\bAntti\\b|the creator|the author → 0 in body; view author_we 0; L3 '**Time:** 45 minutes.' is total-only at line 3, phases 5+8+5+8+8+7+4 = 45, and `node scripts/calculate-time.js --check` printed 'calculate-time --check: OK'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 7,
+      "rule_lead": "Always \"you\", never \"the student\"; teacher framing stays out of body.",
+      "verdict": "PASS",
+      "evidence": "view the_student 0 CLEAN; grep 'the trainer|students' over body → 0; second person throughout (L13 'Open your own LinkedIn profile').",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 8,
+      "rule_lead": "Don't smuggle terms of art from maintainer into body.",
+      "verdict": "PASS",
+      "evidence": "Closest: L21 'the mirror' in a header; earned upstream in lectures/painting-the-picture-with-the-llm.md ('The LLM mirrors your stance'). L25 'via negativa' is glossed in the same paragraph ('inverting what you're against'). L97 'Recipe 1' resolves to R1 in the linked Cookbook.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 9,
+      "rule_lead": "Over-hedge detector.",
+      "verdict": "PASS",
+      "evidence": "Closest: L43 'A rough try is enough.' and L14 'Messy is fine.' each set the bar for what the student pastes (the maintainer table says the mess is the point), not an absolution appended to a division-of-labour sentence. grep 'no penalty|fine way to|it's OK if|not on the hook|not a downgrade' → 0.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_writing.md",
@@ -684,23 +94,108 @@
       "rule_lead": "Verbatim-frame-cite in reference artefact.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "applies when a user supplies a verbatim frame to a reference artefact",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no user-specified verbatim frame to capture",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 11,
+      "rule_lead": "Cap practitioner attribution at one student-side mention per module.",
+      "verdict": "PASS",
+      "evidence": "Closest: Godin at L39 ('Seth Godin positions a product with one line', actor/authority) and again as the handle 'Godin's line' (L39, L41 header), which names the technique being run, not a second credit; Taleb once at L25. Each repeat does different work than the credit.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_writing.md",
       "rule_index": 12,
       "rule_lead": "Punchy framing keeps punch; carve-out lives downstream.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no punchy slogan with overreach in this body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "Closest: L95 'The LLM didn't get better between Phase 1 and Phase 6. The context did.' is a punchy line that holds as stated (same model across one session), and the next sentence bounds the claim to other output types.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 13,
+      "rule_lead": "Value-prop / positioning framing belongs in sales copy + project strategy docs, NOT student-facing curriculum body.",
+      "verdict": "PASS",
+      "evidence": "grep 'aspirational|marketing|not theoretical|grounded in actual|unlike consult' → 0; 'vendor' → 0 in body.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 14,
+      "rule_lead": "Watch out for planting jargon too early.",
+      "verdict": "PASS",
+      "evidence": "Closest: L97 'Recipe 1' and 'Cookbook' in operational closing copy; both are link text of an existing supplementary and R1 exists there. 'LLM' is earned by the module (getting-going.md L4 'Context is how you paint by LLM'). grep for LLM-internal terms (token, embedding, schema, orchestration, subagent, frontmatter, prompt engineering...) over body → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 15,
+      "rule_lead": "Audit closer when trimming body-prose forcing function.",
+      "verdict": "PASS",
+      "evidence": "Closest: L97 'This was **Recipe 1**.' has one referent (the context move just run, L91 header); L63 'that file' carries its noun. No bypass-the-agent punchlines.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 16,
+      "rule_lead": "The `**What happened:**` block is OPTIONAL — default is to omit it (Antti-directed 2026-08-12, mandation removed from `curriculum/exercises/README.md`).",
+      "verdict": "PASS",
+      "evidence": "Closest: L87-89 '**What happened:**' block is present (optional); past tense ('the agent read everything in the session') and the five inputs it lists (LinkedIn text, hate list, belief, strengths, prior site) match the five context phases as they stand, so it is true now. Optional rule, no required shape.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 17,
+      "rule_lead": "No combative verbs about the agent in body prose.",
+      "verdict": "PASS",
+      "evidence": "No bark/order/command/force/boss verbs in body. Closest: L65 'ask the agent to flag more and be harsher' asks for harsher critique of the agent's output through 'ask', a peer verb.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 18,
+      "rule_lead": "Headers must be literally true about the mechanism.",
+      "verdict": "PASS",
+      "evidence": "Closest: L21 'Phase 2: Anti-branding, the mirror' matches the mechanism (hate list inverted into a positive stance); no spatial metaphor or 'other X' header in L9-L91.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 19,
+      "rule_lead": "Machine-cadence fat — the shape of good prose without the content.",
+      "verdict": "PASS",
+      "evidence": "Closest: L37 'The site isn't there to sell.' negates the reader's real prior (a personal page reads as self-promotion) and is not repeated; no 'That is the X' drumroll or bold-label echo (L39 bold lead is not restated as the next subject).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 20,
+      "rule_lead": "Don't state a count the adjacent list already holds.",
+      "verdict": "REVISE",
+      "evidence": "43:'The agent offers three sharper versions' ; 63:'marks three generic claims' / 'traces three lines' ; 65:'If the three picks seem mild'. Fence of prompt 3 says 'offer three sharper versions' and prompt 5 says 'mark three claims' and 'the three lines' (registry bodies), so each numeral is a second copy beside the thing that holds it; prompt edits are gated separately from body edits, so a changed count falsifies the sentence silently. Not carried to a distant section, so the memory-handle carve-out does not apply.",
+      "fix_hint": "Drop the numerals: 'The agent offers sharper versions and waits'; 'On the first site the agent marks the generic claims, where your context ran out. On the current one it traces the most specific lines to the context that produced them.'; 'If the picks seem mild'.",
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 21,
+      "rule_lead": "A slogan that is false as stated is not punchy framing — run the truth test before reaching for §12.",
+      "verdict": "PASS",
+      "evidence": "Closest: L25 'Most people can list what drives them mad at work in thirty seconds, but stall on what they're great at' is a generalisation about people with no only/always/never; L89 'everything in the session' is scoped to this session's artifacts.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_writing.md",
@@ -708,11 +203,9 @@
       "rule_lead": "A claim binds to every body that states it, not just the one holding the stamp.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no tracked dated filenames touched; per-target rule re-derivation applies to sweeps",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no backing block in file (signals.has_backing_block false)",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_writing.md",
@@ -720,11 +213,9 @@
       "rule_lead": "A rule set reconstructed at session start goes stale inside the session — re-derive it per target, not per sweep.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sweep procedure, not a body-prose property",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "single-file judge run, not a multi-file sweep",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_writing.md",
@@ -732,11 +223,9 @@
       "rule_lead": "One doc per scarce-attention audience; delta-only.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "trainer/exec doc design rule",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "rule governs trainer/exec doc design, not an exercise body",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_writing.md",
@@ -744,23 +233,117 @@
       "rule_lead": "Trainer-facing text is self-contained.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "trainer-facing pages only",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "not trainer-facing text",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 26,
+      "rule_lead": "A sentence saying how you'd know points at the outcome, not the nearest artifact.",
+      "verdict": "PASS",
+      "evidence": "grep 'tells you|you'll know|you will know' → 0. Closest: L71 'Iterate until you say \"yes, this is me.\"' is a stop test the student applies to the page itself.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 27,
+      "rule_lead": "Say it once, at its most concrete, then at most one sentence that generalises it. Style, not a gate.",
+      "verdict": "PASS",
+      "evidence": "Advisory rule. Closest: L63 restates the two asks of prompt 5 but adds 'where your context ran out', which the fence does not say; L89 'The more specific the context, the more the output is yours' and L95 'The context did.' make related claims in different sections. Neither sentence is owned by §21.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 28,
+      "rule_lead": "Body prose stands without the trainer — no cue-card prose.",
+      "verdict": "PASS",
+      "evidence": "grep 'Take a guess|before it runs|on the screen|Your turn|^Go\\.|^Let.s go' → 0. Closest: L14 'Headers and sidebar included.' is a verbless fragment but follows a verbed sentence naming the set (enumeration carve-out); muted read of L19, L63, L89 holds, every it/that/this has a noun on the slide.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 1,
+      "rule_lead": "Aspirational destination, never corrective gap.",
+      "verdict": "PASS",
+      "evidence": "Closest: L25 'Most people can list what drives them mad at work in thirty seconds, but stall on what they're great at.' describes people in general and sets up the move; it names no gap in the reader and no ability tier. L71 'Iterate until you say \"yes, this is me\"' is an identity criterion the student can meet today.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 2,
+      "rule_lead": "Earn every technical term on first use.",
+      "verdict": "PASS",
+      "evidence": "Closest: L25 'via negativa' glossed in the same paragraph; L39 'Toyota Kata', 'SWOT' are named examples for a professional audience; 'LLM' earned by the module (getting-going.md L4) and the linked LLM-vs-chat page. grep \\bM[0-9]\\b over body → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 3,
+      "rule_lead": "Business-audience word ban (Agents 101 default).",
+      "verdict": "PASS",
+      "evidence": "grep for the jargon-ban list (embedding, schema, orchestration, subagent, frontmatter, token, context window, prompt engineering, retrieval, RAG, inference, fine-tuning, statistical default) over body L1-98 → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 4,
+      "rule_lead": "Memory vs context — use deliberately.",
+      "verdict": "PASS",
+      "evidence": "Closest: L95 'The context did.' uses context as ambient session state, consistently with L89; `module-1/context-trace.md` L63 is a named file, not 'your context compounds'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 5,
+      "rule_lead": "Golden path only in body — THIS RULE HAS AN EXCEPTION; read to the boundary before cutting anything.",
+      "verdict": "PASS",
+      "evidence": "Closest: L65 'If the three picks seem mild, ask the agent to flag more and be harsher.' is a recovery branch kept in body: plausible failure (LLMs go easy on their own output) with a non-obvious one-line rescue, so it passes the base test.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 6,
+      "rule_lead": "Trust Claude's defaults for structure.",
+      "verdict": "PASS",
+      "evidence": "Closest: prompt 6 lists what the rules file covers ('what it is for, the core rule... the voice rules'). That is content of the file the exercise exists to build, not a trailing format spec; prompts 1-5 end on destination or on an open hook.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
       "rule_index": 7,
       "rule_lead": "Q1/Q2/Q3 retro interview is banned at every module. Compound-shape varies per module — never repeat same Debrief.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "Q1/Q2/Q3 retro and Debrief shape; this file carries no Debrief",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "grep 'Q1|Q2|Q3|retro' over body → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 8,
+      "rule_lead": "Don't smuggle another module's voice.",
+      "verdict": "PASS",
+      "evidence": "Closest: L71 'Iterate until you say \"yes, this is me.\"' keeps the joyful creation mood of M1; no long-running (M5) or verification beat leaks in.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 9,
+      "rule_lead": "Don't ask student to manually diff or spot-check Claude's output as error-catching.",
+      "verdict": "REVISE",
+      "evidence": "43:'Say in one sentence what you believe about work.' speech verb 'Say' with no addressee before the agent appears in the next sentence, so it defaults to the room ; 29:'Name actual things' and 39:'**Name the framework, tune it, have the agent run it.**' use 'name' as the teacher's verb in body text. Harm present: the student guesses who to say it to, and 'name' hides which move is asked (pick, use, write after the colon).",
+      "fix_hint": "L43 'Tell the agent in one sentence what you believe about work.'; L29 'Use actual things (...), not categories'; L39 '**Pick the framework, tune it, have the agent run it.**'",
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
@@ -768,11 +351,27 @@
       "rule_lead": "Simulation personas never alone.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "self-study simulations",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "simulation-persona rule, no sim in this file",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 11,
+      "rule_lead": "No \"What research says\" callout boxes",
+      "verdict": "PASS",
+      "evidence": "grep 'What research says' over body → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 12,
+      "rule_lead": "Student moves stay in conversation with agent.",
+      "verdict": "PASS",
+      "evidence": "Closest: L13-14 copy the LinkedIn page in a browser. It is input capture; the forcing function (every prompt) stays in chat.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
@@ -780,23 +379,126 @@
       "rule_lead": "Specify which CLAUDE.md layer — every time.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no CLAUDE.md written or named in body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no CLAUDE.md in body (grep CLAUDE\\.md → 0)",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 14,
+      "rule_lead": "No em-dashes. Simple sentences.",
+      "verdict": "PASS",
+      "evidence": "view em_dash body_hits 0 CLEAN (planted_proof true); sentences are short.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 17,
+      "rule_lead": "Section headers use command verbs when section is about doing something.",
+      "verdict": "REVISE",
+      "evidence": "9:'## Phase 1: The boring baseline' ; 47:'## Phase 4: Strengths' ; 67:'## Phase 6: Free iteration'. Student acts in each (paste, list, iterate) yet the headers are noun phrases; Phases 3, 5, 7 and the subsection headers (L27, L41) already lead with a verb. The canonical-name carve-out covers module-architecture sections, not exercise phases. Harm: a header set read alone reports topics, not moves.",
+      "fix_hint": "'Phase 1: Paste your LinkedIn', 'Phase 4: List your strengths', 'Phase 6: Iterate until it is you'.",
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 18,
+      "rule_lead": "Inline links use target's title, never filename.",
+      "verdict": "REVISE",
+      "evidence": "95:'The LLM didn't get better between Phase 1 and Phase 6.' Phase N is a positional coordinate; inserting or reordering a phase repoints it silently. L19 'Every later phase' and L89 'In every phase' are generic and pass; link text L97 uses the target's title and passes.",
+      "fix_hint": "'The LLM didn't get better between your first site and your last.'",
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
       "rule_index": 20,
       "rule_lead": "Disambiguate shared-word collisions with Claude Code primitives on first student-authored use.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no Claude Code primitive collision introduced; the generated file is a plain .md in module-1/",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "Closest: L83 'A future agent reads this file when a personal-brand task points to it.' states how the rules file loads, which separates it from auto-loaded CLAUDE.md; deictics L19 'the prompt below' have one referent.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 21,
+      "rule_lead": "LLM-vs-agent-vs-Claude vocabulary discipline.",
+      "verdict": "PASS",
+      "evidence": "LLM at L39, L65, L73, L95 (knowledge, behaviour, drift); agent at L43, L59, L63, L65, L79, L89 (acting); Claude 0 in body. Closest: L65 'LLMs go easy on their own output' is behaviour, so LLM is right.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": "21b",
+      "rule_lead": "Session / task / run split (all trainings).",
+      "verdict": "PASS",
+      "evidence": "Closest: L39 'have the agent run it' is verb-run; no noun-run for the agent sitting; L89 'in the session' uses session for the sitting.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 22,
+      "rule_lead": "No time-of-day anchors in body prose.",
+      "verdict": "PASS",
+      "evidence": "grep 'tomorrow|overnight|this morning|tonight|yesterday|last night' over body → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 23,
+      "rule_lead": "Reflection beats stay invisible in flow.",
+      "verdict": "PASS",
+      "evidence": "grep 'sit with|let it land|take a moment|pause|breathe' → 0. Closest: L55 '## Phase 5: Look back' names a concrete comparison page (`look-back.html`) and acts with command verbs; it is not a contemplative-pause prefix.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 24,
+      "rule_lead": "No meta-ask when student has already decided.",
+      "verdict": "PASS",
+      "evidence": "Closest: Phase 6 (L67-73) is a promptless section with a per-phase failure row in the maintainer table; the tell targets a beat that has the student restate agent output, and L71 hands the lead to the student with no restatement. L63 asks one question only the student can answer.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 25,
+      "rule_lead": "`.md` is default file type for student artifacts across curriculum.",
+      "verdict": "PASS",
+      "evidence": "Text artifacts are .md (context-trace.md L63, personal-brand-generation.md prompt 6); site.html and look-back.html are native HTML.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 26,
+      "rule_lead": "Cut NVA: true but not moving student forward.",
+      "verdict": "PASS",
+      "evidence": "Closest: L19 'Every later phase overwrites `module-1/site.html`. The copy stays for the look back.' changes what the student finds on disk and why a copy exists.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 27,
+      "rule_lead": "Body \"read it\" / \"look at it\" / \"notice X\" after chat-print = dead weight.",
+      "verdict": "PASS",
+      "evidence": "Closest: L59 'Open `module-1/look-back.html` before you answer.' carries a follow-on (the answer rests on it) and L63 names what to look for.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 28,
+      "rule_lead": "Forward-callout closer: student as grammatical subject.",
+      "verdict": "REVISE",
+      "evidence": "97:'This was **Recipe 1**. When the next output needs the same move, the [Cookbook for Agent System Design](...) holds the moves and components.' The closing clause has the Cookbook as grammatical subject, not the student (failure mode a).",
+      "fix_hint": "'You find this move again as **Recipe 1** in the [Cookbook for Agent System Design](../trainings/agents-101/supplementary/cookbook-for-agent-system-design.md), next to the other moves and components.' (same length).",
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
@@ -804,11 +506,45 @@
       "rule_lead": "Operational reminders live at moment of use, not only where introduced.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "per-module operational settings reminder; the exercise sets no effort/model/mode setting",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no per-module operational setting (effort, model, mode) in this exercise",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 30,
+      "rule_lead": "Echo the training's theory spine before inventing a synonym.",
+      "verdict": "PASS",
+      "evidence": "Closest: L95 'The context did.' echoes the training's own frame (context as the brush, getting-going.md L4) instead of a synonym.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 31,
+      "rule_lead": "Name the artifact, not the act.",
+      "verdict": "PASS",
+      "evidence": "grep 'typing |type in|say to Claude|tell it to' over body → 0; L43 'say it your own way' has no quoted utterance and is a choice, not filler.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 32,
+      "rule_lead": "Name the outcome; don't walk a professional through trivial mechanics.",
+      "verdict": "PASS",
+      "evidence": "Closest: L14 'Select all for the full page and copy.' walks a keystroke-level mechanic; kept because the outcome (whole page text, sidebar included) is the next sentence's point. See suggestions for the shorter outcome form.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 33,
+      "rule_lead": "The curriculum does not narrate itself — subject test, then deletion test.",
+      "verdict": "PASS",
+      "evidence": "Closest: L63 'The Debrief starts from that file.' states why the answer lands in `context-trace.md`, the motive for the step in hand (forward-reference carve-out); L97 sits under '**The point:**', an exempt signposting section.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
@@ -816,11 +552,9 @@
       "rule_lead": "Four sharing strategies (Agents 101 M7 canonical) — use verbatim.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "Agents 101 M7 four-sharing-strategies canon",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "Agents 101 M7 sharing taxonomy, not in this exercise",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_student_facing.md",
@@ -828,11 +562,90 @@
       "rule_lead": "Agents 101 M2+ Debrief — canonical shape.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "M2+ Debrief shape",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "M2+ Debrief shape; this is an M1 exercise with no Debrief block",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 36,
+      "rule_lead": "Trust the prompt over the scaffold.",
+      "verdict": "PASS",
+      "evidence": "Prompts 1-6 make the student produce the site and rules file; nothing is unzipped or scaffolded.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 37,
+      "rule_lead": "Mood is a design constraint, not a garnish.",
+      "verdict": "PASS",
+      "evidence": "Closest: L71 'Iterate until you say \"yes, this is me.\"' sets M1's creation joy; no verification or rescue step in a doubt module.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 38,
+      "rule_lead": "Exercise headers pass the build-squint test.",
+      "verdict": "REVISE",
+      "evidence": "1:'# Exercise: Paint by agent with guardrails'. H1 names a process metaphor, not the deliverable; 'guardrails' appears nowhere in the body (L3-L97), and no phase header before L33 says 'site'. A cold reader of the nav rail cannot reconstruct that this builds a personal site.",
+      "fix_hint": "Retitle by deliverable, e.g. '# Exercise: Paint your personal site by agent' (title only; slug stays).",
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 39,
+      "rule_lead": "Self-study is invisible in the training flow.",
+      "verdict": "PASS",
+      "evidence": "grep 'self-study|Teacher Claude' over body → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 40,
+      "rule_lead": "No UI guidance in body text; the student drives through the agent.",
+      "verdict": "PASS",
+      "evidence": "Closest: L14 'Select all for the full page and copy.' and L59 'Open `module-1/look-back.html` before you answer.' (the allowed 'just open the file' form); no UI walkthrough, no read-a-.md step, no hand edits. See suggestions for L14.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 41,
+      "rule_lead": "Agents 101 body edits run the spoken pass (`agents-102/curriculum/language/spoken-pass.md`) before landing.",
+      "verdict": "PASS",
+      "evidence": "Closest: L83 'A future agent reads this file when...' has 'file' as its noun and the path sits in the fence; L95 'The context did.' carries a verb; no pen verbs for a student file edit, no house noun for CLAUDE.md/AGENTS.md.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 1,
+      "rule_lead": "No placeholders inside fences.",
+      "verdict": "PASS",
+      "evidence": "Prompts 1-4 end in a dangling colon for material only the student holds (LinkedIn text, hate list, rough belief, strengths); no [BRACKETS]; the 'X' in prompt 3 is the belief being defined, not a fill slot; regex \\[[A-Za-z ]+\\] over the six registry files → 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 2,
+      "rule_lead": "Every prompt block: one-sentence action lead-in.",
+      "verdict": "PASS",
+      "evidence": "L15 'Drop your LinkedIn text into the prompt below, after the colon.' (dangling-colon sub-case); prompts 2 and 3 sit under command-verb headers L27, L41 (§2c); L51 'List 3-5 strengths, one line each.'; prompt 5 lead-in L59 is 22 words for the longest fence (fuller lead-in allowed); L79 'Have the agent save what worked...' 17 words.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 3,
+      "rule_lead": "Canonical shape — lead-in, label with destination, blank line, fence.",
+      "verdict": "PASS",
+      "evidence": "Expanded view shows '**Prompt** *(Claude Code)*', blank line, fence for all six markers (L17, L31, L45, L53, L61, L81); frontmatter dest 'Claude Code'.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -841,10 +654,35 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no installed skill invoked",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 5,
+      "rule_lead": "Chain by back-reference + deterministic path, never invented alias.",
+      "verdict": "PASS",
+      "evidence": "Prompt 5 back-references 'my first site, `module-1/first-site.html`' with a deterministic path; prompts 2-4 rewrite `module-1/site.html`; prompt 1 writes both paths.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 6,
+      "rule_lead": "Chained-prompt isolation — don't leak downstream pipeline.",
+      "verdict": "PASS",
+      "evidence": "Closest: prompt 2 'Don't add a section about what I'm against.' constrains its own output without naming the next prompt; no prompt tells the agent what comes next.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 7,
+      "rule_lead": "No session-resets mid-phase.",
+      "verdict": "PASS",
+      "evidence": "grep '/clear|new session|new conversation' over the six registry files → 0.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -852,11 +690,18 @@
       "rule_lead": "Multi-sample methods need structural enforcement.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no multi-sample method",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no multi-sample detection method",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 9,
+      "rule_lead": "Markdown shout (`**bold**`, `*italic*`) inside fenced prompts = dead weight in Claude Code.",
+      "verdict": "PASS",
+      "evidence": "grep '\\*' over the six registry files → 0 per file (output 0,0,0,0,0,0).",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -864,11 +709,9 @@
       "rule_lead": "Runtime-fork prompts: paired divs, shared chip.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "prompts are runtime: any; no paired runtime forks",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "frontmatter runtime: any, no rt-* forks, no runtime-mechanical difference",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -877,10 +720,17 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no runtime fork",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 12,
+      "rule_lead": "Append-vs-integrate — name integration mode on regeneration with new context source.",
+      "verdict": "PASS",
+      "evidence": "Integration named: prompt 2 'Use that to sharpen how the whole site sounds... Don't add a section about what I'm against. Then rewrite'; prompt 3 'Don't add a section for the belief'; prompt 4 'Don't add them as a list'.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -888,11 +738,37 @@
       "rule_lead": "Citation discipline — extend cite-or-flag scope + quote supporting sentence.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no cited-fact generation",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no research or citation task in any prompt",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 14,
+      "rule_lead": "Niceness tax — name the edge or pin the line on regeneration.",
+      "verdict": "PASS",
+      "evidence": "Edge is pinned: prompt 3 'Everyone else can walk past.'; prompt 4 'Keep them as blunt as I wrote them... Keep the stance from my hate list and my belief'; prompt 2 'never \"I don't do X\"'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 15,
+      "rule_lead": "Question-dump default — `in turn` too soft; two legal shapes.",
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "no multi-question walk; prompt 3 offers one set and waits, prompt 5 asks one question",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 16,
+      "rule_lead": "Overwrite anxiety — name overwrite default on regeneration.",
+      "verdict": "PASS",
+      "evidence": "Closest: prompts 2-4 say 'rewrite `module-1/site.html`', which names the destination and an in-place verb; no 'regenerate' left without a target; body L19 states the overwrite.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -900,11 +776,18 @@
       "rule_lead": "Preamble before action — design around it.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "not plan mode",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no plan-mode prompt (grep permission-mode over registry → 0); rule advisory everywhere",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 18,
+      "rule_lead": "Self-critique register, not defense, when Claude interrogates own work.",
+      "verdict": "PASS",
+      "evidence": "Prompt 5 'mark three claims that turned out generic, empty or wrong about me once I gave you more' is self-critique register, no defend/justify verbs.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -912,23 +795,27 @@
       "rule_lead": "Minimal hand-off + Claude self-augments for send-off prompts.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "not a send-off prompt",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no walk-away send-off",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 20,
+      "rule_lead": "Grill before save — collaborative quality at artefact assembly.",
+      "verdict": "PASS",
+      "evidence": "Rule narrowed to never gate. Prompt 6 builds an artifact and closes with 'tell me what you weren't sure about'; no run is named showing a downstream re-run, so no finding.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
       "rule_index": 21,
       "rule_lead": "Tell me what you wrote, not show me what you'll write.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no external side-effect action",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "Prompt 6 ends 'show me the three strongest rules and tell me what you weren't sure about', a post-action report; no external side effect.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -936,11 +823,27 @@
       "rule_lead": "Prompt-body edits require maintainer approval — registry files AND inline blocks.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "approval gate applies to edits, not to a verdict on current body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "edit-approval process rule; this judge is read-only and edited no prompt",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 23,
+      "rule_lead": "Artifact destinations are explicit subpaths, never naked filenames (Agents 101-specific).",
+      "verdict": "PASS",
+      "evidence": "Every save target is a module-1/ subpath: `module-1/site.html`, `module-1/first-site.html`, `module-1/look-back.html`, `module-1/context-trace.md`, `module-1/personal-brand-generation.md`.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 24,
+      "rule_lead": "Don't restate session CWD inside prompt body.",
+      "verdict": "PASS",
+      "evidence": "grep '\\bcd |/home/|/Users/' over registry → 0.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -948,11 +851,9 @@
       "rule_lead": "`subagent` allowed in prompt blocks; explain why after prompt.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no subagent in prompts",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no subagent in any prompt",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -960,11 +861,36 @@
       "rule_lead": "Maintainer-approval edits — ONE-AT-A-TIME, PRIORITY-ORDERED, FOUR-FIELD cards.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "card procedure for the orchestrator",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "card-flow process rule for the orchestrator, no card surfaced by this judge",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 27,
+      "rule_lead": "Name consumer at write time — `Save it as <path>` requires downstream reader.",
+      "verdict": "PASS",
+      "evidence": "Consumers named: site.html read by later prompts and the student; first-site.html read by prompt 5; context-trace.md read by the Debrief (L63); the rules file handed to a future agent (L83). look-back.html is opened by the student because two rendered sites cannot sit side by side in chat.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 28,
+      "rule_lead": "Strong-bold prompt label is exactly `**Prompt**` — custom labels break renderer.",
+      "verdict": "PASS",
+      "evidence": "Label is built by expandPrompts; expanded view shows exactly '**Prompt** *(Claude Code)*' for all six.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 29,
+      "rule_lead": "Normal work request before orchestration.",
+      "verdict": "PASS",
+      "evidence": "Prompt 1 'Build me a one-page personal site from my LinkedIn profile below.' is a normal work request with no interview step.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -972,23 +898,27 @@
       "rule_lead": "Live-test corrections preserve operator workflow.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "live-test correction procedure",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no live-test correction in this edit",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 31,
+      "rule_lead": "Prompts live in registry; module/exercise/lecture files reference by marker.",
+      "verdict": "PASS",
+      "evidence": "Six markers on their own lines (L17, L31, L45, L53, L61, L81), no inline **Prompt** blocks; registry keys personal-site-with-guardrails-1..6 all exist.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
       "rule_index": 32,
       "rule_lead": "Module names in prompt prose are fine — they ground the session.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no module names in prompt bodies",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "grep 'Module [0-9]|\\bM[0-9]\\b' over the six registry files → 0; module-1/ appears only as a path.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -996,23 +926,54 @@
       "rule_lead": "Git-output greps asserting exact-N need multi-result fallback.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no git-output grep",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no git output grep",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 34,
+      "rule_lead": "Disambiguation, anchors, and decision logic that bind Claude live INSIDE prompt fence.",
+      "verdict": "PASS",
+      "evidence": "Binding logic is in the fence: prompt 3 'wait for my answer'; prompt 5 'Wait for my answer. Write the two lists to...'. The body-only lines (L59 'Open look-back.html before you answer') address the student.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 35,
+      "rule_lead": "Repeated Q&A → premature re-edits. Separate iteration from persistence.",
+      "verdict": "PASS",
+      "evidence": "Prompt 3 is a capped offer-then-rewrite: the gate 'wait for my answer' sits in the fence before the write and no open iteration loop follows (counter-case); (d) callout owed only where mid-dialog write is the default path.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 36,
+      "rule_lead": "Wide prompts split by logical move — paragraph breaks = cheapest scan-affordance.",
+      "verdict": "PASS",
+      "evidence": "Prompts 3, 4, 5, 6 split by move into paragraphs; closest: prompt 5's first paragraph carries three asks in one block, but each is a full-stopped sentence (condensed-in-a-fence carve-out).",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
       "rule_index": 37,
       "rule_lead": "Orient saved rule by where it FIRES, not surface activity producing it.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "prompt 6 writes a guideline invoked by pointing at it, not an auto-loaded rule file",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "Prompt 6 orients the saved file by its next consumer: 'that I can give an agent for the next personal-brand job'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 38,
+      "rule_lead": "Body lead-in mirrors prompt's opening phrasing.",
+      "verdict": "PASS",
+      "evidence": "Closest: L79 'Have the agent save what worked, so a fresh agent can do the same for someone else's bio.' vs prompt 6 'Write a rules file ... for the next personal-brand job: a colleague's bio'. They share bio, next/fresh agent and the session as source; verbs differ (save/write). L59 and prompt 5 share 'first site beside ... site now'; L15, L29 and L43 rhyme with prompts 1-3.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -1020,11 +981,27 @@
       "rule_lead": "Declare `permission-mode:` when paste requires specific Claude Code mode.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no permission-mode dependence",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no mode-dependent behaviour; no permission-mode in frontmatter",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 40,
+      "rule_lead": "Verify session boundary before deciding prompt's context-carrying.",
+      "verdict": "PASS",
+      "evidence": "Warm session; every definite reference resolves in scrollback: 'my hate list' (prompt 2 'My hate list:'), 'my belief' (prompt 3), 'my strengths' (prompt 4), `module-1/first-site.html` (prompt 1). 'a borrowed look if we used one' (prompt 6) is conditional on Phase 6 work that is in scrollback.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 41,
+      "rule_lead": "Artifact-vs-STOP tail ordering — last imperative wins.",
+      "verdict": "PASS",
+      "evidence": "Prompt 5's last imperative is the artifact write ('Write the two lists to `module-1/context-trace.md`'); the wait sits earlier and gates the last line. Prompt 3 ends on the open hook after 'Rewrite `module-1/site.html`'.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -1032,11 +1009,9 @@
       "rule_lead": "Headless-runner discipline — tail every prompt with no-AUQ guard.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "not a headless-runner prompt",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "headless-runner guard is appended by the runner; prompts 3 and 5 wait for the student by design",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -1044,23 +1019,54 @@
       "rule_lead": "Long-running prompts stream progress — never go silent.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "prompts run under a couple of minutes",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "no prompt runs long by default; no walk-away",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 44,
+      "rule_lead": "A leading-looking line can be a forcing function; prefer the simpler prompt.",
+      "verdict": "PASS",
+      "evidence": "Closest: prompt 5 'turned out generic, empty or wrong about me once I gave you more' keeps the push off the charitable default; not tidied.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 45,
+      "rule_lead": "Prompt paths match Builder scope.",
+      "verdict": "PASS",
+      "evidence": "Paths use module-1/. training-architecture.md L59 says 'Module 1: open the training-directory root; write only inside module-1/', so the prefix is right. RULE QUESTION for the maintainer: this rule's own sentence (M1 bare filenames, Builder opened inside the folder) contradicts that architecture line and needs amending.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 46,
+      "rule_lead": "Output shape — trust Claude's defaults, don't pad.",
+      "verdict": "PASS",
+      "evidence": "Closest: prompt 6 outlines what the rules file covers; the teaching moment (a rules file built from the session) depends on it, and no trailing format spec ('clear title', 'plain markdown') appears.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 47,
+      "rule_lead": "\"Add X and regenerate\" is a trap.",
+      "verdict": "PASS",
+      "evidence": "Prompts 2-4 say how X shapes output ('sharpen how the whole site sounds', 'through my strengths... changes what the site claims'); no 'add X and regenerate'.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
       "rule_index": 48,
       "rule_lead": "Vary closings deliberately.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "closing-mechanic variety across a module, not one exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "verdict": "PASS",
+      "evidence": "Closing varies by exercise need: prompt 5 is Claude-as-cold-critic plus the learner's own answer; prompt 6 is show-the-work in chat.",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_prompts.md",
@@ -1068,11 +1074,27 @@
       "rule_lead": "A take-home prompt asks for one bounded build.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "not a take-home prompt",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "prompt 6 runs in session now; not a take-home prompt",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 50,
+      "rule_lead": "Out-loud test — would a proficient agentic business person say this to an agent?",
+      "verdict": "PASS",
+      "evidence": "Closest: prompt 4 'You have a free hand on presentation.' (register-setter, stays); prompt 6 'distinctive, not descriptive' (practice keyword, stays). Regex \\b[A-Z]{4,}\\b over registry → 0 capitals; no module numbers, git words or course coinages ('the moves we used' lists concrete session steps).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 51,
+      "rule_lead": "Self-study handbook: the why of a prompt part sits ON the prompt, as a callout.",
+      "verdict": "REVISE",
+      "evidence": "prompts/personal-site-with-guardrails-3.md L14-17: callout 'Naming a known method gives the agent the whole method in a few words.' repeats body L39 'The LLM knows Godin's line, so the prompt only names it.'; callout 'A rough try is enough. The agent offers sharper versions and you choose.' repeats body L43 'A rough try is enough. The agent offers three sharper versions and waits: pick one, or say it your own way.' Rule: none where the visible line says it. Harm present: the handbook shows the body line twice.",
+      "fix_hint": "Drop both callouts from prompt 3's frontmatter, or replace with a why the body lacks (e.g. 'The belief is the one part only you can supply.'). Frontmatter, outside the body gate.",
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1080,11 +1102,9 @@
       "rule_lead": "CTO-repeatable test.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1092,11 +1112,9 @@
       "rule_lead": "No stylized phrase-pairs.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1104,11 +1122,9 @@
       "rule_lead": "Strip strategy-doc vocabulary.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1116,11 +1132,9 @@
       "rule_lead": "Earn every term.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1128,23 +1142,19 @@
       "rule_lead": "No M-number cross-references.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
       "rule_index": 6,
-      "rule_lead": "'What you build' = 20–30 words.",
+      "rule_lead": "\"What you build\" = 20–30 words.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1152,11 +1162,9 @@
       "rule_lead": "Describe failure modes, don't name them.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1164,11 +1172,9 @@
       "rule_lead": "Agency on right noun.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1176,23 +1182,19 @@
       "rule_lead": "No em dashes on site.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
       "rule_index": 10,
-      "rule_lead": "No 'What research says' callout boxes.",
+      "rule_lead": "No \"What research says\" callout boxes.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1200,11 +1202,9 @@
       "rule_lead": "Don't describe mood arc externally.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1212,11 +1212,9 @@
       "rule_lead": "Ownership claims scope to customer-built artifacts.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1224,11 +1222,9 @@
       "rule_lead": "Numbers carry their denominator + axis.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_sales_copy.md",
@@ -1236,11 +1232,19 @@
       "rule_lead": "Each fact once per page; no kicker closers.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "sales copy / site / deck surface; this is a curriculum exercise",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 15,
+      "rule_lead": "Headline survives the squint.",
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "curriculum exercise body, not buyer-facing site or sales copy",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1248,11 +1252,9 @@
       "rule_lead": "Mood contract named.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1260,11 +1262,9 @@
       "rule_lead": "Epistemic mood ≠ punitive mood.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1272,11 +1272,9 @@
       "rule_lead": "Lead with discipline, not failure mode.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1284,11 +1282,9 @@
       "rule_lead": "Strategy-fidelity check.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1296,11 +1292,9 @@
       "rule_lead": "Strategic themes recur in Key Concepts.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1308,11 +1302,9 @@
       "rule_lead": "Key Concepts shape — theme breadcrumbs, not standalone section.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1320,11 +1312,9 @@
       "rule_lead": "What You'll Learn shape — capability register, not syllabus.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     },
     {
       "compendium": "check_strategy_tie_in.md",
@@ -1332,22 +1322,20 @@
       "rule_lead": "Strategy doc carries strategy, not structure — §§1-7 bind curriculum→doc, this one binds doc→curriculum",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level Key Concepts / What You'll Learn / strategy-doc rule; not an exercise body",
-      "fix_hint": "",
-      "blocking": false,
-      "carried_from": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-      "carried_shape": "ee0c88a2fb4d0bce"
+      "na_reason": "strategy-class judge owns this; an exercise has no Key Concepts or What You'll Learn section and the writing lane owns no mood row",
+      "fix_hint": null,
+      "blocking": false
     }
   ],
   "suggestions": [
     {
       "rule": "check_student_facing.md §32",
       "line": 14,
-      "now": "2. **Select all and copy.** Headers and sidebar included. Messy is fine.",
+      "now": "2. **Select all for the full page and copy.** Headers and sidebar included. Messy is fine.",
       "proposed": "2. **Copy the whole page text.** Headers and sidebar included. Messy is fine."
     }
   ],
-  "blocking_findings_count": 1,
-  "nonblocking_findings_count": 10,
-  "notes": "Brief built normally (81 rules). Rule question: check_prompts 45 says M1 uses bare filenames, but this exercise and a101-m1-debrief-* prompts all use module-1/; one of them is stale. check_student_facing 18 path-form: L105 link uses a ../ prefix; curriculum/module-shape.md accepts it but prefers bare paths (technical lane). Maintainer table row 7 ('inspect ... at the artifact') must move with the L91 fix. Body edited since the prior instance: statistical-default findings no longer apply."
+  "blocking_findings_count": 0,
+  "nonblocking_findings_count": 7,
+  "notes": "Brief built normally (141 rules: writing 28, student_facing 39, prompts 51, sales_copy 15, strategy_tie_in 8); prefill parked 0 rows (shape changed), so every row is mine. Rule question: check_prompts 45 says M1 uses bare filenames, but training-architecture.md L59 says M1 writes inside module-1/; the rule sentence is stale. Cross-class: maintainer L123 says the cold read asks for the learner's picks before the critic's, and prompt 5 asks the learner for no picks before the critic marks (pedagogy/technical lane). Maintainer-block stamp L102 still names the prior writing REVISE (1/10) and will be restamped by the orchestrator. Prior instance findings on colleague-guide, mirror-list, L91 read-the-md and regenerate-without-overwrite no longer match the body and were not carried."
 }

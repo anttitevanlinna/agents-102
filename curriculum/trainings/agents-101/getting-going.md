@@ -31,13 +31,11 @@ Keep that question in mind. Read the opening, Context is King, then do the exerc
 
 ## Debrief
 
-Five minutes. The agent reviews `module-1/personal-brand-generation.md` against the session and `module-1/context-trace.md`: what worked, what fell flat, what to keep, what to drop.
-
-Ask the agent to review your rules file.
+Five minutes. Ask the agent to run a retro on your rules file.
 
 {{prompt:a101-m1-debrief-rules-retro}}
 
-The agent updates the file and summarises the changes. Expect the generation rules to change a lot.
+Expect the rules to change a lot.
 
 ## Push back on what the retro missed
 
@@ -88,6 +86,8 @@ Your rules file already carries what you learned into the next session. Module 2
 **Key Concepts minimal (2026-09-24, Antti-directed).** A glance list of handles, nothing born here: every law on it is earned in the lecture that follows the exercise, `context-is-king.md` and `what-just-happened.md`.
 
 **Story blend, M1 (2026-09-23).** § Start here carries no thesis line for the module: the demo runs, the exercise lands it, and `what-just-happened.md` names it at the close. Per `module-design/a101-story-proposals/blend.md` § Titles, M1. The Big Idea is the canonical section and holds the claim; do not restore a second statement of it above the lecture link.
+
+**Debrief lead-in is the ask, in the prompt's words (Antti 2026-12-02: "MUCH better").** One sentence before the retro prompt, and after it only the expectation. The page does not retell what the prompt says or what the reply will show.
 
 **Mood target:** Joyful creation — the student leaves with something recognizably theirs, not a technical warm-up.
 

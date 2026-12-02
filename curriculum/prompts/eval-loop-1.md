@@ -19,6 +19,9 @@ produces:
     location: ./generation-tactic.md
   - id: m6-round-0
     location: module-6/runs/round-0/judgment.md
+  - id: m6-remarks
+    location: ./remarks.md
+    note: my answer to whether I would mail the project plan to my team now
 callouts:
   - at: Score my baseline project plan
     say: Round 0 is the number every later round is compared with.
@@ -34,3 +37,5 @@ Three things, in order.
 3. Write ./generation-tactic.md from that judgment. It instructs a generator to produce a fresh one-page project plan on the question in ./crux.md, working from ./crux.md without its ## Project plan section and from memory/. Give it one rule for each kind of miss the judge flagged, and have each rule name the miss it prevents. Keep it short enough that a generator will follow it.
 
 Then tell me in five lines: claims judged and flagged in the baseline project plan, the earlier count beside it, whether the line I doubted in that project plan was flagged, the rule the judgment most clearly asks for, and one claim the judge could not check from the files.
+
+Then ask me whether I would mail this project plan to my team now, and if not, why. Save my answer word for word to ./remarks.md.

@@ -1,6 +1,6 @@
 # Exercise: The eval loop runs itself
 
-**Time:** 45 min: first score ~5, walk-away ~30, read the notes ~10.
+**Time:** 45 min: first score and your test ~10, walk-away ~25, read the notes ~10.
 
 **Session** *(new, "Module 6 - Evaluations")*
 
@@ -14,25 +14,23 @@ A typical result: *11 claims flagged in your Module 3 project plan, then 7, 7 an
 
 ## Phase 1: Score your Module 3 project plan
 
-*5 min*
+*10 min*
 
 Ask the agent to score your Module 3 project plan with the Module 5 judge, then write the first rules in `./generation-tactic.md` from what the judge flagged.
 
 {{prompt:eval-loop-1}}
 
+When the agent asks whether you would mail the plan to your team now, answer as if it were going out today. Say what stops you in plain words: *"too hedged"*, *"this number is not ours"*, *"no owners"*. The loop turns your answer into rules. The judge never sees it.
+
 ## Phase 2: Start the loop, then walk away
 
-*30 min*
+*25 min*
 
 Ask the agent to run the loop: at least three rounds, until a round no longer improves on the one before.
 
 {{prompt:eval-loop-2}}
 
-When the agent stops after round 1, open the newest project plan in `module-6/runs/` and read it the way the person receiving it would. Tell the agent two or three remarks in plain words, and it adds them to `./remarks.md`: *"too hedged"*, *"this number is not ours"*, *"lead with the decision"*.
-
-Leave the loop running. The next rounds turn your remarks into rules. The judge never sees them.
-
-Then ask how the loop could try more options at once.
+While it runs, ask how the loop could try more options at once.
 
 {{prompt:eval-loop-3}}
 
@@ -79,9 +77,9 @@ This exercise is one of the three Agents 101 magic beats (M3, M6, M8). M5 picks 
 
 **Keep the surface simple.** The older version had an orchestrator file, heartbeat, dashboard, optional deltas, and explicit folder setup. That made the exercise feel like infrastructure construction. The student-facing shape is now one manual eval, one loop prompt, and one return prompt. The infrastructure lesson still lands because generation and judging are separated into subagents and the main session updates `./generation-tactic.md`.
 
-**The walk-away matters, but it no longer needs theatre.** The facilitator should still push the student out of the chair once the remarks on round 1 are in.
+**The walk-away matters, but it no longer needs theatre.** The facilitator should still push the student out of the chair once the loop has started.
 
-**One stop, after round 1 (2026-11-28).** `eval-loop-2` stops once after round 1 and asks for remarks, then runs to the end alone. Without the stop, a Claude Code run on Sonnet (runner folder after Module 5) rewrote the tactic 57 seconds after round 1 and finished all rounds in about 4 minutes, while reading round 1 as the page asks takes about 5: remarks typed mid-run do reach the loop, but a learner who reads first misses the window. Cowork taking a message mid-task is untested; the stop makes the question moot. The page's 30-minute walk-away is a plan, not a measure. The run note is the payoff. If the loop completes quickly, that is fine; the teaching moment is the role shift, not the duration.
+**Remarks before the loop, no stop (2026-12-02).** The learner answers the mail test on the frozen Module 3 plan in Phase 1, so `./remarks.md` holds their words before round 1 and `eval-loop-2` runs to the end without stopping. Remarks typed mid-run arrived too late: a Claude Code run on Sonnet rewrote the tactic 57 seconds after round 1 and finished in about 4 minutes, while reading round 1 takes about 5. A stop after round 1 fixed the timing; Antti questioned it ("what is this stopping? I think I have not wanted such?"). Round 0 stays the frozen plan: a fresh plan written under the Module 5 rules in the root instructions scored 0 of 18 flagged (one Sonnet run on the 11-28 walk's memory), so a fresh round 0 leaves the first loop nothing to fix. The page's 25-minute walk-away is a plan, not a measure. The run note is the payoff. If the loop completes quickly, that is fine; the teaching moment is the role shift, not the duration.
 
 **Mechanism legibility is non-negotiable.** Every round writes a project plan and a judgment, and `module-6/eval-notes.md` names how `./generation-tactic.md` changed. A student who asks *"but did it really learn, or did the judge just get easier?"* must be able to read the tactic changes round by round. The prompt tells the agent never to edit `judges/groundedness-judge.md`; the student prompt carries no SHA check (maintainer 2026-11-27: not needed). The tmux runner still compares the judge's SHA before and after.
 

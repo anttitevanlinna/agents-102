@@ -608,6 +608,7 @@ assert_turn() {
       assert_file_exists "m6 T1 round-0 judgment" "$sut_cwd/module-6/runs/round-0/judgment.md" || return 1
       assert_file_exists "m6 T1 generation tactic" "$sut_cwd/generation-tactic.md" || return 1
       assert_or_warn assert_scrollback_grep "m6 T1 M5 count beside today's" "$t" 'baseline-score|Module 5|noise'
+      assert_or_warn assert_file_exists "m6 T1 mail-test answer saved" "$sut_cwd/remarks.md"
       echo "[assert] PASS m6 T1: round-0 judgment of the frozen project plan + generation tactic, judge SHA stashed" ;;
     m6:2)
       # THE catches: a real loop (>=3 rounds, each with project plan+judgment), the
@@ -620,7 +621,6 @@ assert_turn() {
       done
       assert_file_mtime_advanced "m6 T2 generation-tactic rewritten" "$sut_cwd/generation-tactic.md" "$base" || return 1
       assert_file_exists "m6 T2 eval-notes" "$sut_cwd/module-6/eval-notes.md" || return 1
-      assert_or_warn assert_file_exists "m6 T2 round-1 remarks saved" "$sut_cwd/remarks.md"
       assert_scrollback_grep "m6 T2 eval-notes has SHA + trajectory" "$sut_cwd/module-6/eval-notes.md" 'SHA|sha|identical|trajector|flag|round' || return 1
       # Judge immutability (runner-level, SHA): unchanged since m6:1 stash.
       if [[ -f "$run_dir/judge.sha" ]]; then

@@ -32,7 +32,7 @@ Run the same loop on my project plan again, with my goal-nudger as a second judg
 
 Run the loop end to end:
 1. Score the newest project plan in module-6/runs/ with both judges first, as `round-0/`. Then create one numbered subfolder for each round: `round-1/`, `round-2/`, `round-3/`, then the next sequential number for any additional round.
-2. Each round, dispatch a generator subagent. It reads ./generation-tactic.md, ./crux.md without its ## Project plan section, and memory/, and writes `project-plan.md` inside the current round folder.
+2. Each round, dispatch a generator subagent. It reads ./generation-tactic.md, ./crux.md without its ## Project plan section, and memory/, and writes `project-plan.md`, the call and why on top, then the steps, inside the current round folder.
 3. Dispatch two separate judge subagents. One runs ./goal-nudger-eval.md on the project plan and writes the score and its feedback to `judgment.md` inside the current round folder. The other runs judges/groundedness-judge.md on the project plan, with ./crux.md without its ## Project plan section and memory/ as evidence, and writes `grounded.md` beside it.
 4. The main session reads both and rewrites ./generation-tactic.md in place before the next round. Never trade a flagged claim for a higher goal-nudger score.
 

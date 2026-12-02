@@ -3,11 +3,14 @@ key: new-human-role-in-the-loop-1
 dest: Claude Code
 runtime: any
 origin: lectures/new-human-role-in-the-loop
+requires:
+  - id: m6-remarks
+    source: prompt:eval-loop-1
 produces:
   - id: goal-nudger
     location: ./goal-nudger-eval.md
 callouts:
-  - at: If I choose a vague word
+  - at: If my answer is vague
     say: A quality can be scored once it is something you can observe.
   - at: Once the dimension is clear
     say: Examples at 5, 3 and 1 anchor the scale better than a definition.
@@ -16,18 +19,9 @@ Help me create a goal-nudger for my project plan. A goal-nudger is an eval that 
 
 Groundedness is already checked by `judges/groundedness-judge.md`. This eval is for something else. It should push the agent to be better than it has to be on that one quality.
 
-Ask me at most three questions at a time and wait for my answers. For each round, recommend the answer you infer from my context so I can accept or correct it. Stop after two rounds: if we still cannot say how to score it, propose the narrowest version we can score and say what is left open. Start by offering examples I can choose from or adapt:
+Start from my answer in ./remarks.md about mailing the project plan to my team: the quality is what my answer says is missing. Ask me at most three questions at a time and wait for my answers. For each round, recommend the answer you infer from my context so I can accept or correct it. Stop after two rounds: if we still cannot say how to score it, propose the narrowest version we can score and say what is left open.
 
-- executive crispness
-- commercial sharpness
-- specificity
-- risk awareness
-- actionability
-- reader empathy
-- strategic usefulness
-- sounds like our team
-
-If I choose a vague word, use the remaining question rounds to make it observable. For example, "strategic usefulness" might become: names the tradeoff, states a point of view, and gives the decision-maker a next move.
+If my answer is vague, use the question rounds to make it observable. For example, "not sharp enough" might become: names the tradeoff, states a point of view, and gives the decision-maker a next move.
 
 Once the dimension is clear, show me:
 

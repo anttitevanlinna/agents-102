@@ -19,7 +19,7 @@ What would have to be true first?
 
 ## Make a goal-nudger
 
-Ask the agent to build one goal-nudger with you, for your project plan. A goal-nudger is an eval that scores one quality your team needs and pushes the agent toward it. The agent saves it as `./goal-nudger-eval.md`.
+Ask the agent to build one goal-nudger with you, starting from why you would not mail the project plan yet. A goal-nudger is an eval that scores one quality your team needs and pushes the agent toward it. The agent saves it as `./goal-nudger-eval.md`.
 
 {{prompt:new-human-role-in-the-loop-1}}
 

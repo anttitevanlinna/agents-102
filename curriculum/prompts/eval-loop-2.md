@@ -26,8 +26,8 @@ callouts:
     say: The writer and the judge are separate agents. The judge sees only the project plan.
   - at: When the loop stops
     say: This is what you read when you come back.
-  - at: After round 1, stop
-    say: Round 1 is where your own read joins the loop. After it, the loop runs while you are away.
+  - at: Do not stop
+    say: The loop keeps running while you are away.
 ---
 Run an eval loop using my fixed judge. Never edit judges/groundedness-judge.md.
 
@@ -38,7 +38,7 @@ Starting generation tactic:
 Run at least 3 rounds. After round 3, keep going until there is no longer significant improvement from the previous round.
 
 For each round:
-1. Dispatch a generator subagent. It reads ./generation-tactic.md, ./crux.md without its ## Project plan section, and memory/. It writes the project plan for that round:
+1. Dispatch a generator subagent. It reads ./generation-tactic.md, ./crux.md without its ## Project plan section, and memory/. It writes the project plan for that round, the call and why on top, then the steps:
    - project-plan.md in that round's folder
 2. Dispatch a separate judge subagent. It reads judges/groundedness-judge.md, ./crux.md without its ## Project plan section, memory/, and the project plan for that round, and nothing else. Give it no extra rules, checks or instructions beyond the judge file. It writes the judgment for that round:
    - judgment.md in that round's folder
@@ -55,4 +55,4 @@ When the loop stops:
   - one human decision still needed
 - In chat, show me the same summary in under 12 lines.
 
-After round 1, stop and ask me for remarks on its project plan. Add them to ./remarks.md, then run the remaining rounds without stopping.
+Do not stop for confirmation between rounds.

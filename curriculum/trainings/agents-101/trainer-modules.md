@@ -220,7 +220,7 @@ The one trainer document for Agents 101. Read **Start here** before your first c
 
 **Big idea.** A fixed judge turns human judgment into repeatable steering while the generation tactic learns across rounds.
 
-**Room cues.** Fresh session at the training root. The loop stops once after round 1 for remarks: keep the room for that read, then walk away. The debrief sharpens the tactic without touching the judge. Close on the core close, or the M7 handoff.
+**Room cues.** Fresh session at the training root. Before the loop starts, each person answers the mail test on their Module 3 plan: keep the room for that read, then walk away. The debrief sharpens the tactic without touching the judge. Close on the core close, or the M7 handoff.
 
 **Mood.** Unleashed leverage: *"The loop can keep pressure on the work while I design the yardstick and boundaries."* Check: the student celebrates score improvement without showing what changed, or the judge moved with the generator. Fix: compare the judge hash and quote one tactic rule added from one piece of judge feedback.
 

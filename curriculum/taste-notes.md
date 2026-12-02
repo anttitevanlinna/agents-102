@@ -23,6 +23,22 @@ Append-only stream of editorial calls made on real curriculum text. **Newest at 
 
 ---
 
+## 2026-12-02 — reply length in Agents 101 prompts
+
+Promoted: a length ask serves the student's signal, no magic numbers → `check_prompts.md §46` (2026-12-02 sentence).
+
+### A refused cut: "under 120 words"
+
+The four rules-file debriefs ask "tell me in 3–5 lines". Measured, the replies ran 390–470 words. Proposed swap: "in under 120 words" (tested 123–216 words, kept the evidence per change). Antti on the card: *"lines is easier to grasp for students. I assume it lands roughly in same ballpark. not better like this."* Then: *"I would like to avoid those "magic numbers""* and *"the point is actually to maximize signal for student. Not about the word counts directly."*
+
+The prompt fence has two readers. The agent obeys a word count; the student reads it first and gets a number to police instead of a picture of the reply. "Lines" is what a student can hold. The measure that matters is how much of the reply the learner needs at that moment, not its length.
+
+### Failed rewrites, measured
+
+"One line each" made replies longer (545–1,013 words): the agent then lists every change. "A few short lines" also longer (474–623). Dropping the number does not shorten the reply; it removes the anchor.
+
+---
+
 ## 2026-11-28 — Agents 101 Module 1: the site exercise made over, StoryBrand out
 
 Promoted from this work: help with what only the learner holds ends in an offer and a wait → `check_prompts.md §52`. Already firing: a prompt that names a part gets that part appended → `check_prompts.md §47`.

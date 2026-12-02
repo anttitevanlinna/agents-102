@@ -6,20 +6,20 @@ You do not disappear from this system. You move one level up: you design the loo
 
 ## Good enough for your team, not just for you
 
-Would you let the agent send your briefing to your team without you reading it first?
+Is the project plan good enough that you would mail it to your team now?
 
-What would have to be true before you let the agent hit send?
+What would have to be true first?
 
-- The briefing sounds like it came from your world (Module 1).
+- The project plan sounds like it came from your world (Module 1).
 - The agent has the sources, the current facts and the open questions (Module 2).
 - The agent ran the right searches and weighed different views before writing (Module 3).
 - The agent has boundaries: what it can read, what it never says, which risks stay open (Module 4).
 - A groundedness judge ties names, numbers, claims and recommendations to evidence (Module 5).
-- A goal-nudger scores the briefing on the quality your team needs (Module 6).
+- A goal-nudger scores the project plan on the quality your team needs (Module 6).
 
 ## Make a goal-nudger
 
-Ask the agent to build one goal-nudger with you, for your briefing. A goal-nudger is an eval that scores one quality your team needs and pushes the agent toward it. The agent saves it as `./goal-nudger-eval.md`.
+Ask the agent to build one goal-nudger with you, for your project plan. A goal-nudger is an eval that scores one quality your team needs and pushes the agent toward it. The agent saves it as `./goal-nudger-eval.md`.
 
 {{prompt:new-human-role-in-the-loop-1}}
 
@@ -29,7 +29,7 @@ Ask the agent to build one goal-nudger with you, for your briefing. A goal-nudge
 
 {{figure:two-loops}}
 
-Ask the agent to run the same loop on your briefing again, with the goal-nudger as a second judge.
+Ask the agent to run the same loop on your project plan again, with the goal-nudger as a second judge.
 
 {{prompt:eval-loop-6}}
 
@@ -45,7 +45,7 @@ Today you stand between the agent and the world: the agent drafts, you inspect. 
 
 The new role is to design the loop: what the agent can reach, what it keeps, what stays fixed, what may change, what gets checked every time, what "better" means, and where a person still belongs.
 
-For your briefing, your answer may be draft only, review first, send to yourself first, or send to your team once it passes the groundedness judge and scores high on the goal-nudger. Some briefings never go out without a person.
+For your project plan, your answer may be draft only, review first, send to yourself first, or send to your team once it passes the groundedness judge and scores high on the goal-nudger. Some project plans never go out without a person.
 
 ## I drifted too
 
@@ -81,7 +81,7 @@ Your role in the loop is to set the conditions for giving the system more autono
 **The full agent picture, drawn (2026-09-24, Antti-directed).** `{{figure:agent-picture}}` on `## The full picture, and what it is made of`: the loop as the runtime runs it, model in the cloud, the turn in five steps, checks deliberately absent from the figure (Antti: no such gate inside the loop). Shown once, here; the refrain across the modules points at it. Source `curriculum/figures/agent-picture.md`; protos and the rejected shapes in `protos/a101-agent-picture-*.html`.
 
 
-**§6 carve-out, the answer must be theirs (checked 2026-08-20).** Logged in `pre-cohort-todos.md` as a lecture prompt owing the trainer-demo sweep. It is not: the prompt interviews the student about the quality *their* team needs from *their* briefing, and the beat closes on *"two kinds of judgment on disk"* — the student's disk. A trainer demo returns the wrong machine's answer. The body now names the student's own run beside the prompt, which is §6's tell. Leave it student-run.
+**§6 carve-out, the answer must be theirs (checked 2026-08-20).** Logged in `pre-cohort-todos.md` as a lecture prompt owing the trainer-demo sweep. It is not: the prompt interviews the student about the quality *their* team needs from *their* project plan, and the beat closes on *"two kinds of judgment on disk"* — the student's disk. A trainer demo returns the wrong machine's answer. The body now names the student's own run beside the prompt, which is §6's tell. Leave it student-run.
 
 
 **Story blend, M6 close (2026-09-23).** The slide set is the one in `module-design/a101-story-proposals/blend.md` § Titles, M6, plus `## Make a goal-nudger`, which keeps the prompt. Four points bind. `## Make many, pick the best, keep what won` names a mechanism the training has already run twice, and closes on one mechanism rather than two instruments. `## The better it gets, the less you watch` and `## When did you last read one yourself?` are a counter-voice inside a leverage mood, so each hands over a move: the second one asks for a date and a single piece of work read end to end. `## The full picture, and what it is made of` is the only place the assembly is named, after the last piece lands, and the refrain line sits there rather than in the opener. The future question belongs to M8; this lecture carries none of it.
@@ -92,9 +92,9 @@ Your role in the loop is to set the conditions for giving the system more autono
 
 **Mood target:** empowered builder, not tidy graduation. Lands Module 6's power as a human-role shift: the participant now designs loops, standards, and autonomy boundaries.
 
-**Strategic role:** Turns the grounded eval loop into an operational decision: would you let the agent send your briefing to your team? The question is hypothetical: it asks whether the work is good enough for the team, not just for you. Introduces the goal-nudger as a closing artifact (`./goal-nudger-eval.md`) without turning it into a second full exercise.
+**Strategic role:** Turns the grounded eval loop into a decision: is the project plan good enough that you would mail it to your team now? The question is hypothetical: it asks whether the work is good enough for the team, not just for you. Introduces the goal-nudger as a closing artifact (`./goal-nudger-eval.md`) without turning it into a second full exercise.
 
-**One output, one word, two loops (2026-11-28, Antti).** The briefing is the only output from Module 3 on, and the only word for it here: *"I was very confused between 'briefing' and 'email' as words."* The mail was a hypothetical for *"is this good enough. Not just good enough for me but for our team"*; it became a goal-nudger for a mail nobody writes, and a take-home that needed a mail invented for it. `## Good enough for your team, not just for you` asks the question about the briefing and lists the Module 6 condition beside Modules 1-5, `## Make a goal-nudger` builds that check, and `## Put a second judge in the same loop` runs the second loop on the same `./generation-tactic.md` with both judges. The reflective sections follow, so the goal-nudger they name already exists. Mail stays only in the module's actions callout, as one kind of agent action. Student sims (2026-11-01) liked the varied mail examples as close to their work; one could not see why to start with mail.
+**One output, one word, two loops (Antti 2026-11-28, 2026-12-02).** The project plan is the only output from Module 3 on, and the only word for it (*"yes. project plan it is."*; *briefing* next to *email* had confused him). The opening question is his test, verbatim but for the noun: *"is the strategy good enough that I would mail it to my team now?"* The mail was a hypothetical for *"is this good enough. Not just good enough for me but for our team"*; it became a goal-nudger for a mail nobody writes, and a take-home that needed a mail invented for it. `## Good enough for your team, not just for you` asks the question about the project plan and lists the Module 6 condition beside Modules 1-5, `## Make a goal-nudger` builds that check, and `## Put a second judge in the same loop` runs the second loop on the same `./generation-tactic.md` with both judges. The reflective sections follow, so the goal-nudger they name already exists. Mail stays only in the module's actions callout, as one kind of agent action. Student sims (2026-11-01) liked the varied mail examples as close to their work; one could not see why to start with mail.
 
 **Two loops, drawn (2026-11-28, Antti: "this is 2 loops back to back. It is good. But that might need a bit of UX to tell the progression").** `{{figure:two-loops}}` on `## Put a second judge in the same loop`: first loop with the groundedness judge, the rules carried over, second loop with both judges on the same rules file. The figure carries the progression, so the body adds no sentence for it. Source `curriculum/figures/two-loops.md`.
 

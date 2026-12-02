@@ -12,7 +12,7 @@ callouts:
   - at: Once the dimension is clear
     say: Examples at 5, 3 and 1 anchor the scale better than a definition.
 ---
-Help me create a goal-nudger for my briefing. A goal-nudger is an eval that does not look for errors. It scores one quality my team needs from the briefing and pushes the agent toward it.
+Help me create a goal-nudger for my project plan. A goal-nudger is an eval that does not look for errors. It scores one quality my team needs from the project plan and pushes the agent toward it.
 
 Groundedness is already checked by `judges/groundedness-judge.md`. This eval is for something else. It should push the agent to be better than it has to be on that one quality.
 
@@ -33,7 +33,7 @@ Once the dimension is clear, show me:
 
 1. The dimension name.
 2. A one-sentence definition.
-3. Three examples: a 5/5 briefing excerpt, a 3/5 briefing excerpt, and a 1/5 briefing excerpt.
+3. Three examples: a 5/5 project plan excerpt, a 3/5 project plan excerpt, and a 1/5 project plan excerpt.
 4. The scoring rubric from 1 to 5.
 5. What the eval should ask the agent to improve when the score is 3 or lower.
 

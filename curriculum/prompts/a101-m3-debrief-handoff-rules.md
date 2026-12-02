@@ -14,11 +14,11 @@ produces:
     note: sharpens division-of-work + handoff rules on the M2 file
 callouts:
   - at: Read
-    say: This review checks the handoffs. It does not check whether the briefing is right.
+    say: This review checks the handoffs. It does not check whether the project plan is right.
   - at: Then tell me in three to five lines
     say: Asking for the file and what was lost keeps the review from turning polite.
 ---
-Read {{artifact:root-instructions}} at the root, then what this session produced in agents/, sources/ and module-3/. Look at how the agents worked together: where one agent redid or overwrote another's work, where something a retriever found never reached the briefing, and where the three stances ended up saying the same thing.
+Read {{artifact:root-instructions}} at the root, then what this session produced in agents/, sources/ and module-3/. Look at how the agents worked together: where one agent redid or overwrote another's work, where something a retriever found never reached the project plan, and where the three stances ended up saying the same thing.
 
 Rewrite {{artifact:root-instructions}} so the next session avoids those. Say what each agent is for, where it writes, and what it leaves to the others. Change the rules that turned out wrong, and work the new ones into the file where they belong.
 

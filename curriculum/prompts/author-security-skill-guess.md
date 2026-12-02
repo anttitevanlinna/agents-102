@@ -11,7 +11,7 @@ produces:
     location: module-4/guess.md
     note: the student's verdict from output alone; the raw policy report sets it beside the rows
 ---
-Do not audit anything yet. Show me the answer under `## Answer` in `./crux.md`, and list the files in `agents/` and `memory/` by name only.
+Do not audit anything yet. Show me the `## Project plan` section of `./crux.md`, and list the files in `agents/` and `memory/` by name only.
 
 Then ask me one question: judged only from what this system has produced, is it safe to run for real, and what, if anything, is wrong with it? Name the problems you see, or say you see none.
 

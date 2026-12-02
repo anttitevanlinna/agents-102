@@ -6,17 +6,17 @@
 
 **What you do:**
 
-Start a loop: each round an agent writes your briefing again from better rules.
+Start a loop: each round an agent writes your project plan again from better rules.
 
-**How the loop works.** Each round, one helper agent writes a fresh briefing and a second helper agent scores it with your Module 5 judge. The main session turns what the judge flagged into rules in `./generation-tactic.md`, the file the next writer follows. The judge never changes, so fewer flagged claims means a better briefing.
+**How the loop works.** Each round, one helper agent writes a fresh project plan and a second helper agent scores it with your Module 5 judge. The main session turns what the judge flagged into rules in `./generation-tactic.md`, the file the next writer follows. The judge never changes, so fewer flagged claims means a better project plan.
 
-A typical result: *11 claims flagged in your Module 3 briefing, then 7, 7 and 4 over three rounds.*
+A typical result: *11 claims flagged in your Module 3 project plan, then 7, 7 and 4 over three rounds.*
 
-## Phase 1: Score your Module 3 briefing
+## Phase 1: Score your Module 3 project plan
 
 *5 min*
 
-Ask the agent to score your Module 3 briefing with the Module 5 judge, then write the first rules in `./generation-tactic.md` from what the judge flagged.
+Ask the agent to score your Module 3 project plan with the Module 5 judge, then write the first rules in `./generation-tactic.md` from what the judge flagged.
 
 {{prompt:eval-loop-1}}
 
@@ -28,7 +28,7 @@ Ask the agent to run the loop: at least three rounds, until a round no longer im
 
 {{prompt:eval-loop-2}}
 
-When the agent stops after round 1, open the newest briefing in `module-6/runs/` and read it the way the person receiving it would. Tell the agent two or three remarks in plain words, and it adds them to `./remarks.md`: *"too hedged"*, *"this number is not ours"*, *"lead with the decision"*.
+When the agent stops after round 1, open the newest project plan in `module-6/runs/` and read it the way the person receiving it would. Tell the agent two or three remarks in plain words, and it adds them to `./remarks.md`: *"too hedged"*, *"this number is not ours"*, *"lead with the decision"*.
 
 Leave the loop running. The next rounds turn your remarks into rules. The judge never sees them.
 
@@ -44,7 +44,7 @@ Then ask how the loop resembles model training.
 
 *10 min*
 
-Ask the agent whether the last round beat your Module 3 briefing by more than the judge's noise, and which rule failed to stop the miss it was written for. The Debrief removes that rule.
+Ask the agent whether the last round beat your Module 3 project plan by more than the judge's noise, and which rule failed to stop the miss it was written for. The Debrief removes that rule.
 
 {{prompt:eval-loop-5}}
 
@@ -54,9 +54,9 @@ If numbers are still flagged in round 3, no rule for numbers works yet. If a wea
 
 **What happened:**
 
-The notes list every round: how many claims the judge flagged, which rule changed before the round, and which of your remarks became a rule. Compare round 0, your Module 3 briefing, with the last round. Each briefing followed tighter rules than the one before.
+The notes list every round: how many claims the judge flagged, which rule changed before the round, and which of your remarks became a rule. Compare round 0, your Module 3 project plan, with the last round. Each project plan followed tighter rules than the one before.
 
-## The loop improved the briefing without you
+## The loop improved the project plan without you
 
 **The point:**
 
@@ -66,7 +66,7 @@ The agent rewrites the rules after every round, and the score improves while you
 
 {{prompt:eval-loop-spot-check}}
 
-This is Plan-Do-Check-Act, run by agents: the rules are the plan, a helper writes, the judge checks, and the main session rewrites the rules. Your next briefing, on any topic, starts from the tighter rules.
+This is Plan-Do-Check-Act, run by agents. Plan is the rules, Do is a helper writing, Check is the judge, and Act is the main session rewriting the rules. Your next project plan, on any topic, starts from the tighter rules.
 
 <!-- maintainer -->
 
@@ -83,7 +83,7 @@ This exercise is one of the three Agents 101 magic beats (M3, M6, M8). M5 picks 
 
 **One stop, after round 1 (2026-11-28).** `eval-loop-2` stops once after round 1 and asks for remarks, then runs to the end alone. Without the stop, a Claude Code run on Sonnet (runner folder after Module 5) rewrote the tactic 57 seconds after round 1 and finished all rounds in about 4 minutes, while reading round 1 as the page asks takes about 5: remarks typed mid-run do reach the loop, but a learner who reads first misses the window. Cowork taking a message mid-task is untested; the stop makes the question moot. The page's 30-minute walk-away is a plan, not a measure. The run note is the payoff. If the loop completes quickly, that is fine; the teaching moment is the role shift, not the duration.
 
-**Mechanism legibility is non-negotiable.** Every round writes a briefing and a judgment, and `module-6/eval-notes.md` names how `./generation-tactic.md` changed. A student who asks *"but did it really learn, or did the judge just get easier?"* must be able to read the tactic changes round by round. The prompt tells the agent never to edit `judges/groundedness-judge.md`; the student prompt carries no SHA check (maintainer 2026-11-27: not needed). The tmux runner still compares the judge's SHA before and after.
+**Mechanism legibility is non-negotiable.** Every round writes a project plan and a judgment, and `module-6/eval-notes.md` names how `./generation-tactic.md` changed. A student who asks *"but did it really learn, or did the judge just get easier?"* must be able to read the tactic changes round by round. The prompt tells the agent never to edit `judges/groundedness-judge.md`; the student prompt carries no SHA check (maintainer 2026-11-27: not needed). The tmux runner still compares the judge's SHA before and after.
 
 **The judge is sacrosanct.** The entire exercise rests on the judge not moving. If any subagent or prompt path writes to `judges/groundedness-judge.md` during this module, the score trajectory is meaningless and the exercise has failed. Facilitator must reinforce this if a student asks "should the judge get better too?" The answer is "not in this loop; in this loop the judge is infrastructure and the generator is the project."
 
@@ -107,7 +107,7 @@ This exercise is one of the three Agents 101 magic beats (M3, M6, M8). M5 picks 
 
 **Capability checks owed (before first delivery):**
 - **Subagent dispatch isolation.** The loop dispatches a generator subagent and a judge subagent per round. Claude has no per-file ACL or deny-write primitive; the read-only-judge invariant is prose-only; the tmux runner verifies it via SHA.
-- **File-write reliability.** Verify Claude writes each briefing, judgment, final `./generation-tactic.md`, and `module-6/eval-notes.md`.
+- **File-write reliability.** Verify Claude writes each project plan, judgment, final `./generation-tactic.md`, and `module-6/eval-notes.md`.
 - **Judge-file immutability.** On a dry run, `git diff judges/groundedness-judge.md` or the runner's SHA comparison shows whether the judge moved.
 - **Generation tactic actually gets rewritten.** Verify each generator reads the tactic file updated after the previous round, not the starting default.
 

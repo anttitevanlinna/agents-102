@@ -6,7 +6,7 @@
 
 ## A test-and-fix loop collapses the error rate
 
-Say your briefing is 10% fabricated, and a detector catches 90% of those claims. Fix what it flags, then test again.
+Say your project plan is 10% fabricated, and a detector catches 90% of those claims. Fix what it flags, then test again.
 
 Round 1: 10% → 1%.
 Round 2: 1% → 0.1%.
@@ -63,7 +63,7 @@ Have the agent propose. Check the proposal against sources or a judge. Then appl
 
 ## A drift signal, never proof
 
-Run the same briefing prompt twice from the same sources, in two sessions. Compare what stays and what changes.
+Run the same project plan prompt twice from the same sources, in two sessions. Compare what stays and what changes.
 
 A stable claim can still be unsupported. Drift is a warning, not proof of fabrication. Two sessions give you a demo; the signal firms up at five to ten.
 <!-- maintainer -->
@@ -77,7 +77,7 @@ A stable claim can still be unsupported. Drift is a warning, not proof of fabric
 
 **Placement in module:** After Connections, before the exercise. Primes the empirical-method-selection frame; the exercise runs the benchmark on the student's own M3 material. All four detectors are practised in the exercise. Lecture and exercise are tightly coupled now.
 
-**Family-A alignment (2026-07-02):** the compound-reliability passage is a worded subjunctive illustration labeled "an illustration, not a measurement" in body; the `0.85^10` notation and the derived customer-service percentages (95% each = 86%) were dropped, and the closing shorthand no longer names the constants (`theory-audit.md` § Family A). Zombie-stat guard: do not re-promote the constant to a measured figure or re-add notation. The flip-the-math passage keeps its "Say your briefing has..." illustrative framing.
+**Family-A alignment (2026-07-02):** the compound-reliability passage is a worded subjunctive illustration labeled "an illustration, not a measurement" in body; the `0.85^10` notation and the derived customer-service percentages (95% each = 86%) were dropped, and the closing shorthand no longer names the constants (`theory-audit.md` § Family A). Zombie-stat guard: do not re-promote the constant to a measured figure or re-add notation. The flip-the-math passage keeps its "Say your project plan has..." illustrative framing.
 
 **Story blend, M5 slides (2026-09-23).** The lecture projects as `##` slides per `module-design/a101-story-proposals/blend.md` § Titles, M5. Four points bind. `## You have done this before` is a backward callback to the three stances and the framework, never a forward pointer. `## A drift signal, never proof` is the module's only self-consistency beat; its two-runs framing sits before the exercise, so it primes what the benchmark is not. `## A test-and-fix loop collapses the error rate` holds the second half of the compound-reliability pair on its own slide, which is what keeps both halves inside the 210-word cap (`check_lectures.md` §5); the blend's list names eight headers and the size gate is why the deck carries more. `## Don't pick a method. Run the candidates.` is the existing lead-in of the same words, and the backing block binds a claim to that string.
 
@@ -136,7 +136,7 @@ OODA
 **Watch-fors (deferred to facilitator notes pass):**
 - **"Just use a better model."** Student hears "fabrication is permanent" and asks whether the next model fixes it. Coach: *"Less, but not zero. The shape of the technology makes some level permanent. Design around it."*
 - **"What about RAG / vector databases / fine-tuning?"** Technical student asks. Coach: *"Those help with grounding by giving the agent better raw material. They don't change the detection job. The candidates still apply — they're measuring the output, not the retrieval."*
-- **"Can't I just pick the best one and skip the benchmark?"** Impatient student. Coach: *"On what basis? You don't know what your briefing's failure modes are until you measure. The benchmark IS the method selection — skipping it means picking by vibe."*
+- **"Can't I just pick the best one and skip the benchmark?"** Impatient student. Coach: *"On what basis? You don't know what your project plan's failure modes are until you measure. The benchmark IS the method selection — skipping it means picking by vibe."*
 - **Compound reliability math resistance.** Some students will want to argue the 85% number. Coach: *"The number is illustrative. Whatever YOUR number is, run the math. The compounding is the real point."*
 
 **Length:** one deck, every slide inside the cap (`node scripts/check-slide-size.js --file curriculum/lectures/grounded.md --report`). Above the prework-reading band, because it is projected and talked through rather than read cold. Delivered in-room (10-12 min). Four candidates need paragraph-each treatment but each paragraph stays tight because the exercise carries the depth.

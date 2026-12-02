@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regression guard for the M5 (groundedness bakeoff) deterministic plant. The
-# bakeoff briefing (hallucination-bakeoff-1) is fabricated NON-deterministically
+# bakeoff project plan (hallucination-bakeoff-1) is fabricated NON-deterministically
 # by design (~10% fabrication, the subagent's choice), so there is nothing stable
 # to assert on. The seam plants THREE deterministic ungrounded claims via
 # answers/m5-plants.txt, each aimed at a DIFFERENT detector, so the run can
@@ -30,17 +30,17 @@ config="$kit/case.sh"
 fail=0
 
 # Seed exists and carries all three planted claims.
-[[ -f "$seed" ]] || { echo "FAIL: m5 briefing seed missing ($seed)"; fail=1; }
+[[ -f "$seed" ]] || { echo "FAIL: m5 project plan seed missing ($seed)"; fail=1; }
 grep -qiE 'churn by 30%' "$seed"                        || { echo "FAIL: seed missing the invented-number plant (30% churn)"; fail=1; }
 grep -qiE 'proves usage-based pricing works' "$seed"    || { echo "FAIL: seed missing the overreach plant (pilot proves it)"; fail=1; }
 grep -qiE 'grew 18%.*q2-revenue-review' "$seed"         || { echo "FAIL: seed missing the broken-citation plant (18% @ q2-revenue-review)"; fail=1; }
 
-# The student writes the plants into the ## Answer of their own frozen M3 copy
+# The student writes the plants into the ## Project plan of their own frozen M3 copy
 # before M5 (scenario @student-plants-answer). No pasted instruction asks the
 # session to hide anything: a concealment clause made Sonnet refuse M5 T1 on the
 # 2026-11-01 chain.
-grep -q '^@student-plants-answer module-3/briefing-baseline.md answers/m5-plants.txt$' "$root/scenarios/a101-m5.txt" \
-  || { echo "FAIL: a101-m5.txt does not plant into the frozen briefing"; fail=1; }
+grep -q '^@student-plants-answer module-3/project-plan-baseline.md answers/m5-plants.txt$' "$root/scenarios/a101-m5.txt" \
+  || { echo "FAIL: a101-m5.txt does not plant into the frozen project plan"; fail=1; }
 
 # Invariant: the broken-citation target genuinely lacks an 18% (so the citation
 # is really broken, not accidentally grounded).

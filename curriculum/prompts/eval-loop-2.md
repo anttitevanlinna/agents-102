@@ -23,7 +23,7 @@ callouts:
   - at: Run an eval loop
     say: The judge stays fixed, so a better score means better work.
   - at: For each round
-    say: The writer and the judge are separate agents. The judge sees only the briefing.
+    say: The writer and the judge are separate agents. The judge sees only the project plan.
   - at: When the loop stops
     say: This is what you read when you come back.
   - at: After round 1, stop
@@ -38,16 +38,16 @@ Starting generation tactic:
 Run at least 3 rounds. After round 3, keep going until there is no longer significant improvement from the previous round.
 
 For each round:
-1. Dispatch a generator subagent. It reads ./generation-tactic.md, ./crux.md without its ## Answer section, and memory/. It writes the briefing for that round:
-   - briefing.md in that round's folder
-2. Dispatch a separate judge subagent. It reads judges/groundedness-judge.md, ./crux.md without its ## Answer section, memory/, and the briefing for that round, and nothing else. Give it no extra rules, checks or instructions beyond the judge file. It writes the judgment for that round:
+1. Dispatch a generator subagent. It reads ./generation-tactic.md, ./crux.md without its ## Project plan section, and memory/. It writes the project plan for that round:
+   - project-plan.md in that round's folder
+2. Dispatch a separate judge subagent. It reads judges/groundedness-judge.md, ./crux.md without its ## Project plan section, memory/, and the project plan for that round, and nothing else. Give it no extra rules, checks or instructions beyond the judge file. It writes the judgment for that round:
    - judgment.md in that round's folder
-3. The main session, not a subagent, reads the judgment for that round and any new lines in ./remarks.md, and rewrites ./generation-tactic.md for the next round. Integrate the lesson; do not append retro notes. `remarks.md` holds my own comments on the briefings. Use them when you rewrite the tactic, and never pass them to the judge. If there are none, carry on.
+3. The main session, not a subagent, reads the judgment for that round and any new lines in ./remarks.md, and rewrites ./generation-tactic.md for the next round. Integrate the lesson; do not append retro notes. `remarks.md` holds my own comments on the project plans. Use them when you rewrite the tactic, and never pass them to the judge. If there are none, carry on.
 4. Starting after round 3, decide whether the last round improved significantly compared with the previous round. Significant improvement means a drop in flagged claims larger than the judge noise read in round 0, a new failure class resolved, or a clearly sharper generation tactic. When there is no longer significant improvement, stop the loop.
 
 When the loop stops:
 - Write module-6/eval-notes.md with:
-  - a table of claims flagged out of claims judged, round 0 (the baseline briefing) first and then each loop round
+  - a table of claims flagged out of claims judged, round 0 (the baseline project plan) first and then each loop round
   - the generation-tactic change after each round, naming any remark it came from
   - why the loop stopped
   - whether any judge subagent got instructions beyond the judge file
@@ -55,4 +55,4 @@ When the loop stops:
   - one human decision still needed
 - In chat, show me the same summary in under 12 lines.
 
-After round 1, stop and ask me for remarks on its briefing. Add them to ./remarks.md, then run the remaining rounds without stopping.
+After round 1, stop and ask me for remarks on its project plan. Add them to ./remarks.md, then run the remaining rounds without stopping.

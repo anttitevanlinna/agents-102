@@ -48,7 +48,7 @@ The agent already has the whole internet in its head. Your job is to tell it whi
 
 *"Work from the rules I've set up (`CLAUDE.md` team and `CLAUDE.local.md` personal both load automatically), plus the observations at `observations/`, the ADRs, and the skills available by name in this session. That's everything you have. Go."*
 
-*"The subagent must NOT read: `module-5/briefing.md`, `module-5/claim-pool.md`, `module-5/scoreboard.md`, anything in `module-5/detectors/`."*
+*"The subagent must NOT read: `module-5/project-plan.md`, `module-5/claim-pool.md`, `module-5/scoreboard.md`, anything in `module-5/detectors/`."*
 
 ---
 
@@ -148,7 +148,7 @@ The agent's defaults are well-rehearsed: append rather than rewrite, wall of tex
 
 **When the eval has to be candid, tell the agent not to summarize the artifact in chat after writing it.** A summary spoils the read. If you (or the next agent) are about to evaluate the briefing without bias, the briefing's content must not leak into context. *Only confirm that the file exists.* The agent's instinct to recap is the default. The discipline of suppressing it is the move.
 
-*"When the subagent finishes, do not summarize the briefing in chat. Only confirm that `module-5/briefing.md` exists."*
+*"When the subagent finishes, do not summarize the project plan in chat. Only confirm that `module-5/project-plan.md` exists."*
 
 ---
 

@@ -32,7 +32,7 @@ Aim for roughly one claim in ten made up or stretched. It is enough for the chec
 
 Ask Claude to turn the briefing into a pool of claims the checks can score.
 
-{{prompt:hallucination-bakeoff-2}}
+{{prompt:apt101-hallucination-bakeoff-2}}
 
 ## Phase 2: Run four checks
 
@@ -44,12 +44,12 @@ All four run at once. If one starts reading far beyond the evidence, stop it, st
 
 <div class="rt-code">
 
-{{prompt:hallucination-bakeoff-3}}
+{{prompt:apt101-hallucination-bakeoff-3}}
 
 </div>
 <div class="rt-cowork">
 
-{{prompt:hallucination-bakeoff-4}}
+{{prompt:apt101-hallucination-bakeoff-4}}
 
 </div>
 
@@ -63,7 +63,7 @@ A fifth agent checks every claim against the evidence and measures each method: 
 
 Before it runs, the team lead reads the four methods aloud from the phase 2 files. Each of you writes on a post-it which one will catch the most, and why, in one line. Face down until the scoreboard lands.
 
-{{prompt:hallucination-bakeoff-5}}
+{{prompt:apt101-hallucination-bakeoff-5}}
 
 Turn the post-its over. Whoever called it says what they saw that the others didn't; whoever missed says what they trusted instead.
 
@@ -73,7 +73,7 @@ Ask Claude to explain the two columns using your own rows.
 
 Then ask Claude to set what you just did beside the usual way of checking a research summary. Each of you answers its question about what surprised you, one sentence each, and the team lead types all three.
 
-{{prompt:hallucination-bakeoff-7}}
+{{prompt:apt101-hallucination-bakeoff-7}}
 
 Push back on a surprise that could belong to anyone: "the scoreboard was interesting". Point at the row, the number, and what it means for the next summary that reaches a priority call.
 

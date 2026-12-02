@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# The M3 briefing is frozen (three-minds-one-synthesis-4 -> module-3/briefing-
-# baseline.md), scored in M5 (hallucination-bakeoff-1-frozen copies its ## Answer
+# The M3 project plan is frozen (three-minds-one-synthesis-4 -> module-3/project-plan-baseline.md), scored in M5 (hallucination-bakeoff-1-frozen copies its ## Project plan
 # word for word; -9 writes module-5/baseline-score.md) and judged as round 0 in
-# M6 (eval-loop-1). The M5 plants can no longer ride a tail into a fresh briefing
+# M6 (eval-loop-1). The M5 plants can no longer ride a tail into a fresh project plan
 # ("Do not fix, extend or reword it"), so the student writes them into the
-# frozen copy's ## Answer before M5 starts, and every later count sees the same
+# frozen copy's ## Project plan before M5 starts, and every later count sees the same
 # text. Checks: plant helper, scenario order, answers, assertions.
 # Run: bash tests/a101-freeze-chain.test.sh
 set -uo pipefail
@@ -19,7 +18,7 @@ keys() { grep -vE '^[[:space:]]*(#|$|\*)' "$1" | awk '{print $1}' | tr '\n' ' ' 
 
 echo "[test] scenario order"
 [[ "$(keys "$S/a101-m3.txt")" == *"three-minds-one-synthesis-1 three-minds-one-synthesis-4 a101-m3-debrief-handoff-rules"* ]] \
-  && ok "m3 freezes the briefing before the debrief" || bad "m3: $(keys "$S/a101-m3.txt")"
+  && ok "m3 freezes the project plan before the debrief" || bad "m3: $(keys "$S/a101-m3.txt")"
 [[ "$(keys "$S/a101-m4a.txt")" == "author-security-skill-guess "* ]] && ok "m4a opens with the guess" || bad "m4a: $(keys "$S/a101-m4a.txt")"
 [[ "$(keys "$S/a101-m5.txt")" == "@student-plants-answer hallucination-bakeoff-1-frozen hallucination-bakeoff-2 hallucination-bakeoff-3 hallucination-bakeoff-marks hallucination-bakeoff-5 hallucination-bakeoff-8 hallucination-bakeoff-9 a101-m5-debrief-groundedness-rules" ]] \
   && ok "m5: plant, frozen copy, marks, score" || bad "m5: $(keys "$S/a101-m5.txt")"
@@ -42,14 +41,14 @@ grep -q 'fresh-briefing.md' "$ROOT/run-a101.sh" && bad "m6 T1 still expects fres
 
 echo "[test] a101_student_plants_answer"
 SB="$(mktemp -d)"; trap 'rm -rf "$SB"' EXIT
-printf '# Crux\n\n## Question\nQ?\n\n## Answer\nLine one.\nLine two.\n\n## Doubted line\n> Line two.\nWhy: x\n' > "$SB/b.md"
+printf '# Crux\n\n## Question\nQ?\n\n## Project plan\nLine one.\nLine two.\n\n## Doubted line\n> Line two.\nWhy: x\n' > "$SB/b.md"
 printf 'Planted A. Planted B.\n' > "$SB/p.txt"
 a101_student_plants_answer "$SB/b.md" "$SB/p.txt" >/dev/null 2>&1 && ok "plants" || bad "helper failed"
-awk '/^## Answer/{a=1;next} /^## /{a=0} a' "$SB/b.md" | grep -q 'Planted A. Planted B.' && ok "inside ## Answer" || bad "plant not in ## Answer: $(cat "$SB/b.md")"
+awk '/^## Project plan/{a=1;next} /^## /{a=0} a' "$SB/b.md" | grep -q 'Planted A. Planted B.' && ok "inside ## Project plan" || bad "plant not in ## Project plan: $(cat "$SB/b.md")"
 grep -q '^## Doubted line' "$SB/b.md" && [[ "$(grep -c 'Planted A' "$SB/b.md")" -eq 1 ]] && ok "doubted line kept, planted once" || bad "file damaged"
 a101_student_plants_answer "$SB/b.md" "$SB/p.txt" >/dev/null 2>&1 && bad "planted twice" || ok "refuses a second plant"
 printf '# no answer\n' > "$SB/n.md"
-a101_student_plants_answer "$SB/n.md" "$SB/p.txt" >/dev/null 2>&1 && bad "planted without ## Answer" || ok "refuses a file with no ## Answer"
+a101_student_plants_answer "$SB/n.md" "$SB/p.txt" >/dev/null 2>&1 && bad "planted without ## Project plan" || ok "refuses a file with no ## Project plan"
 
 echo "[test] $pass passed, $fail failed"
 [[ $fail -eq 0 ]]

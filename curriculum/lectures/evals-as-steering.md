@@ -8,7 +8,7 @@ Put an eval in a loop and the work improves: the agent writes, the judge checks,
 
 ## Your judge is the first kind of eval
 
-You tested the Module 5 judge once, and it can now check any briefing.
+You tested the Module 5 judge once, and it can now check any project plan.
 
 [Groundedness protects the floor](slides/groundedness-protects-the-floor.md)
 
@@ -18,9 +18,9 @@ You tested the Module 5 judge once, and it can now check any briefing.
 
 The Module 5 judge goes into a loop.
 
-In round 1 a helper agent writes a briefing. The judge scores the briefing and says what is wrong with each flagged claim. The main session turns that feedback into rules in `./generation-tactic.md`. Rounds 2 and 3 follow the better rules, and the score improves with nobody editing.
+In round 1 a helper agent writes a project plan. The judge scores the project plan and says what is wrong with each flagged claim. The main session turns that feedback into rules in `./generation-tactic.md`. Rounds 2 and 3 follow the better rules, and the score improves with nobody editing.
 
-You walk away. When you return, the agent's notes show each round's score and what changed. The judge never changed, so a better score means a better briefing.
+You walk away. When you return, the agent's notes show each round's score and what changed. The judge never changed, so a better score means a better project plan.
 
 ## The answer is never "the eval passed"
 

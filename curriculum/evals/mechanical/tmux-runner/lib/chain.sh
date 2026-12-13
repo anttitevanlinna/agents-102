@@ -151,3 +151,13 @@ runner_restore_skills() {
     && rm -rf "$_RUNNER_SKILLS_SNAP" \
     && echo "[runner] $_RUNNER_SKILLS_SRC restored to its pre-run snapshot" >&2
 }
+
+seed_resume_sentinels() {
+  # --from-turn N opens a fresh run dir, but the Stop hook numbers turns by
+  # counting turn-*.done files, so the first resumed reply would land as
+  # turn-1.done while the runner waits for turn-N.done (Mac run 2026-12-13:
+  # the M3 resume at turn 8 needed the markers added by hand). Seed the
+  # skipped turns. $1=sentinel dir, $2=first turn to run.
+  local dir="$1" from="$2" n
+  for (( n = 1; n < from; n++ )); do touch "$dir/turn-$n.done"; done
+}

@@ -98,6 +98,7 @@ run_id="$(date +%Y%m%d-%H%M%S)-$$"
 run_dir="$HERE/out/a101-$module-$run_id"
 sentinel_dir="$run_dir/sentinels"
 mkdir -p "$sentinel_dir"
+seed_resume_sentinels "$sentinel_dir" "$from_turn"
 run_register "a101-$module" "$run_dir"           # .module for prune; chain pointer if chained
 
 timeout_explicit=0

@@ -21,6 +21,8 @@ Canonical registry for the trainings' terms of art. Fourth sibling of `backing-f
 | **task** | the work item; prefer the concrete noun in prose (the ticket, the feature, the bug) | the task **lands**; the session **sits** |
 | **run** (noun) | reserved | legal only as: test/CI/eval executions (*the test run*, *an eval run*); the completed delegated execution read from outside (*the un-packaged run*, *a run you weren't watching*, *mid-run* of a send-off), the execution-record sense, sibling of the test run; verbatim quotes (Ronacher's *"Agent run duration: 10 hours"*); artifact/path/branch names (`RUN-NOTES.md`, `m4/<slug>`); **long-running** as the field adjective (*a long-running session*) |
 | run (verb) | unrestricted | *run the prompt*; the module title *Run the first experiment* |
+| **conversation** | the message history the model reads (context lectures: *it reads the whole conversation every time*) | never the Cowork or Claude Code unit the learner starts, adds a folder to or stays in: that is a **session** (Antti 2026-11-28, Agents 101 First steps) |
+| **prompt** | what the learner gives the agent, boxed or typed | never *request* for it (Antti 2026-11-28: *"request" is not the right word in prompting in this training*); *request* stays for a tool call or a bot's call to a backend |
 
 Noun-run for the agent sitting is banned in student-facing body, engineers don't say it. The boundary test: are you in it, or reading its return? In it → *session*; examining the completed delegated execution (its return, transcript, artifacts) → *run* is legal, same family as the CI run. `diagnose-and-resend.md` holds both senses correctly and is the exemplar for each. Enforcement: `check_student_facing.md §21b`.
 

@@ -23,6 +23,25 @@ Append-only stream of editorial calls made on real curriculum text. **Newest at 
 
 ---
 
+## 2026-12-13 — Agents 101 First steps redo
+
+Promoted: lead-in mechanics → `check_prompts.md §2` tells, now blocked by the voice lock; the download fallback → `check_platform_and_boundaries.md §55`; "prompt" and "session" → `vocabulary.md`.
+
+### A refused cut: "Ask Claude to make a game"
+
+The redo shortened heading 1 to "Make a game", the side-rail label. Antti: *"previous was better: Good to intro Claude making things"*. The heading is the learner's first sight of the course's claim, that Claude makes things; the three words carry the subject. The rail keeps the short label.
+
+### Cuts he asked for
+
+- *"The agent also adds a line to CLAUDE.md, the file Claude reads first in every session in agents-101, so it can find your place when you come back."* → *"not needed to disclose."* The prompt carries the mechanism; explaining it on the page turns a lead-in into a lesson about a file the learner has not met.
+- *"Stay in the same session."* → *"not actually needed."* The learner is already there. An instruction to stay put is noise, on the calendar step too.
+
+### Old text is not approved text
+
+*"all in all: terrible text. Needs full redo"*, then *"Note: original had gross mistakes too"*. The first round patched what he had flagged and left old lines standing. The second round read every line against the full compendiums and found old faults: the terminal calendar step told the learner to save the screenshot into `agents-101` while its prompt says *"find the most recent screenshot on my machine"*, and the download fallback said *"drag the file"* where Safari hands over a folder.
+
+---
+
 ## 2026-12-02 — reply length in Agents 101 prompts
 
 Promoted: a length ask serves the student's signal, no magic numbers → `check_prompts.md §46` (2026-12-02 sentence).

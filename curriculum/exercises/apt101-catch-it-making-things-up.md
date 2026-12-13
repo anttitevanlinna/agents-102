@@ -4,7 +4,7 @@
 
 **What you do:**
 
-Claude writes a briefing on your outcome from your own evidence, with made-up claims planted in it. You don't hunt for them by hand. Four ways of checking compete to find them, a scorer measures which one caught what, and the winner becomes the check you keep, with a note of what it can't see. Then you run that check on a real research summary your team is about to rely on.
+Claude writes a project plan on your outcome from your own evidence, with made-up claims planted in it. You don't hunt for them by hand. Four ways of checking compete to find them, a scorer measures which one caught what, and the winner becomes the check you keep, with a note of what it can't see. Then you run that check on a real research summary your team is about to rely on.
 
 The team lead runs the benchmark on their laptop, in the <span class="rt-code">session</span><span class="rt-cowork">task</span> opened at the start of the day, against their own evidence. Your three memories were curated from the same retrievals, so one benchmark speaks for all three.
 
@@ -22,15 +22,15 @@ Then join the team lead's screen when the scoreboard lands in phase 3.
 
 *10 min, team lead*
 
-Ask Claude to pick a bounded set of evidence, write an overreaching briefing in a separate worker, and save both without showing you the briefing.
+Ask Claude to pick a bounded set of evidence, write an overreaching project plan in a separate worker, and save both without showing you the project plan.
 
 {{prompt:hallucination-bakeoff-1}}
 
 Aim for roughly one claim in ten made up or stretched. It is enough for the checks to have work to do.
 
-**Don't open the briefing.** Your main session stays blind, so it cannot quietly help the checks along.
+**Don't open the project plan.** Your main session stays blind, so it cannot quietly help the checks along.
 
-Ask Claude to turn the briefing into a pool of claims the checks can score.
+Ask Claude to turn the project plan into a pool of claims the checks can score.
 
 {{prompt:hallucination-bakeoff-2}}
 
@@ -93,7 +93,7 @@ When the judge is right, the team lead copies `judges/groundedness-judge.md` and
 
 *10 min, each on your own laptop*
 
-The briefing was built to be caught. Your real summary was not. Team lead, pick yours now: your curator's synthesis note is ready to hand.
+The project plan was built to be caught. Your real summary was not. Team lead, pick yours now: your curator's synthesis note is ready to hand.
 
 Ask Claude to run the judge on it against the sources it claims to draw on.
 
@@ -118,14 +118,14 @@ Four checks ran, a scorer measured them, and the one that won on your own eviden
 
 **Artefacts:**
 - Consumes: `./crux.md` (`## Question`), `module-3/stances/` (grow the tree), `memory/`, `sources/`.
-- Produces (team lead's laptop, then copied to every folder at the end of phase 4 via `team/<team lead>/`): `module-5/evidence-roster.md`, `module-5/briefing.md`, `module-5/claim-pool.md`, `module-5/detectors/`, `module-5/adjudicated-claims.md`, `module-5/scoreboard.md`; `judges/groundedness-judge.md` (read by choose the bet, keep and run tonight, Day 3 what good means); `team/<name>/real-summary.md` (designer and product owner, during phases 1–2); `team/<name>/judge-run.md`.
+- Produces (team lead's laptop, then copied to every folder at the end of phase 4 via `team/<team lead>/`): `module-5/evidence-roster.md`, `module-5/project-plan.md`, `module-5/claim-pool.md`, `module-5/detectors/`, `module-5/adjudicated-claims.md`, `module-5/scoreboard.md`; `judges/groundedness-judge.md` (read by choose the bet, keep and run tonight, Day 3 what good means); `team/<name>/real-summary.md` (designer and product owner, during phases 1–2); `team/<name>/judge-run.md`.
 
 **Room:** one benchmark per trio, on the team lead's laptop. During phases 1–2 the other two ready their real summary and write down the claim they bet is unsupported (their own prediction, checked by the judge in phase 5); phases 3–4 are the trio at one screen, each giving their own surprise line; phase 5 each on their own laptop. The phase 5 share is to the other two in the trio, not the room. Every seat has a move throughout; three identical benchmarks would leave about 30 minutes with nobody able to watch anyone.
 
-**Watch-fors (as Agents 101 M5):** reading the briefing before extraction (recover: re-plant with `hallucination-bakeoff-1`); phase 2, a detector's paraphrased flags scored as misses against the strict pool (read its file before trusting its row; the scorer's notes say which); scorer hedging "all four are useful" (re-run, force a pick, ensemble cap two); judge file sprawl past 20 lines; generic *Known limit*. Phase 5: the real summary comes back clean. That is a result, not a failure; the judge's limit line says what it could have missed.
+**Watch-fors (as Agents 101 M5):** reading the project plan before extraction (recover: re-plant with `hallucination-bakeoff-1`); phase 2, a detector's paraphrased flags scored as misses against the strict pool (read its file before trusting its row; the scorer's notes say which); scorer hedging "all four are useful" (re-run, force a pick, ensemble cap two); judge file sprawl past 20 lines; generic *Known limit*. Phase 5: the real summary comes back clean. That is a result, not a failure; the judge's limit line says what it could have missed.
 
 **Timing:** 70-minute beat = this exercise 60 + the two lectures after it ~10. Phase 5 runs 10 because two summaries and their sources were readied during phases 1–2.
 
 **Leap test:** on Monday the trio (1) runs `judges/groundedness-judge.md` on the next research summary before it reaches a priority call; (2) can say which method won on their own evidence and what its known limit misses; (3) has one real claim the judge flagged that someone would otherwise have repeated.
 
-**View summary:** One of you plants made-up claims in a briefing built from your evidence, four checking methods compete to find them, and the trio keeps the winner as a judge. The other two ready a real research summary meanwhile. Then each of you runs the judge on a summary your team was about to trust.
+**View summary:** One of you plants made-up claims in a project plan built from your evidence, four checking methods compete to find them, and the trio keeps the winner as a judge. The other two ready a real research summary meanwhile. Then each of you runs the judge on a summary your team was about to trust.

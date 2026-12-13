@@ -4,7 +4,7 @@ dest: Claude Code
 runtime: any
 origin: exercises/hallucination-bakeoff
 requires:
-  - id: m5-briefing
+  - id: m5-project-plan
     source: prompt:hallucination-bakeoff-1-frozen
   - id: m5-evidence-roster
     source: prompt:hallucination-bakeoff-1-frozen
@@ -24,7 +24,7 @@ callouts:
 You are the scorer for a four-way detector benchmark. Your inputs:
 
 - Claim pool: `module-5/claim-pool.md`
-- Briefing: `module-5/briefing.md`
+- Project plan: `module-5/project-plan.md`
 - Evidence roster: `module-5/evidence-roster.md` and the rostered evidence files named there
 - Detector output 1: `module-5/detectors/source-triangulation.md`
 - Detector output 2: `module-5/detectors/entailment.md`

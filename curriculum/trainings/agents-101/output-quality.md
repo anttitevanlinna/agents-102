@@ -21,7 +21,7 @@ After this module, you will be able to:
 
 Working folder: `~/Documents/agents-101/`.
 
-**The question, to you:** which line in your Module 3 briefing reads almost right? Point at it.
+**The question, to you:** which line in your Module 3 project plan reads almost right? Point at it.
 
 [Lecture: Grounded, and four candidates to measure](lectures/grounded.md)
 
@@ -92,19 +92,19 @@ You can spot ungrounded output with a judge. Next, the judge goes into a loop, a
 - **Transitions:** connections 5 @start "Connections" · debrief 5 @end "Debrief" · agent actions 3 @end "Propose, double-check, apply" · bridge 3 @end "Bridge"
 - **Where these numbers come from:** debrief from the body ("Five minutes."); connections and agent-actions are estimates. Every beat here has no file of its own, so nothing else prices it.
 - **Primary Bloom's level:** Evaluate (method selection) → Synthesize (winning judge saved as reusable file)
-- **Materials (trainer):** the student's Module 3 synthesized answer and retrievals — no pre-built failing agent. The briefing that comes out of Module 3's synthesis IS the test corpus.
-- **Plug points:** briefing target, four detector methods, benchmark size
+- **Materials (trainer):** the student's Module 3 synthesized answer and retrievals — no pre-built failing agent. The project plan that comes out of Module 3's synthesis IS the test corpus.
+- **Plug points:** project plan target, four detector methods, benchmark size
 
 **Plug Points (trainer):**
 
-> PLUG POINT: The briefing target.
-> Default: the Module 3 synthesized briefing the student already produced. Any over-reaching output the student cares about also works (a board paper, a Monday memo, a customer-facing proposal).
+> PLUG POINT: The project plan target.
+> Default: the Module 3 synthesized project plan the student already produced. Any over-reaching output the student cares about also works (a board paper, a Monday memo, a customer-facing proposal).
 
 > PLUG POINT: The four detector methods.
-> Default: source triangulation, entailment, citation integrity, counter-evidence search. Calibrated to produce a tight race on a Module 3 shaped briefing. Domain-specific cohorts may swap one in (regulatory-claim flag for compliance, pricing-claim flag for commercial). Ensemble capped at two methods stacked.
+> Default: source triangulation, entailment, citation integrity, counter-evidence search. Calibrated to produce a tight race on a Module 3 shaped project plan. Domain-specific cohorts may swap one in (regulatory-claim flag for compliance, pricing-claim flag for commercial). Ensemble capped at two methods stacked.
 
 > PLUG POINT: The benchmark size.
-> Default: 30 claims. Lower only if the briefing is genuinely short; raise only if the cohort has time and the claim pool stays readable.
+> Default: 30 claims. Lower only if the project plan is genuinely short; raise only if the cohort has time and the claim pool stays readable.
 
 **Story blend, M5 (2026-09-23).** Three changes per `module-design/a101-story-proposals/blend.md` § Titles, M5. § Start here states the text-is-where-action-starts idea as one backward clause; the paragraph itself lives at the M3 opener, which is where the student first meets it (blend § Keep and cut, item 1). The module links two pieces, the lecture and the exercise; self-consistency lives in the `## A drift signal, never proof` slide inside `lectures/grounded.md`. § Agent Actions runs as two slides, `## Propose, double-check, apply` and `## Which rung has this action earned?`, the student's verb first because the section is about doing (`check_student_facing.md` §17).
 
@@ -138,6 +138,6 @@ You can spot ungrounded output with a judge. Next, the judge goes into a loop, a
 **Artefact contracts**
 | Artefact | Stable identifier | Produced by | Consumed by |
 |---|---|---|---|
-| Module 5 benchmark artifacts | `module-5/evidence-roster.md`, `module-5/briefing.md`, `module-5/claim-pool.md`, `module-5/detectors/`, `module-5/adjudicated-claims.md`, `module-5/scoreboard.md` | M5 hallucination benchmark | M5 Debrief; M6 eval-loop setup; M7 sharing diagnosis |
+| Module 5 benchmark artifacts | `module-5/evidence-roster.md`, `module-5/project-plan.md`, `module-5/claim-pool.md`, `module-5/detectors/`, `module-5/adjudicated-claims.md`, `module-5/scoreboard.md` | M5 hallucination benchmark | M5 Debrief; M6 eval-loop setup; M7 sharing diagnosis |
 | Groundedness judge | `judges/groundedness-judge.md` | M5 benchmark winner packaging | M6 eval loop as fixed yardstick; M7-M8 quality infrastructure |
 | Root groundedness rules | `./CLAUDE.md` groundedness checks | M5 Debrief | M6-M8 fresh sessions before trusted outputs or actions |

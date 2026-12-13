@@ -6,19 +6,19 @@
 
 **What you do:**
 
-You run a benchmark on your own briefing: 30 claims, four detection methods, and a scorer that checks each claim against the evidence. Keep the method that scores best, or the best two together. The winner becomes your judge file.
+You run a benchmark on your own project plan: 30 claims, four detection methods, and a scorer that checks each claim against the evidence. Keep the method that scores best, or the best two together. The winner becomes your judge file.
 
 ## Phase 1: The target and the benchmark
 
 *8 min*
 
-The benchmark checks your Module 3 briefing exactly as you froze it. A helper agent first picks the evidence roster: the 5 to 20 files every check may use. The helper sees only your question, not the answer, so the answer cannot steer which evidence counts.
+The benchmark checks your Module 3 project plan exactly as you froze it. A helper agent first picks the evidence roster: the 5 to 20 files every check may use. The helper sees only your question, so the project plan cannot steer which evidence counts.
 
 {{prompt:hallucination-bakeoff-1-frozen}}
 
 ## Extract the claim pool
 
-The agent extracts a varied pool of 30 claims from the briefing. Thirty is enough to start seeing the pattern.
+The agent extracts a varied pool of 30 claims from the project plan. Thirty is enough to start seeing the pattern.
 
 {{prompt:hallucination-bakeoff-2}}
 
@@ -69,7 +69,7 @@ Ask the agent to explain precision and recall using rows from your own scoreboar
 
 Typically one detector catches more of the ungrounded claims. Another catches less, with higher precision. A third catches what the others missed, such as a broken citation.
 
-Find the row that makes you say *this is why I'm keeping this one*. Then ask the agent how the benchmark compares with the classic way of checking a briefing.
+Find the row that makes you say *this is why I'm keeping this one*. Then ask the agent how the benchmark compares with the classic way of checking a project plan.
 
 {{prompt:hallucination-bakeoff-7}}
 
@@ -79,7 +79,7 @@ The agent then asks which row surprised you most. Answer in one sentence.
 
 *10 min*
 
-Keep the winner, or the two-method ensemble. Save it as a judge file: a named, reusable prompt you can run against any briefing.
+Keep the winner, or the two-method ensemble. Save it as a judge file: a named, reusable prompt you can run against any project plan.
 
 {{prompt:hallucination-bakeoff-8}}
 
@@ -89,7 +89,7 @@ The judge in `judges/groundedness-judge.md` is narrow on purpose. Its "known lim
 
 *9 min*
 
-In Module 3 you marked one line of the briefing you doubted. The judge now reads the whole briefing, and you see its verdict on that line beside the evidence. You decide whether the doubt was right and whether the judge caught it.
+In Module 3 you marked one line of the project plan you doubted. The judge now reads the whole project plan, and you see its verdict on that line beside the evidence. You decide whether the doubt was right and whether the judge caught it.
 
 {{prompt:hallucination-bakeoff-9}}
 
@@ -125,29 +125,29 @@ This was **Recipe 5**. The [Cookbook for Agent System Design](../trainings/agent
 - **Benchmarking** — from ML community work; Antti-run pattern. Empirical method selection beats authority ("this method is best").
 - **Precision / recall / coverage** — standard eval vocabulary introduced experientially, not lectured.
 - **Benchmark** — the word is earned in Phase 1; the claim pool becomes the reference set the scorer adjudicates.
-- **Self-consistency** — Wang et al. 2022, "Self-Consistency Improves Chain of Thought Reasoning" (arXiv:2203.11171). In this module it is a lecture/demo after the benchmark, not a detector in the scoring panel. It asks a different question: what stays stable when the briefing is regenerated from the same evidence?
+- **Self-consistency** — Wang et al. 2022, "Self-Consistency Improves Chain of Thought Reasoning" (arXiv:2203.11171). In this module it is a lecture/demo after the benchmark, not a detector in the scoring panel. It asks a different question: what stays stable when the project plan is regenerated from the same evidence?
 
 **Philosophy callout (sparing):**
 - Belief #21 — name what you don't know — lands in the judge's "Known limit:" line. Student-written.
 - Belief #14 — practice beats external proof — continues from M4. Named in maintainer-space, experienced in body.
 
 **Plug points:**
-- The briefing target — Module 3 briefing by default; any over-reaching output the student already cares about also works.
-- The four detector methods — these four are calibrated to produce a tight race on a Module 3 shaped briefing. Domain-specific cohorts may swap one in (regulatory-claim flag for compliance teams, pricing-claim flag for commercial teams); keep the ensemble cap at two methods stacked.
-- The benchmark size — 30 by default. Lower only if the briefing is genuinely short; raise only if the cohort has time and the claim pool stays readable.
+- The project plan target — Module 3 project plan by default; any over-reaching output the student already cares about also works.
+- The four detector methods — these four are calibrated to produce a tight race on a Module 3 shaped project plan. Domain-specific cohorts may swap one in (regulatory-claim flag for compliance teams, pricing-claim flag for commercial teams); keep the ensemble cap at two methods stacked.
+- The benchmark size — 30 by default. Lower only if the project plan is genuinely short; raise only if the cohort has time and the claim pool stays readable.
 
 **Watch-fors:**
-- **Reading the briefing before claim extraction.** Biases the main session. Coach: *"Don't open it. Let the extractor turn it into claims first."*
+- **Reading the project plan before claim extraction.** Biases the main session. Coach: *"Don't open it. Let the extractor turn it into claims first."*
 - **Claim pool bloats past 30.** Student over-delivers. Coach: *"Thirty is enough to see the pattern. More is processing, not learning."*
 - **Scorer hedges.** It picks "all four are useful" rather than naming a winner. Coach: *"Re-run and force a pick — the ensemble is a two-method stack, not a four-method hug."*
 - **The scoreboard looks clean and the student doesn't read it.** The scoreboard IS the explanation. If the student skips to Phase 4, the mood beat is stolen. Phase 3's "which row surprised you?" gate forces the read; if the student's one-sentence answer is generic ("the scoreboard was interesting"), push back: *"name the row, name the number, name why."*
 - **The judge file sprawls.** Student lets Claude write a 60-line judge. Coach: *"Under 20 lines. A judge that tries to do everything does nothing well."*
 - **Five marks done at random.** The student marks five claims without thinking, so the scorer-agreement row means nothing. Coach: *"Mark the five you would bet against."*
-- **Doubted line missing or deferred to.** `module-3/briefing-baseline.md` has no `## Doubted line` (student skipped the M3 freeze), or the student just accepts the judge's verdict. Escape: have them pick the line now, before the verdict shows; if they defer, ask whether the evidence lines change their mind.
+- **Doubted line missing or deferred to.** `module-3/project-plan-baseline.md` has no `## Doubted line` (student skipped the M3 freeze), or the student just accepts the judge's verdict. Escape: have them pick the line now, before the verdict shows; if they defer, ask whether the evidence lines change their mind.
 - **Self-consistency demo treated as the judge.** The demo can show drift, but it does not decide the winning groundedness judge. Coach: *"Self-consistency is a warning light, not the yardstick."*
 
 **Push-back moves (host varies — trainer by default; Teacher Claude in self-study):**
-- *Phase 1 — student opens the briefing before writing the benchmark.* "Close the file. Your gut verdicts are the measuring stick. Reading the briefing first contaminates them."
+- *Phase 1 — student opens the project plan before writing the benchmark.* "Close the file. Your gut verdicts are the measuring stick. Reading the project plan first contaminates them."
 - *Phase 1 — claim pool bloats past 30.* "Thirty. Enough to see the pattern, not so many that the run becomes processing work."
 - *Phase 2 — student wants to read each detector file as it lands.* "Don't. The scorer reads them. You'll see everything in the scoreboard — that's where the contrast lives."
 - *Lecture/demo — student treats self-consistency as proof.* "It isn't proof. Drift is a warning signal. Stability is not truth."
@@ -157,9 +157,9 @@ This was **Recipe 5**. The [Cookbook for Agent System Design](../trainings/agent
 - *Judge "Known limit:" line is generic ('quality is hard').* "Name a specific claim-shape this judge won't catch. 'Hard' isn't a failure mode."
 
 **Decision points (trainer reads these in prep, not during):**
-- *Briefing target.* Default is the Module 3 synthesized briefing. If the student's Module 3 briefing came back unusually clean (rare but happens with cohorts that ran Module 3 conservatively), pivot to any over-reaching output the student already cares about — a board paper, a Monday memo, a customer-facing proposal. The exercise needs an output that plausibly overreaches; a too-grounded briefing collapses the contrast.
+- *Project plan target.* Default is the Module 3 synthesized project plan. If the student's Module 3 project plan came back unusually clean (rare but happens with cohorts that ran Module 3 conservatively), pivot to any over-reaching output the student already cares about — a board paper, a Monday memo, a customer-facing proposal. The exercise needs an output that plausibly overreaches; a too-grounded project plan collapses the contrast.
 - *Detector swap.* Domain-specific cohorts can swap one of the four for a regulatory-claim flag (compliance teams) or a pricing-claim flag (commercial teams). Keep the panel at four and the ensemble cap at two methods stacked.
-- *Benchmark size.* Thirty claims by default. Lower only if the briefing is genuinely short; raise only if the cohort has time and the claim pool stays readable.
+- *Benchmark size.* Thirty claims by default. Lower only if the project plan is genuinely short; raise only if the cohort has time and the claim pool stays readable.
 - *Self-consistency demo.* The trainer can run it live after the judge is saved. Treat it as a contrast lecture, not as part of the benchmark score.
 
 **Mood check (before shipping):**

@@ -8,14 +8,14 @@ Stay in the session that wrote `./crux.md`, close the retriever sessions, and wa
 
 <div class="rt-code">
 
-Ask the agent to spawn three helpers with different stances, then apply Rumelt's strategy kernel (diagnosis, guiding policy, coherent actions) to turn their notes into one answer in `./crux.md`.
+Ask the agent to spawn three helpers with different stances, then use Rumelt's strategy kernel to turn their notes into one project plan in `./crux.md`: the call and why on top, then the steps.
 
 {{prompt:three-minds-one-synthesis-1}}
 
 </div>
 <div class="rt-cowork">
 
-Ask the agent to spawn three helpers with different stances, then apply Rumelt's strategy kernel (diagnosis, guiding policy, coherent actions) to turn their notes into one answer in `./crux.md`.
+Ask the agent to spawn three helpers with different stances, then use Rumelt's strategy kernel to turn their notes into one project plan in `./crux.md`: the call and why on top, then the steps.
 
 {{prompt:three-minds-one-synthesis-2}}
 
@@ -25,9 +25,9 @@ If the list of issues is long, ask the agent to pick the fixes that matter most 
 
 {{prompt:three-minds-one-synthesis-3}}
 
-**Close. Freeze the briefing.**
+**Close. Freeze the project plan.**
 
-You can't yet tell if the answer is right. Nothing checks it yet. Pick the line of `## Answer` you trust least and freeze the briefing with that line beside it. Don't fix it. Module 5 checks this exact file, doubted line included.
+You can't yet tell if the project plan is right. Nothing checks it yet. Pick the line you trust least and freeze the project plan with that line beside it. Don't fix it. Module 5 checks this exact file, doubted line included.
 
 {{prompt:three-minds-one-synthesis-4}}
 
@@ -38,7 +38,7 @@ You can't yet tell if the answer is right. Nothing checks it yet. Pick the line 
 
 - **Atomic — no phase markers.** One synthesis run; the Close is a move inside it, not a beat beside it. Line 3 already states the 15 + 7 split. Line 3 is authored, not generated.
 
-**Role in Module 3:** Third exercise (after `name-your-crux` + `three-retrievers-one-curator`). Reads the curated `memory/` from the previous exercise; produces the `## Answer` section in `./crux.md`. Closes Module 3 with the doubt-naming beat that hands off to Module 5.
+**Role in Module 3:** Third exercise (after `name-your-crux` + `three-retrievers-one-curator`). Reads the curated `memory/` from the previous exercise; produces the `## Project plan` section in `./crux.md`. Closes Module 3 with the doubt-naming beat that hands off to Module 5.
 
 **Frameworks riffed on:**
 - Rumelt's strategy kernel (synthesis spine, applied inline by the main session) — builds on the crux move Module 2's Debrief inline-named.
@@ -58,7 +58,7 @@ You can't yet tell if the answer is right. Nothing checks it yet. Pick the line 
 - Single-prompt-spawns-three-and-synthesizes pattern: structurally sound — Claude can spawn N subagents in one tool-call burst, collate their returns, and continue with main-session work in the same response. Live-confirmed pattern in Phase 2 of the prior consolidated exercise (Antti, 2026-04-29 use of the loop).
 
 **Deferred facilitator notes:**
-- Watch-fors: (a) the synthesis (main-session inline, no separate subagent since 2026-04-29 consolidation) left under-prompted will average three stances into beige — the prompt forces conflict-naming before writing the `## Answer`, but coach any room that slips past it; (b) Rory seat produces dad jokes if the student writes "be witty" — coach toward Sutherland's actual move (reframe the problem, steal an analogy, question the anchor); (c) subagent invocation is new for most participants — demo once, then let them drive.
+- Watch-fors: (a) the synthesis (main-session inline, no separate subagent since 2026-04-29 consolidation) left under-prompted will average three stances into beige — the prompt forces conflict-naming before writing the `## Project plan`, but coach any room that slips past it; (b) Rory seat produces dad jokes if the student writes "be witty" — coach toward Sutherland's actual move (reframe the problem, steal an analogy, question the anchor); (c) subagent invocation is new for most participants — demo once, then let them drive.
 - Time budget: ~15 min synthesis + ~7 min Close = ~22 min total. Over 30 = the synthesis sprawled or got rewritten too many times; under 15 = the doubt-naming beat got skipped.
 
 **View summary:** You spawn three subagents inside one session, each holding a different stance against your memory, then have the main session read them back, apply a strategy kernel and write the answer. The artifact is a synthesis you cannot yet vouch for.

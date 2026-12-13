@@ -33,7 +33,7 @@ Today three agents search your documents and practitioner articles, and three mo
 
 ## Debrief
 
-Five minutes. The agent reviews the four prompts, the retrieval files, the synthesizer's briefing and the conversation, then rewrites your <span class="rt-claude-skills">`CLAUDE.md`</span><span class="rt-agent-skills">`AGENTS.md`</span> in place and reports what changed. Push back on anything that looks wrong.
+Five minutes. The agent reviews the four prompts, the retrieval files, the project plan and the conversation, then rewrites your <span class="rt-claude-skills">`CLAUDE.md`</span><span class="rt-agent-skills">`AGENTS.md`</span> in place and reports what changed. Push back on anything that looks wrong.
 
 {{prompt:a101-m3-debrief-handoff-rules}}
 
@@ -45,9 +45,9 @@ The prompt asks where work was lost between agents, and ties every rule change t
 
 Push back where the summary is wrong: *"The planner and the reframer needed to be separate."* *"The wiki retriever kept normalising before writing."*
 
-## The briefing is still unchecked
+## The project plan is still unchecked
 
-Nothing checks the briefing yet, so whether it is right stays open.
+Nothing checks the project plan yet, so whether it is right stays open.
 
 ## Optional memory check before Module 4
 

@@ -8,7 +8,7 @@ requires:
     source: prompt:hallucination-bakeoff-5
 produces:
   - id: m5-evidence-artifacts
-    location: module-5/briefing.md, module-5/claim-pool.md, module-5/scoreboard.md
+    location: module-5/project-plan.md, module-5/claim-pool.md, module-5/scoreboard.md
     note: completes the set at the scoreboard
   - id: groundedness-judge
     location: judges/groundedness-judge.md

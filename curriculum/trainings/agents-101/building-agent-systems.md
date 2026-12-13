@@ -118,7 +118,7 @@ Before the next module, have the agent build a few more agents you need. Pick by
 **Artefact contracts**
 | Artefact | Stable identifier | Produced by | Consumed by |
 |---|---|---|---|
-| Challenge file | `./challenge.md` | M2 challenge-naming exercise | M3 crux work; M5-M6 briefing/eval targets; M8 sponsor-challenge contrast |
+| Challenge file | `./challenge.md` | M2 challenge-naming exercise | M3 crux work; M5-M6 project plan/eval targets; M8 sponsor-challenge contrast |
 | Sources folder | `sources/` | M2 source curation | M3 retrieval/synthesis; M5 benchmark evidence; M6 eval loop; M7-M8 extension work |
 | Challenge memory | `memory/` | M2 memory build and updates | M3-M8 as the curated context layer |
 | Custom agent files | `agents/` | M2 agent-system build | M3-M8 as reusable workers and extension targets |

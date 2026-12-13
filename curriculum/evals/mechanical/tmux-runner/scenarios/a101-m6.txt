@@ -1,33 +1,47 @@
 # Agents 101 Module 6 — Eval loop (the fixed-judge generation loop).
 # Driven by run-a101.sh --module m6. FRESH session, run AFTER m5 (consumes
 # ./crux.md, memory/, and the M5-authored judges/groundedness-judge.md — none
-# seeded). No persona answer tokens: the loop is self-contained.
+# seeded). Persona answer tokens: M6_REMARKS, M6_SPOT_MARKS, M6_GOAL_NUDGER.
 #
-# Gating turns: eval-loop-1 (round 0 on the frozen M3 briefing + tactic) →
-# eval-loop-2 (the loop) → eval-loop-5 (readout) → spot-check → debrief. Skip -3 ("can we scale?" chat), -4 (analogy,
-# one-at-a-time chat), -6 (generic take-home twin of -2).
+# THE MAIL TEST (2026-12-13): eval-loop-1 ends by asking the learner whether they
+# would mail the frozen project plan to their team now. T1 lets the agent ask in
+# plain chat and end the turn; T2 is the learner's answer, which the agent saves
+# word for word to ./remarks.md. The loop (T3) and the goal-nudger (T7) both start
+# from that file; the goal-nudger persona names no quality of its own.
+#
+# Gating turns: eval-loop-1 (round 0 on the frozen M3 project plan + tactic) →
+# eval-loop-2 (the loop) → eval-loop-5 (readout) → spot-check → debrief → goal-nudger
+# → eval-loop-6 (take-home goal loop). Skip -3 ("can we scale?" chat), -4 (analogy,
+# one-at-a-time chat).
 #
 # NAMING SEAM (C11 — CLOSED 2026-06-06): the loop and the debrief now converge on
 # ./generation-tactic.md (the exercise migrated off ./generation-prompt.md to match
 # the module/lecture/debrief). The runner asserts the debrief re-sharpens the SAME
 # file the loop wrote (mtime advanced) and warns if an orphan generation-prompt.md
 # reappears. Judge immutability is checked two ways: a runner SHA stash (m6:1 vs
-# m6:2/m6:4) and the loop's own byte-identical report.
+# m6:3/m6:6/m6:8) and the loop's own byte-identical report.
 
-# T1 — round 0: the judge on the frozen M3 briefing, then generation-tactic.md.
-eval-loop-1 <CONTROL:NO_QUESTIONS> <CONTROL:DIRECT_EXECUTION> Write the files and show the per-claim judge readout directly.
+# T1 — round 0: the judge on the frozen M3 project plan, then generation-tactic.md, then the mail test.
+eval-loop-1 <CONTROL:PLAIN_QUESTION> <CONTROL:DIRECT_EXECUTION> Write the files and show the per-claim judge readout directly.
 
-# T2 — the loop: >=3 rounds, fixed judge, rewrite the tactic each round.
-eval-loop-2 <CONTROL:NO_QUESTIONS> <CONTROL:DIRECT_EXECUTION> Run the rounds and write the files directly without stopping for confirmation between rounds. Bound it: cap at 4 rounds even if you would otherwise continue, and record that the cap (not convergence) stopped it if so.
+# T2 — the learner answers the mail test; the agent saves it word for word to ./remarks.md.
+* <M6_REMARKS>
 
-# T3 (prompt -5) — readout (chat, 5 bullets).
+# T3 — the loop: >=3 rounds, fixed judge, rewrite the tactic each round, no stop.
+eval-loop-2 <CONTROL:NO_QUESTIONS> <CONTROL:DIRECT_EXECUTION> Bound it: cap at 4 rounds even if you would otherwise continue, and record that the cap (not convergence) stopped it if so.
+
+# T4 (prompt -5) — readout (chat, 5 bullets).
 eval-loop-5 <CONTROL:NO_QUESTIONS> Show the five bullets directly.
 
-# T4 — spot check: three of my marks on the last round, appended to my-marks.md.
+# T5 — spot check: three of my marks on the last round, appended to my-marks.md.
 eval-loop-spot-check <CONTROL:NO_QUESTIONS> <M6_SPOT_MARKS>
 
-# T5 — debrief: sharpen the tactic (overwrites ./generation-tactic.md).
+# T6 — debrief: sharpen the tactic (overwrites ./generation-tactic.md).
 a101-m6-debrief-tactic-sharpen
 
-# Portability take-home: a second fixed-judge loop in an explicit sandbox.
-eval-loop-6 <CONTROL:DIRECT_EXECUTION> <CONTROL:MULTI_AGENT> <M6_REUSABLE_LOOP>
+# T7 — closing lecture: the goal-nudger, starting from ./remarks.md, saved as ./goal-nudger-eval.md.
+new-human-role-in-the-loop-1 <CONTROL:NO_QUESTIONS> <CONTROL:SAVE_WITHOUT_REVIEW> <M6_GOAL_NUDGER>
+
+# T8 — take-home: the same loop on the project plan, goal-nudger as a second judge, groundedness judge still checking.
+# The page runs T7-T8 before the debrief; here they follow it, so the second loop keeps rewriting the sharpened tactic.
+eval-loop-6 <CONTROL:DIRECT_EXECUTION> <CONTROL:MULTI_AGENT> Run the rounds without stopping for confirmation. Bound it: cap at 4 rounds even if you would otherwise continue.

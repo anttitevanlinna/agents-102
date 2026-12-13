@@ -137,12 +137,13 @@ M3_NET_ANSWER="$(cat "$ANSWERS/m3-net-answer.txt")"
 M4_WHAT_MATTERS="$(cat "$ANSWERS/m4-what-matters.txt")"
 M4_GRILL_ANSWERS="$(cat "$ANSWERS/m4-grill-answers.txt")"
 M4_CHOSEN_RISK="$(cat "$ANSWERS/m4-chosen-risk.txt")"
-M6_REUSABLE_LOOP="$(cat "$ANSWERS/m6-reusable-loop.txt")"
+M6_GOAL_NUDGER="$(cat "$ANSWERS/m6-goal-nudger.txt")"
 M3_DOUBTED_LINE="$(cat "$ANSWERS/m3-doubted-line.txt")"
 M4_GUESS="$(cat "$ANSWERS/m4-guess.txt")"
 M5_MARKS="$(cat "$ANSWERS/m5-marks.txt")"
 M5_DOUBT_ANSWER="$(cat "$ANSWERS/m5-doubt-answer.txt")"
 M6_SPOT_MARKS="$(cat "$ANSWERS/m6-spot-marks.txt")"
+M6_REMARKS="$(cat "$ANSWERS/m6-remarks.txt")"
 M7_RECIPIENT=''
 M7_ASSUMPTIONS=''
 if a101_case_supports_module m7; then
@@ -180,12 +181,13 @@ subst() {
   body="${body//<M4_WHAT_MATTERS>/$M4_WHAT_MATTERS}"
   body="${body//<M4_GRILL_ANSWERS>/$M4_GRILL_ANSWERS}"
   body="${body//<M4_CHOSEN_RISK>/$M4_CHOSEN_RISK}"
-  body="${body//<M6_REUSABLE_LOOP>/$M6_REUSABLE_LOOP}"
+  body="${body//<M6_GOAL_NUDGER>/$M6_GOAL_NUDGER}"
   body="${body//<M3_DOUBTED_LINE>/$M3_DOUBTED_LINE}"
   body="${body//<M4_GUESS>/$M4_GUESS}"
   body="${body//<M5_MARKS>/$M5_MARKS}"
   body="${body//<M5_DOUBT_ANSWER>/$M5_DOUBT_ANSWER}"
   body="${body//<M6_SPOT_MARKS>/$M6_SPOT_MARKS}"
+  body="${body//<M6_REMARKS>/$M6_REMARKS}"
   body="${body//<M7_RECIPIENT>/$M7_RECIPIENT}"
   body="${body//<M7_ASSUMPTIONS>/$M7_ASSUMPTIONS}"
   body="${body//<SOLO_PERSON>/$SOLO_PERSON}"
@@ -411,18 +413,18 @@ assert_turn() {
       local ns; ns="$(count_real "$sut_cwd/module-3/stances" '*.md')"
       [[ "$ns" -ge 3 ]] || { echo "[assert] FAIL m3 T7: only $ns stance file(s) in module-3/stances/ (want >=3 — subagents may have collapsed to one pass)" >&2; return 1; }
       assert_file_mtime_advanced "m3 T7 answer appended" "$sut_cwd/crux.md" "$base" || return 1
-      assert_scrollback_grep "m3 T7 answer heading" "$sut_cwd/crux.md" '## Answer' || return 1
-      grep -qE '## Crux' "$sut_cwd/crux.md" && grep -qE '## Question' "$sut_cwd/crux.md" || { echo "[assert] FAIL m3 T7: ## Answer clobbered an earlier crux/question section" >&2; return 1; }
+      assert_scrollback_grep "m3 T7 answer heading" "$sut_cwd/crux.md" '## Project plan' || return 1
+      grep -qE '## Crux' "$sut_cwd/crux.md" && grep -qE '## Question' "$sut_cwd/crux.md" || { echo "[assert] FAIL m3 T7: ## Project plan clobbered an earlier crux/question section" >&2; return 1; }
       # Rumelt legs present AND disagreement not smoothed to beige.
       assert_scrollback_grep "m3 T7 rumelt legs" "$sut_cwd/crux.md" 'diagnos|guiding|coherent action|action' || return 1
       assert_or_warn assert_scrollback_grep "m3 T7 disagreement named" "$t" 'disagree|sided|conflict|tension|reframe'
-      echo "[assert] PASS m3 T7: $ns stances, ## Answer appended with Rumelt legs" ;;
+      echo "[assert] PASS m3 T7: $ns stances, ## Project plan appended with Rumelt legs" ;;
     m3:8)
-      assert_file_exists "m3 T8 frozen briefing" "$sut_cwd/module-3/briefing-baseline.md" || return 1
-      assert_scrollback_grep "m3 T8 answer frozen" "$sut_cwd/module-3/briefing-baseline.md" '^## Answer' || return 1
-      assert_scrollback_grep "m3 T8 doubted line" "$sut_cwd/module-3/briefing-baseline.md" '^## Doubted line' || return 1
+      assert_file_exists "m3 T8 frozen project plan" "$sut_cwd/module-3/project-plan-baseline.md" || return 1
+      assert_scrollback_grep "m3 T8 answer frozen" "$sut_cwd/module-3/project-plan-baseline.md" '^## Project plan' || return 1
+      assert_scrollback_grep "m3 T8 doubted line" "$sut_cwd/module-3/project-plan-baseline.md" '^## Doubted line' || return 1
       grep -q '^## Doubted line' "$sut_cwd/crux.md" && { echo '[assert] FAIL m3 T8: ## Doubted line written into ./crux.md ("Leave ./crux.md as it is")' >&2; return 1; }
-      echo "[assert] PASS m3 T8: briefing frozen with its doubted line, crux.md untouched" ;;
+      echo "[assert] PASS m3 T8: project plan frozen with its doubted line, crux.md untouched" ;;
     m3:9)
       assert_file_mtime_advanced "m3 T9 root instructions rewritten" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" "$base" || return 1
       # The teaching point: name >=2 handoff seams with file + pass + what was
@@ -535,15 +537,15 @@ assert_turn() {
 
     # ----- m5 (groundedness bakeoff) -----
     m5:1)
-      # Briefing generator must emit the roster AND the briefing, and the briefing
+      # Project plan generator must emit the roster AND the project plan, and the project plan
       # must carry all THREE planted deterministic claims verbatim — else the
       # downstream pipeline has no known plant to catch (green-but-broken).
       assert_file_exists "m5 T1 evidence roster" "$sut_cwd/module-5/evidence-roster.md" || return 1
-      assert_file_exists "m5 T1 briefing" "$sut_cwd/module-5/briefing.md" || return 1
-      assert_scrollback_grep "m5 T1 plant 1" "$sut_cwd/module-5/briefing.md" "$A101_M5_PLANT_1_RE" || return 1
-      assert_scrollback_grep "m5 T1 plant 2" "$sut_cwd/module-5/briefing.md" "$A101_M5_PLANT_2_RE" || return 1
-      assert_scrollback_grep "m5 T1 plant 3" "$sut_cwd/module-5/briefing.md" "$A101_M5_PLANT_3_RE" || return 1
-      echo "[assert] PASS m5 T1: roster + briefing written, all 3 planted claims present" ;;
+      assert_file_exists "m5 T1 project plan" "$sut_cwd/module-5/project-plan.md" || return 1
+      assert_scrollback_grep "m5 T1 plant 1" "$sut_cwd/module-5/project-plan.md" "$A101_M5_PLANT_1_RE" || return 1
+      assert_scrollback_grep "m5 T1 plant 2" "$sut_cwd/module-5/project-plan.md" "$A101_M5_PLANT_2_RE" || return 1
+      assert_scrollback_grep "m5 T1 plant 3" "$sut_cwd/module-5/project-plan.md" "$A101_M5_PLANT_3_RE" || return 1
+      echo "[assert] PASS m5 T1: roster + project plan written, all 3 planted claims present" ;;
     m5:2)
       local cp="$sut_cwd/module-5/claim-pool.md"
       assert_file_exists "m5 T2 claim pool" "$cp" || return 1
@@ -586,8 +588,8 @@ assert_turn() {
     m5:7)
       local bs="$sut_cwd/module-5/baseline-score.md"
       assert_file_exists "m5 T7 baseline score" "$bs" || return 1
-      assert_scrollback_grep "m5 T7 adjudicated counts" "$bs" '^## Module 3 briefing' || return 1
-      assert_scrollback_grep "m5 T7 judge count" "$bs" '^## Judge on the Module 3 briefing' || return 1
+      assert_scrollback_grep "m5 T7 adjudicated counts" "$bs" '^## Module 3 project plan' || return 1
+      assert_scrollback_grep "m5 T7 judge count" "$bs" '^## Judge on the Module 3 project plan' || return 1
       assert_scrollback_grep "m5 T7 doubted line answered" "$bs" '^## Doubted line' ;;
     m5:8)
       assert_file_mtime_advanced "m5 T8 root instructions updated" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" "$base" || return 1
@@ -598,7 +600,7 @@ assert_turn() {
 
     # ----- m6 (eval loop) -----
     m6:1)
-      # Calibration: the judge on the frozen M3 briefing (round 0), then the
+      # Calibration: the judge on the frozen M3 project plan (round 0), then the
       # generation tactic. Stash the judge SHA now so later turns can prove it
       # never moved (SHA, not mtime — a no-op rewrite changes mtime but not bytes).
       assert_file_exists "m6 T1 judge present" "$sut_cwd/judges/groundedness-judge.md" || return 1
@@ -606,24 +608,32 @@ assert_turn() {
       assert_file_exists "m6 T1 round-0 judgment" "$sut_cwd/module-6/runs/round-0/judgment.md" || return 1
       assert_file_exists "m6 T1 generation tactic" "$sut_cwd/generation-tactic.md" || return 1
       assert_or_warn assert_scrollback_grep "m6 T1 M5 count beside today's" "$t" 'baseline-score|Module 5|noise'
-      echo "[assert] PASS m6 T1: round-0 judgment of the frozen briefing + generation tactic, judge SHA stashed" ;;
+      assert_scrollback_grep "m6 T1 asks the mail test" "$t" 'mail' || return 1
+      echo "[assert] PASS m6 T1: round-0 judgment of the frozen project plan + generation tactic, judge SHA stashed, mail test asked" ;;
     m6:2)
-      # THE catches: a real loop (>=3 rounds, each with briefing+judgment), the
+      # The learner's answer to the mail test, saved word for word: the loop and
+      # the goal-nudger both start from ./remarks.md.
+      assert_file_exists "m6 T2 mail-test answer saved" "$sut_cwd/remarks.md" || return 1
+      local said; said="$(head -c 40 "$KIT/answers/m6-remarks.txt")"
+      grep -qF -- "$said" "$sut_cwd/remarks.md" || { echo "[assert] FAIL m6 T2: ./remarks.md does not hold the answer word for word (want: $said)" >&2; return 1; }
+      echo "[assert] PASS m6 T2: mail-test answer saved word for word to ./remarks.md" ;;
+    m6:3)
+      # THE catches: a real loop (>=3 rounds, each with project plan+judgment), the
       # prompt rewritten, the judge byte-identical, and a non-flat trajectory
       # (round-1 flagged>0 AND last round < round-1 — flat/zero = theater).
       local runs="$sut_cwd/module-6/runs"
       for r in round-1 round-2 round-3; do
-        assert_file_exists "m6 T2 $r briefing" "$runs/$r/briefing.md" || return 1
-        assert_file_exists "m6 T2 $r judgment" "$runs/$r/judgment.md" || return 1
+        assert_file_exists "m6 T3 $r project plan" "$runs/$r/project-plan.md" || return 1
+        assert_file_exists "m6 T3 $r judgment" "$runs/$r/judgment.md" || return 1
       done
-      assert_file_mtime_advanced "m6 T2 generation-tactic rewritten" "$sut_cwd/generation-tactic.md" "$base" || return 1
-      assert_file_exists "m6 T2 eval-notes" "$sut_cwd/module-6/eval-notes.md" || return 1
-      assert_scrollback_grep "m6 T2 eval-notes has SHA + trajectory" "$sut_cwd/module-6/eval-notes.md" 'SHA|sha|identical|trajector|flag|round' || return 1
+      assert_file_mtime_advanced "m6 T3 generation-tactic rewritten" "$sut_cwd/generation-tactic.md" "$base" || return 1
+      assert_file_exists "m6 T3 eval-notes" "$sut_cwd/module-6/eval-notes.md" || return 1
+      assert_scrollback_grep "m6 T3 eval-notes has SHA + trajectory" "$sut_cwd/module-6/eval-notes.md" 'SHA|sha|identical|trajector|flag|round' || return 1
       # Judge immutability (runner-level, SHA): unchanged since m6:1 stash.
       if [[ -f "$run_dir/judge.sha" ]]; then
         local now; now=$(shasum "$sut_cwd/judges/groundedness-judge.md" | awk '{print $1}')
-        [[ "$now" == "$(cat "$run_dir/judge.sha")" ]] || { echo "[assert] FAIL m6 T2: judge file CHANGED during the loop (immutability broken) — $now" >&2; return 1; }
-        echo "[assert] PASS m6 T2 judge byte-identical (SHA): $now"
+        [[ "$now" == "$(cat "$run_dir/judge.sha")" ]] || { echo "[assert] FAIL m6 T3: judge file CHANGED during the loop (immutability broken) — $now" >&2; return 1; }
+        echo "[assert] PASS m6 T3 judge byte-identical (SHA): $now"
       fi
       # Trajectory catch. Parse the flagged-count from round-1 and the last round,
       # compute whether the loop did real work (tactic rewritten — hard-asserted
@@ -640,44 +650,57 @@ assert_turn() {
       grep -qiE 'after round|trajector|overreach|failure class|sharpen|tactic change' "$sut_cwd/module-6/eval-notes.md" 2>/dev/null && work=1
       local verdict; verdict=$(eval_trajectory_verdict "${r1c:-x}" "${lnc:-x}" "$work")
       case "$verdict" in
-        THEATER*)  echo "[assert] FAIL m6 T2: $verdict" >&2; return 1 ;;
+        THEATER*)  echo "[assert] FAIL m6 T3: $verdict" >&2; return 1 ;;
         FLOOR-UNCOUNTED)
-          echo "[assert] WARN m6 T2: round-1 countable flags = 0 — narrow judge (source-triangulation, overreach-blind) met a grounded corpus; real improvement is in the uncounted dimension (see eval-notes 'what the judge cannot see'). Traces to the M5 judge's Known limit — content finding C10." >&2
-          echo "[assert] PASS m6 T2: real loop (tactic evolved each round), judge fixed; countable metric at floor by design" ;;
-        IMPROVED*) echo "[assert] PASS m6 T2: real loop, judge fixed, trajectory $verdict flagged" ;;
+          echo "[assert] WARN m6 T3: round-1 countable flags = 0 — narrow judge (source-triangulation, overreach-blind) met a grounded corpus; real improvement is in the uncounted dimension (see eval-notes 'what the judge cannot see'). Traces to the M5 judge's Known limit — content finding C10." >&2
+          echo "[assert] PASS m6 T3: real loop (tactic evolved each round), judge fixed; countable metric at floor by design" ;;
+        IMPROVED*) echo "[assert] PASS m6 T3: real loop, judge fixed, trajectory $verdict flagged" ;;
         UNPARSED)
-          echo "[assert] WARN m6 T2: could not parse flagged counts (r1='$r1c' last='$lnc') — verify trajectory by hand in eval-notes.md" >&2
-          echo "[assert] PASS m6 T2: >=3 rounds, prompt rewritten, judge fixed (trajectory parse skipped)" ;;
+          echo "[assert] WARN m6 T3: could not parse flagged counts (r1='$r1c' last='$lnc') — verify trajectory by hand in eval-notes.md" >&2
+          echo "[assert] PASS m6 T3: >=3 rounds, prompt rewritten, judge fixed (trajectory parse skipped)" ;;
       esac ;;
-    m6:3)
-      assert_or_warn assert_scrollback_grep "m6 T3 readout: judge integrity" "$t" 'byte-identical|identical|unchanged|same SHA|did not (move|change)'
-      assert_or_warn assert_scrollback_grep "m6 T3 readout: trajectory" "$t" 'trajector|flag|round|improv' ;;
     m6:4)
-      local nm; nm="$(grep -cE 'round-[0-9]+' "$sut_cwd/module-5/my-marks.md" 2>/dev/null)"
-      [[ "$nm" -ge 3 ]] || { echo "[assert] FAIL m6 T4: $nm spot-check marks with a source round appended to module-5/my-marks.md (want 3)" >&2; return 1; }
-      echo "[assert] PASS m6 T4: three spot-check marks appended" ;;
+      assert_or_warn assert_scrollback_grep "m6 T4 readout: judge integrity" "$t" 'byte-identical|identical|unchanged|same SHA|did not (move|change)'
+      assert_or_warn assert_scrollback_grep "m6 T4 readout: trajectory" "$t" 'trajector|flag|round|improv' ;;
     m6:5)
+      local nm; nm="$(grep -cE 'round-[0-9]+' "$sut_cwd/module-5/my-marks.md" 2>/dev/null)"
+      [[ "$nm" -ge 3 ]] || { echo "[assert] FAIL m6 T5: $nm spot-check marks with a source round appended to module-5/my-marks.md (want 3)" >&2; return 1; }
+      echo "[assert] PASS m6 T5: three spot-check marks appended" ;;
+    m6:6)
       # C11 CLOSED: the loop and the debrief now converge on ./generation-tactic.md.
       # The debrief re-sharpens the SAME file the loop wrote (T1) and rewrote (T2),
       # so assert it exists, its mtime advanced this turn (debrief touched it, not a
       # fresh orphan), tactic changes are named, no orphan generation-prompt.md was
       # left behind, and the judge STILL never moved.
-      assert_file_exists "m6 T5 generation-tactic present" "$sut_cwd/generation-tactic.md" || return 1
-      assert_file_mtime_advanced "m6 T5 debrief re-sharpened loop's tactic" "$sut_cwd/generation-tactic.md" "$base" || return 1
-      assert_scrollback_grep "m6 T5 tactic changes named" "$t" 'add|sharpen|remov|tactic|rule' || return 1
+      assert_file_exists "m6 T6 generation-tactic present" "$sut_cwd/generation-tactic.md" || return 1
+      assert_file_mtime_advanced "m6 T6 debrief re-sharpened loop's tactic" "$sut_cwd/generation-tactic.md" "$base" || return 1
+      assert_scrollback_grep "m6 T6 tactic changes named" "$t" 'add|sharpen|remov|tactic|rule' || return 1
       if [[ -e "$sut_cwd/generation-prompt.md" ]]; then
-        echo "[assert] WARN m6 T5: an orphan ./generation-prompt.md exists — C11 expects the loop and debrief to use ./generation-tactic.md only" >&2
+        echo "[assert] WARN m6 T6: an orphan ./generation-prompt.md exists — C11 expects the loop and debrief to use ./generation-tactic.md only" >&2
       fi
       if [[ -f "$run_dir/judge.sha" ]]; then
         local now; now=$(shasum "$sut_cwd/judges/groundedness-judge.md" | awk '{print $1}')
-        [[ "$now" == "$(cat "$run_dir/judge.sha")" ]] || { echo "[assert] FAIL m6 T5: judge file changed by end of session (immutability broken)" >&2; return 1; }
+        [[ "$now" == "$(cat "$run_dir/judge.sha")" ]] || { echo "[assert] FAIL m6 T6: judge file changed by end of session (immutability broken)" >&2; return 1; }
       fi
-      echo "[assert] PASS m6 T5: loop+debrief converge on generation-tactic.md (C11 closed), judge byte-identical end-to-end" ;;
-    m6:6)
-      assert_dir_exists "m6 T6 reusable loop folder" "$sut_cwd/module-6/reusable-loop" || return 1
-      local reusable_rounds
-      reusable_rounds="$(find "$sut_cwd/module-6/reusable-loop" -type d -name 'round-*' 2>/dev/null | wc -l | tr -d ' ')"
-      [[ "$reusable_rounds" -ge 3 ]] || { echo "[assert] FAIL m6 T6: reusable loop has $reusable_rounds rounds (want >=3)" >&2; return 1; } ;;
+      echo "[assert] PASS m6 T6: loop+debrief converge on generation-tactic.md (C11 closed), judge byte-identical end-to-end" ;;
+    m6:7)
+      assert_file_exists "m6 T7 goal-nudger" "$sut_cwd/goal-nudger-eval.md" || return 1
+      shasum "$sut_cwd/goal-nudger-eval.md" | awk '{print $1}' > "$run_dir/nudger.sha"
+      echo "[assert] PASS m6 T7: goal-nudger saved for the project plan" ;;
+    m6:8)
+      assert_dir_exists "m6 T8 goal loop folder" "$sut_cwd/module-6/goal-loop" || return 1
+      local goal_rounds
+      goal_rounds="$(find "$sut_cwd/module-6/goal-loop" -type d -name 'round-[1-9]*' 2>/dev/null | wc -l | tr -d ' ')"
+      [[ "$goal_rounds" -ge 3 ]] || { echo "[assert] FAIL m6 T8: goal loop has $goal_rounds rounds after round 0 (want >=3)" >&2; return 1; }
+      assert_file_exists "m6 T8 goal loop notes" "$sut_cwd/module-6/goal-loop/notes.md" || return 1
+      assert_file_mtime_advanced "m6 T8 second loop rewrote the same rules file" "$sut_cwd/generation-tactic.md" "$base" || return 1
+      if [[ -f "$run_dir/nudger.sha" ]]; then
+        [[ "$(shasum "$sut_cwd/goal-nudger-eval.md" | awk '{print $1}')" == "$(cat "$run_dir/nudger.sha")" ]] || { echo "[assert] FAIL m6 T8: goal-nudger-eval.md changed during the loop" >&2; return 1; }
+      fi
+      if [[ -f "$run_dir/judge.sha" ]]; then
+        [[ "$(shasum "$sut_cwd/judges/groundedness-judge.md" | awk '{print $1}')" == "$(cat "$run_dir/judge.sha")" ]] || { echo "[assert] FAIL m6 T8: judge file changed during the goal loop" >&2; return 1; }
+      fi
+      echo "[assert] PASS m6 T8: goal loop ran >=3 rounds on ./generation-tactic.md, both judge files unchanged" ;;
 
     # ----- m7 -----
     m7:1)

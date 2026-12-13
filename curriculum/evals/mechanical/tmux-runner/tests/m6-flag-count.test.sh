@@ -23,6 +23,10 @@ printf 'No flags.\n' > "$SB/zero.md"
 check "explicit zero" "$(a101_flagged_count "$SB/zero.md")" 0
 printf '\n  NO FLAGS  \n\n' > "$SB/zero.md"
 check "case and whitespace" "$(a101_flagged_count "$SB/zero.md")" 0
+printf 'No claims flagged.\n' > "$SB/zero.md"
+check "standalone zero claim tally" "$(a101_flagged_count "$SB/zero.md")" 0
+printf 'No in-scope claims flagged.\n' > "$SB/zero.md"
+check "fixed Harbor judge's zero response" "$(a101_flagged_count "$SB/zero.md")" 0
 : > "$SB/unknown.md"
 check "empty judgment is unknown" "$(a101_flagged_count "$SB/unknown.md")" ""
 printf 'No flags reported for the first claim.\n' > "$SB/unknown.md"

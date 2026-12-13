@@ -465,7 +465,7 @@ a101_flagged_count() {               # $1=judgment.md -> flagged count, blank if
         print tally; numeric = 1; exit
       }
       lines++
-      zero = line ~ /^[[:space:]]*no flags[.]?[[:space:]]*$/
+      zero = line ~ /^[[:space:]]*no (flags|(in-scope )?claims flagged)[.]?[[:space:]]*$/
     }
     END { if (!numeric && lines == 1 && zero) print 0 }
   ' "$1"

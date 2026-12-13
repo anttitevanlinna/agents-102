@@ -135,10 +135,11 @@ test('Agents 101 reusable eval loop gives every round a durable artifact boundar
 
   for (const profile of ['cli', 'codex-cli', 'copilot-cli']) {
     const text = prompt.runtimeVariants[profile].text;
-    assert.match(text, /`generation-tactic\.md`/);
+    assert.match(text, /rewrites \.\/generation-tactic\.md in place before the next round/);
     assert.match(text, /`round-1\/`, `round-2\/`, `round-3\/`/);
     assert.match(text, /`judgment\.md` inside the current round folder/);
-    assert.match(text, /`notes\.md` in the working folder/);
+    assert.match(text, /`grounded\.md` beside it/);
+    assert.match(text, /`notes\.md` in module-6\/goal-loop\//);
   }
 });
 

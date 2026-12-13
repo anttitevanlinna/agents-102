@@ -23,6 +23,38 @@ Append-only stream of editorial calls made on real curriculum text. **Newest at 
 
 ---
 
+## 2026-12-02 — reply length in Agents 101 prompts
+
+Promoted: a length ask serves the student's signal, no magic numbers → `check_prompts.md §46` (2026-12-02 sentence).
+
+### A refused cut: "under 120 words"
+
+The four rules-file debriefs ask "tell me in 3–5 lines". Measured, the replies ran 390–470 words. Proposed swap: "in under 120 words" (tested 123–216 words, kept the evidence per change). Antti on the card: *"lines is easier to grasp for students. I assume it lands roughly in same ballpark. not better like this."* Then: *"I would like to avoid those "magic numbers""* and *"the point is actually to maximize signal for student. Not about the word counts directly."*
+
+The prompt fence has two readers. The agent obeys a word count; the student reads it first and gets a number to police instead of a picture of the reply. "Lines" is what a student can hold. The measure that matters is how much of the reply the learner needs at that moment, not its length.
+
+### Failed rewrites, measured
+
+"One line each" made replies longer (545–1,013 words): the agent then lists every change. "A few short lines" also longer (474–623). Dropping the number does not shorten the reply; it removes the anchor.
+
+---
+
+## 2026-11-28 — Agents 101 Module 1: the site exercise made over, StoryBrand out
+
+Promoted from this work: help with what only the learner holds ends in an offer and a wait → `check_prompts.md §52`. Already firing: a prompt that names a part gets that part appended → `check_prompts.md §47`.
+
+### The reframe that replaced the fix
+
+The work started as a prompt fix: stop the agent adding a section on how the learner helps colleagues. Before any wording he stopped it: *"let's talk first. Can you see the real aim of the exercise?"* The aim was never a site with the right sections. The site is the canvas and the learner's context is the paint: each thing they give repaints the whole page, from generic to theirs. Then: *"the storybrand has been quite problematic often and I'm really considering pulling. I have done this with simple 'antibranding' and Seth Godin's 'this product is for those who believe X' prompt before."* And: *"The LLM is the paintbrush. The point is making the student creative."* StoryBrand makes the reader the hero, needs a section to hold it, and takes five answers about someone else before the page moves. When a prompt keeps needing fences (*"The page stays about me… Only this one section changes"*), ask whether the thing fenced in belongs in the exercise.
+
+### A line he asked for, and the survivor
+
+On the hook *"I believe:"* he commented: *"Add small instruction: 'Really help me cough out an a belief that is uniquely me'??? this might improve for many who can't say it right away"*, and then *"I think you may be still able to make this nicer for prompt flow"*. A help line set above the hook made the agent write the belief itself. The survivor makes the help a step of the prompt with an end:
+
+> First help me say X. My rough try is below. Push it until it is uniquely me: offer three sharper versions, built from my hate list and my profile, and wait for my answer.
+
+His *"uniquely me"* stayed. The hook became *"My rough try:"*, which lowers the bar he was worried about: half a sentence is enough to start.
+
 ## 2026-11-28 — Agents 101 self-study: the way back from Cowork to the handbook
 
 ### Counterweight: fewest words on the page lost to the learner driving through the agent

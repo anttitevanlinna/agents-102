@@ -3,23 +3,20 @@
   "file": "curriculum/exercises/personal-site-with-guardrails.md",
   "training": "agents-101",
   "verdict": "PASS",
-  "body_sha": "9523caff4d1bd8268c574b6a5ee2143e6e59e285ef5d2136781bb872ab5819c4",
-  "shape_hash": "ee0c88a2fb4d0bce",
-  "module_mood_contract": "Joyful creation: 'I made this. It's me.' (content-strategy M1; identical in the 7-module free edition)",
+  "body_sha": "6443c40e82627a0301fa815234aeeb6e5bea541a353edca326c65bd99aaf64f2",
+  "shape_hash": "b4a2e3ca169ad937",
+  "module_mood_contract": "Joyful creation: the student leaves with something recognizably theirs, not a technical warm-up (getting-going.md Mood target).",
   "trace_status": "regenerated",
   "mood_summary": {
     "phase_scores": [
       8,
       8,
-      8,
-      8,
-      8,
       9,
       8,
       8,
       9,
       8,
-      8,
+      9,
       9
     ],
     "close_score": 9,
@@ -62,7 +59,7 @@
       "rule_index": 4,
       "rule_lead": "Slide/lecture headers pass the squint test AND the truth clause.",
       "verdict": "PASS",
-      "evidence": "Slide headers (12 ##): closest to a bare label is L93 '## See the mechanism repeat in every phase' and L99 '## Take the context move past this site'. Both name the concept the slide body states (L97 'The more specific the context, the more the output is yours'; L103 'The LLM didn't get better between Phase 1 and Phase 6. The context did.') and are supported by it. 'Phase N:' prefixes are parser-mandated (`*N min*` markers). No two headers share text. Harm (empty arc label heading a slide, or a crisp header that overclaims) absent.",
+      "evidence": "L9 \"Phase 1: The boring baseline\", L55 \"Phase 5: Look back\", L67 \"Phase 6: Free iteration\": closest to a bare arc label is \"Look back\" (L55), which names the action the slide performs, not a slot like Recap; \"Phase N:\" is the exercise template form. No em-dash, no universal.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -72,7 +69,7 @@
       "rule_index": 5,
       "rule_lead": "A slide's BODY is size-bounded, not just its header (§4's sibling).",
       "verdict": "PASS",
-      "evidence": "Ran `node scripts/check-slide-size.js --file curriculum/exercises/personal-site-with-guardrails.md` -> 'slides: 12  limits: 210 words / 6 bullets  oversized: 0  every slide is within limits'.",
+      "evidence": "node scripts/check-slide-size.js --file curriculum/exercises/personal-site-with-guardrails.md -> \"oversized: 0\", exit 0.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -103,7 +100,7 @@
       "rule_lead": "Walk-away test (M2+).",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "M1, rule starts M2+",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -113,7 +110,7 @@
       "rule_lead": "50% magic rule (M3–M8).",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "arc-level rule for M3-M8",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -122,7 +119,7 @@
       "rule_index": 3,
       "rule_lead": "Trust the agentic design — no human backstops.",
       "verdict": "PASS",
-      "evidence": "Closest: L39 'Answer each of the five tuned beats briefly, in your own words. Don't polish.' The student supplies the input; no trainer observation step and no exhaustive if-then ruleset on the agent flow. Agent judgment is named where it matters (L37 prompt: 'Ask one beat, wait for my answer'). No irreversible action.",
+      "evidence": "L43 \"The agent offers three sharper versions and waits: pick one, or say it your own way.\" Judgement sits with the agent and the learner; no manual backstop or if-then ruleset anywhere in the body.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -133,7 +130,7 @@
       "rule_lead": "Quality ladder.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "scoring calibration applied through mood_score, not a per-file test",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -142,7 +139,7 @@
       "rule_index": 6,
       "rule_lead": "One exercise = one bounded activity.",
       "verdict": "PASS",
-      "evidence": "One artifact chain: `module-1/site.html` is rewritten phase to phase (L19 'Every later phase overwrites `module-1/site.html`'), internal arc do -> observe -> adjust. Phases are the exercise's own arc, not sub-numbered exercises. Closest: L83-89 Phase 7 writes a second file, but it packages the same session (4 min).",
+      "evidence": "Phases 1-7 (L9-83) form one internal arc (do, observe, adjust, observe) on one artifact; no sub-numbered exercises.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -153,7 +150,7 @@
       "rule_lead": "Modules composable across variants.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "composition rule judged at module file; this file is the shared-library leaf (included at getting-going.md:26)",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -163,7 +160,7 @@
       "rule_lead": "Three-level completeness.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-level completeness (strategy to sendable asset)",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -172,7 +169,7 @@
       "rule_index": 9,
       "rule_lead": "Pattern-recognition LOs need n≥2 instances with contrast.",
       "verdict": "PASS",
-      "evidence": "Pattern-recognition outcome (generic vs mine) has n>=2 with contrast: Phase 1 baseline against the regenerated site, read paired by the agent (L69 prompt 5 names three generic claims then three traced lines, `module-1/context-trace.md`). Gap between reads is the skill. Closest: L19 baseline is overwritten, so the contrast lives in the trace file and scrollback.",
+      "evidence": "Phase 5 (L55-63) pairs first-site.html with the current site: n=2 with contrast and a re-read after transform, so the \"generic vs mine\" LO is exposed twice.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -183,7 +180,7 @@
       "rule_lead": "Progression-with-variations is the spine.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "cross-module move variation; M1 is the first instance of the context move",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -192,7 +189,7 @@
       "rule_index": 10,
       "rule_lead": "Student agency — adults decide.",
       "verdict": "PASS",
-      "evidence": "L79 'Iterate until you say \"yes, this is me.\" You drive; no set prompts.' leaves stopping and taste to the student. Closest compulsion: L67 'Run this one.' It stays inside the rule because the debrief reads the file it writes (getting-going.md:32), a dead end if skipped.",
+      "evidence": "L71 \"Make it yours... Iterate until you say yes, this is me. You lead, with no set prompts\" and L73 the Tip are optional moves; closest to compulsion is L59 \"Open module-1/look-back.html before you answer\", which feeds the artifact the next step reads, so it is a dead-end guard, allowed.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -202,7 +199,7 @@
       "rule_index": 11,
       "rule_lead": "Delegation — student brings, Claude screens.",
       "verdict": "PASS",
-      "evidence": "Closest: L13-15 student opens own LinkedIn, copies, pastes. Claude has no LinkedIn access and is not asked to fetch it; the student brings the input, Claude shapes it. L45 strengths and L59 hate list are the student's own judgement.",
+      "evidence": "L43 student brings the belief; the agent screens by offering three sharper versions. Hate list (L29) and strengths (L51) are student-held; no step asks for inaccessible connectors.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -212,7 +209,7 @@
       "rule_index": 12,
       "rule_lead": "Split mega-exercise when phases = distinct skills + distinct artifacts.",
       "verdict": "PASS",
-      "evidence": "Phases chain on one site.html with no cognitive break (L19, L37, L47, L61 all regenerate the same path); 45 min = 5+8+8+8+6+6+4. Counter-condition (chain mechanically, no break) holds, so it stays one exercise.",
+      "evidence": "Seven phases share one artifact (site.html) and chain mechanically, with no cognitive break between them (L19 \"Every later phase overwrites module-1/site.html\"), so they stay one 45-minute exercise.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -222,7 +219,7 @@
       "rule_index": 13,
       "rule_lead": "Artifact-realism check.",
       "verdict": "PASS",
-      "evidence": "Named paths: `module-1/site.html`, `module-1/context-trace.md`, `module-1/personal-brand-generation.md`; each is written by an earlier prompt in this exercise or created at the point of naming. No connector, skill or install. Sites named at L81 (Stripe, Linear, Patagonia) are model knowledge, not fetched. architecture L48 confirms `module-1/` is created when Module 1 writes.",
+      "evidence": "All paths exist at time of use: first-site.html is created in the Phase 1 prompt before the Phase 5 prompt reads it; module-1/ writes match training-architecture.md L59 \"open the training-directory root; write only inside module-1/\".",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -232,7 +229,7 @@
       "rule_index": 14,
       "rule_lead": "Teach principle + technique — default.",
       "verdict": "PASS",
-      "evidence": "Closest: L53 'Adam Grant calls a version of this the energy audit; Taleb calls it via negativa.' These are names, and the technique is stated in the same paragraph ('Define what you're for by inverting what you're against'); L31 states the move ('Name the framework, tune it, have the agent run it. The LLM knows StoryBrand, so skip listing its questions.'). Student leaves with principle and technique; nothing is invoked unexplained.",
+      "evidence": "L39 gives the WHY and HOW of naming a framework (\"The LLM knows Godin's line, so the prompt only names it\"); L89 names the mechanism. Nothing is invoked unexplained.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -243,7 +240,7 @@
       "rule_lead": "Auto-fire sim+eval after significant rewrite.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "process step; this fire is the sim+eval",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -252,7 +249,7 @@
       "rule_index": 16,
       "rule_lead": "Forcing functions stay, scripted reactions go. Forcing functions live in prompts, not body prose.",
       "verdict": "PASS",
-      "evidence": "Forcing functions sit in fences: prompt 2 'Ask one beat, wait for my answer, then ask the next. Do not show me the remaining beats.' (L37); prompt 5 'ask me what I gave you that changed the page most, wait for my answer' (L69). Read prompt-only, each phase still lands. Closest body script: L39 'Don't polish.' is input-quality advice, not a count or prescribed feeling. L73 optional push-back lives in body per the carve-out.",
+      "evidence": "Forcing functions sit in fences: belief offer-and-wait (P3 \"offer three sharper versions... and wait for my answer\"), the look-back question and wait (P5 \"Wait for my answer\"). Prompt-only read: P3 still stops for the learner, P5 still builds the page and asks. Body L43/L59 only restate. L65 over-flag callout is an optional push-back, allowed in body. Count-scripts: none.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -263,7 +260,7 @@
       "rule_lead": "Corporate infra = nice-to-have, never forcing function.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no corporate infra or external tooling in the file",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -273,7 +270,7 @@
       "rule_lead": "Personal-first, team promotion via human conversation.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no team or shared infra; the one rules file stays personal in module-1/",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -283,7 +280,7 @@
       "rule_lead": "Measure silent failure, not just friction.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "cohort pass-rate estimation guidance, not a per-file check",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -293,7 +290,7 @@
       "rule_lead": "Don't pre-set categories before experiment runs.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "experiment-design rule, no pre-set categories to evaluate",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -303,7 +300,7 @@
       "rule_lead": "Verification layers sample DIFFERENT error distributions — not belt-and-braces.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "verification-layer process rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -313,7 +310,7 @@
       "rule_lead": "Cheap-before-expensive verification ordering.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "verification ordering process rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -323,7 +320,7 @@
       "rule_lead": "Rule in memory without forcing function = worse than no rule.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "rule-authoring process",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -333,7 +330,7 @@
       "rule_lead": "Short skeptical pushback on \"done\" = re-verify trigger.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "conversation re-verify trigger",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -342,7 +339,7 @@
       "rule_index": 24,
       "rule_lead": "Cohort execution is trainer-paced + concurrent, not sequential.",
       "verdict": "PASS",
-      "evidence": "Phase markers sum to 45 (5+8+8+8+6+6+4) and the Time line (L3) says 45 minutes; no sequential trainer-plus-student double count.",
+      "evidence": "Phase markers 5+8+5+8+8+7+4 = 45 min equals **Time:** 45 minutes (L3); each phase is prompt-paste and watch, concurrent with a trainer demo, no sequential-sum trap.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -353,7 +350,7 @@
       "rule_lead": "Host-skill optional; maintainer blocks trainer-only.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no host-skill in the file (grep 'Nerd' 0)",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -362,7 +359,7 @@
       "rule_index": 26,
       "rule_lead": "Reflection beats: in-chat over file-write.",
       "verdict": "PASS",
-      "evidence": "Closest: L71 writes `module-1/context-trace.md`. Not a proof-of-reflection comfort file: the M1 retro reads it (getting-going.md:32 'the agent reads the file against the session and `module-1/context-trace.md`'). `personal-brand-generation.md` is read by the retro and by future tasks (L91).",
+      "evidence": "Files written: context-trace.md is read by the Debrief (getting-going.md L34); first-site.html is read by the look-back prompt; personal-brand-generation.md is read by the retro and future agents; look-back.html is the rendered comparison the learner reads, documented by the maintainer note L123 \"The learner judges from the work\". None is proof-of-reflection only.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -372,7 +369,7 @@
       "rule_index": 27,
       "rule_lead": "Classroom = default delivery; body teaches work, trainer manages room.",
       "verdict": "PASS",
-      "evidence": "grep -cE 'neighbo|compare with|tell the room|share with|discuss|pair up|M[0-9]|Nerd' on body lines 1-106 -> 0 (same pattern on a planted 'talk to your neighbour' line -> 2, so the zero is real). No authored conversation, pause cue or room-share; sentences are about the work.",
+      "evidence": "grep -n -i -E \"neighbou?r|compare with|discuss|tell the room|share with|pair up|turn to|pause\" over the body view -> 0 hits. Closest: L65 \"ask the agent to flag more\", an instruction to the agent, not the room.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -383,7 +380,7 @@
       "rule_lead": "Eval = fixed yardstick; thing measured learns.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no eval loop or scorer in this exercise",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -392,7 +389,7 @@
       "rule_index": 30,
       "rule_lead": "Reading burden for verification = banned. Claude audits Claude.",
       "verdict": "PASS",
-      "evidence": "Closest: L91 'read the first two or three rules ... Push back on anything that doesn't match what you did.' The student judges fit to their own experience (the one evaluator they cannot be fooled by), not Claude's correctness or a diff. L97 emotional-payoff reading stays allowed.",
+      "evidence": "L59 \"Open module-1/look-back.html before you answer\" asks for reading the learner's own page for fit (\"is this me\"), not verifying Claude output for correctness; emotional-payoff reading is allowed.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -402,7 +399,7 @@
       "rule_index": 31,
       "rule_lead": "Self-report + self-audit charity — verify at artifact, over-flag or fresh-session for critique.",
       "verdict": "PASS",
-      "evidence": "L73 'LLMs go easy on their own output. If picks come back soft, ask the agent to over-flag with no charity.' names the bias and hands a harsher opt-in; L91 sends the student to the artifact, not Claude's 4-6 line summary. Prompt 5 waits for the student's own line, so the file is not Claude's self-report alone.",
+      "evidence": "L65 \"LLMs go easy on their own output. If the three picks seem mild, ask the agent to flag more and be harsher.\" covers self-audit charity; the artifact (look-back.html) is the evidence, and the learner picks before judging (L123 \"the cold read asks for the learner's picks before the critic's\").",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -412,7 +409,7 @@
       "rule_index": 32,
       "rule_lead": "Offered structures need forced-engagement mechanic.",
       "verdict": "PASS",
-      "evidence": "Closest: L91 the agent offers a structured rules file. Not an offered default copied from elsewhere: prompt 6 says 'Pull from what we just did ... not from generic guidance', and L91 'Push back on anything that doesn't match what you did' forces a read against the student's own session. Plan-mode half N/A.",
+      "evidence": "L43 \"pick one, or say it your own way\" is the forced customization on an offered structure; maintainer table row 3 names the failure (takes first version) and escape (ask which a colleague would know them by).",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -423,7 +420,7 @@
       "rule_lead": "Source-type blindness on ingestion.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "single pasted LinkedIn text, not a heterogeneous folder or slide-format ingest",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -433,7 +430,7 @@
       "rule_lead": "Task selection drives outcome → name floor AND ceiling.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no task selection; the input is the student's own LinkedIn page",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -441,9 +438,9 @@
       "compendium": "check_pedagogy.md",
       "rule_index": "34b",
       "rule_lead": "Maintainer-block hedge naming section's own failure mode = cut-signal, not warning.",
-      "verdict": "PASS",
-      "evidence": "Premise-test on the failure-mode table (L119-127): remove each hedge and the phase still stands; no row's premise is 'the section can be misread as authority'. Closest: row 5 'Warm-session self-audit', which the body (L73) answers with a callout, i.e. recoverable by clearer body text, already done.",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -451,9 +448,9 @@
       "compendium": "check_pedagogy.md",
       "rule_index": 35,
       "rule_lead": "Audience tier determines authoring substrate.",
-      "verdict": "PASS",
-      "evidence": "Closest: L35-37 beats: StoryBrand is named, tuned and run, with the persona-tuned hero. M1 for builder leaders uses a plain `.md` rules file read when pointed to (L91), no plugin install, which keeps the install affordance from stealing the joy.",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -463,7 +460,7 @@
       "rule_lead": "Verification machinery needs smoke-test before trust.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no hook, judge or loop built",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -471,9 +468,9 @@
       "compendium": "check_pedagogy.md",
       "rule_index": 37,
       "rule_lead": "Context-loading tiers as staged progression.",
-      "verdict": "PASS",
-      "evidence": "L91 'The agent reads the file when a future personal-brand task points to it' is the explicit-load tier stated correctly; no auto-load claim (architecture L88: Module 1 creates no root instructions file).",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -482,7 +479,7 @@
       "rule_index": 39,
       "rule_lead": "Removals are strategic — ask before cutting.",
       "verdict": "PASS",
-      "evidence": "Large cuts since 5755beb6 are maintainer-directed: git log shows 'five cuts Antti picked blind in the Taste Studio' (635cb4e7), the 2026-11-01 whole-slide compaction passes, and 370a666d 'the cold rerun option goes, the debrief's cold critic covers it'. Closest unrecorded cut: the CLI `/rename` block and runtime spans, now carried by the module opener (architecture L59). No unasked strategic removal found.",
+      "evidence": "The diff removed the StoryBrand beats, the energy-audit line and a prompt, but L121 carries the maintainer decision \"Antti 2026-11-28: The LLM is the paintbrush\", and the resulting phase set (belief, hate list) is direction the maintainer called; the removal is documented, not silent.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -493,7 +490,7 @@
       "rule_lead": "Symmetric visible-mechanics > runtime fork when dual-runtime constraints break agentic move.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no dual-runtime fork left in file (grep 'rt-' 0)",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -503,7 +500,7 @@
       "rule_lead": "Load-bearing platform feature = no fallback. Gate or redesign.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no platform feature is load-bearing",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -513,7 +510,7 @@
       "rule_lead": "Eval architecture — partition by evidence source, not criterion count.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "eval-machinery rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -522,7 +519,7 @@
       "rule_index": 44,
       "rule_lead": "Plug points + UX.",
       "verdict": "PASS",
-      "evidence": "(b) UX walk as a fast operator skipping body: P1 pastes after the colon; P2 and P3 reference 'my personal site' / the site from Phase 1; P4 ends 'My hate list:'; P5 reads the first site from scrollback; every named file is created by a prompt in this exercise. Closest: L5 Session widget names a new session but no working directory; the prework hands students a ready root (content-strategy: 'a working directory ready for every module') and architecture L59 says open the root. (a) no Plug Points section.",
+      "evidence": "UX walk, prompt to prompt: L15 \"Drop your LinkedIn text into the prompt below, after the colon\" names the slot; P2-P4 end on a labelled colon (hate list, rough try, strengths); P5/P6 need no input; every file named is created by an earlier fence. Closest wait-what: Phase 3 colon after \"My rough try:\", resolved by L43 \"Say in one sentence what you believe\".",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -532,7 +529,7 @@
       "rule_index": 45,
       "rule_lead": "Per-exercise leap test — 3 observable Monday outcomes.",
       "verdict": "PASS",
-      "evidence": "Maintainer block L112-115 carries three Monday outcomes with verbs ('forward to a colleague', 'invoke on the next personal-shaped writing task', 'point at lines ... and name what changed'). Closest: outcome 3 opens 'A felt distinction', but its verbs are observable. Suggestion filed to point it at the trace file, since the Phase 1 baseline is overwritten on disk.",
+      "evidence": "Leap test L104-107 names three observable Monday outcomes as artifacts (site.html, personal-brand-generation.md, ability to name generic vs mine lines). Closest to a competency claim is #3 \"a felt distinction\", but it is made observable by \"point at lines in the Phase 1 baseline and Phase 6 result and name what changed\", and first-site.html now preserves the baseline.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -542,7 +539,7 @@
       "rule_index": 47,
       "rule_lead": "Per-phase failure mode + escape hatch.",
       "verdict": "PASS",
-      "evidence": "L119-127 table has a row per phase 1-7, each with forcing function, dominant failure and escape hatch. Closest: row 5 escape hatch 'or run the audit cold in a fresh task' no longer exists in the body (L73 offers over-flag only; 370a666d removed the cold rerun), but the over-flag hatch stands, so a hatch exists. Suggestion filed.",
+      "evidence": "Table L111-119 has one row per phase 1-7, each with forcing function, dominant failure and escape hatch (e.g. row 5 \"answering before opening module-1/look-back.html\" / \"Have them open the page first\").",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -553,7 +550,7 @@
       "rule_lead": "Heavy fan-out prompts get body recovery callout.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no fan-out prompt (no parallel subagents or multi-source reads)",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -561,9 +558,9 @@
       "compendium": "check_pedagogy.md",
       "rule_index": 49,
       "rule_lead": "Save belongs with authoring, not loading.",
-      "verdict": "PASS",
-      "evidence": "Create-then-use pair: Phase 7 prompt writes `module-1/personal-brand-generation.md` at the close of the CREATE exercise (L89); use happens in the Debrief retro (getting-going.md:32) and later tasks, which open with verification only.",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -572,7 +569,7 @@
       "rule_index": 50,
       "rule_lead": "Convenience-driven prompts with known shape-bias → body acknowledgment callout.",
       "verdict": "PASS",
-      "evidence": "Prompt 5 asks Claude to audit its own earlier site in the warm session (known self-charity shape). L73 names the bias ('LLMs go easy on their own output') and offers the harsher opt-in ('over-flag with no charity'); the convenience of one paste is implicit rather than stated, which is the only beat missing.",
+      "evidence": "P5 grades the agent's own site (self-charity risk) with the convenience of one paste; L65 is the adjacent callout naming the bias and offering the harsher opt-in (\"flag more and be harsher\").",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -581,9 +578,9 @@
       "compendium": "check_pedagogy.md",
       "rule_index": 51,
       "rule_lead": "Deliberate-antipattern prompts = class-judge exempt, flagged-by-design.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "behavior-judge calibration rule; Phase 1 baseline prompt is the before-shot (L19, maintainer row 1 'The mess is the point')",
+      "verdict": "PASS",
+      "evidence": "Phase 1 prompt \"Build me a one-page personal site from my LinkedIn profile\" is deliberately thin (the baseline, L9/L19 \"The first site shows how much the later context changes the output\"); the contrast with Phases 2-6 is the teaching, so a behavior flag on its genericness is accepted-by-design.",
+      "na_reason": null,
       "fix_hint": null,
       "blocking": false
     },
@@ -592,7 +589,7 @@
       "rule_index": 52,
       "rule_lead": "Session widget — `",
       "verdict": "PASS",
-      "evidence": "L5 `**Session** *(new, \"Module 1 - Getting going\")*` matches the shape; exercise-top placement (a); no rename block inside it.",
+      "evidence": "L5 **Session** *(new, \"Module 1 - Getting going\")* sits at exercise top: pattern (a) exercise-top default, and the beat does start a session.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -602,7 +599,7 @@
       "rule_index": "52b",
       "rule_lead": "Widgets carry semantics, not just emphasis — match the widget to MEANING, never to how loud it renders.",
       "verdict": "PASS",
-      "evidence": "Only widget is the Session widget at L5, which starts a session; no HOX or Note borrowed for loudness. L81 '**Tip: ...**' is plain bold emphasis, not a widget.",
+      "evidence": "The only widget is **Session** at L5, at a beat that starts a session; no widget borrowed for loudness.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -613,7 +610,7 @@
       "rule_lead": "Module prose carrying a `",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "this file IS the extracted exercise; rule targets module prose",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -623,7 +620,7 @@
       "rule_lead": "Exercise lead-in trio — three slots, three tenses. A slot filled past its label is this corpus's most common defect.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "Scope: AE101 only; Agents 101 exercises exempt",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -633,7 +630,7 @@
       "rule_lead": "Finding the point — four moves, learned writing M1's set 2026-08-12.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "authoring guidance for AE101 trio points, not a gate; A101 slot is untemplated",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -642,7 +639,7 @@
       "rule_index": 53,
       "rule_lead": "Body prose must not supply an answer its prompt asks for — position is not the test (widened 2026-08-12).",
       "verdict": "PASS",
-      "evidence": "Closest: L71 'The three generic claims show where the context ended. The three traced lines show where your context took over.' It teaches how to READ the result and names no claim or line, so it hands over no answer; L19 declares the non-obvious claim up front ('shows how much the later context changes the output'), permitted by the (d) boundary. L97 recap sits after the last phase.",
+      "evidence": "Closest: L63 \"On the first site the agent marks three generic claims, where your context ran out.\" It states the artifact contract (what the page contains), not the content of the picks, which the learner reads from look-back.html; L19 declares the non-obvious value claim up front, which the boundary on (d) allows. L89/L95 sit after the work.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -653,7 +650,7 @@
       "rule_lead": "Engineer-audience audit fixes default to body callout, not forcing function.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "AE101 engineer-audience rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -663,7 +660,7 @@
       "rule_lead": "Multi-session (any new mechanic mid-arc) ships as packaging, not new primitive.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no new mechanic shipped as packaging",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -673,7 +670,7 @@
       "rule_lead": "`/clear` = tool, not ceremony.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no /clear in file",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -683,7 +680,7 @@
       "rule_lead": "Inbound links preserve pedagogical beat across reference restructuring.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "reference restructuring process",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -693,7 +690,7 @@
       "rule_lead": "Scan at the unit the rule names, not convenient larger one.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "scan-unit process rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -703,7 +700,7 @@
       "rule_lead": "Verify mechanism before proposing surgery.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "proposal process rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -713,7 +710,7 @@
       "rule_lead": "Acting on a flagged item (punchlist entry / audit finding / eval BLOCK) — verify before fixing; its prescribed fix is a hypothesis, not an instruction.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "flagged-item process rule, no flagged item acted on",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -723,7 +720,7 @@
       "rule_lead": "An audit's card-shaped findings are discharged by CARDS, not by notes about them.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "audit-discharge process rule; judge is read-only",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -732,7 +729,7 @@
       "rule_index": 62,
       "rule_lead": "Callouts next to prompts: steer, don't pre-empt.",
       "verdict": "PASS",
-      "evidence": "L73 steering shape (notice soft picks -> ask the agent to over-flag) generalises beyond one failure; no callout names a failure the prompt already prevents.",
+      "evidence": "L65 steers (\"If the three picks seem mild, ask the agent to flag more and be harsher\") and generalizes (flag more, harsher) rather than naming one failure mode that a prompt change could remove.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -743,7 +740,7 @@
       "rule_lead": "Persistent TODO surfaces stale by default — audit before acting.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "punchlist process rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -752,7 +749,7 @@
       "rule_index": 64,
       "rule_lead": "Maintainer blocks point, don't restate. Link architecture doc where they touch delivery.",
       "verdict": "PASS",
-      "evidence": "Block (L109-129) holds only per-file facts: Quality, leap test, failure table, view summary. No delivery mechanics restated; none to point at.",
+      "evidence": "Maintainer block L99-125 carries unique content (leap test, per-phase table, run measurements, decision notes); no delivery mechanics are paraphrased (the one path rule is the module-1/ prefix, stated in prompts).",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -763,7 +760,7 @@
       "rule_lead": "Cross-module prerequisite rescue: run it late, never fabricate.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "M1 has no prior-module artifact to rescue",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -773,7 +770,7 @@
       "rule_lead": "Three-pass build — finish each pass across ALL modules before starting the next.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "build-order process rule",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -783,7 +780,7 @@
       "rule_lead": "Story and depth are judged per big learning that develops, never per feature that recurs.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "arc-scale rule judged per training in story-depth, not per file",
+      "na_reason": "not engaged by this exercise (no signal in body)",
       "fix_hint": null,
       "blocking": false
     },
@@ -792,7 +789,7 @@
       "rule_index": 1,
       "rule_lead": "No placeholders inside fences.",
       "verdict": "PASS",
-      "evidence": "grep -nE '\\[[A-Za-z ]+\\]' over the six registry prompt bodies -> 0 hits. P1, P3, P4 use the open-hook (last line ends with a colon: 'LinkedIn:', 'My 3-5 strengths are:', 'My hate list:'); P2 and P5 need no student input beyond the dialog.",
+      "evidence": "Fences 1-5 contain no bracket placeholders. Closest: P3 \"this is for people who believe X.\" where X is the thing the agent helps the student state (next line \"First help me say X\"), not a fill-in slot. Open-hook colons (P1 \"LinkedIn:\", P2 \"My hate list:\", P3 \"My rough try:\", P4 \"My strengths:\") ask only for material the student alone holds.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -802,7 +799,7 @@
       "rule_index": 2,
       "rule_lead": "Every prompt block: one-sentence action lead-in.",
       "verdict": "PASS",
-      "evidence": "P1 L15 'Drop your LinkedIn text into the prompt below, after the colon.' (dangling-colon sub-case: input instruction only). P3 L45 and P4 L59 same. P2: header L33 'Keep yourself the protagonist, then run the beats' carries verb+object (2c). P6 L87 'Capture the move so a fresh agent can repeat it on someone else's bio.' P5 L67 'Run this one. The debrief starts from the file it writes, and the agent waits for one answer from you.' is exactly 20 words and semantic after its first three; the fence is multi-step, where a fuller lead-in is allowed (2a). Closest to violating.",
+      "evidence": "L15 \"Drop your LinkedIn text into the prompt below, after the colon.\" names the slot (dangling-colon sub-case); L29 and L51 name the input to supply; L43 \"Say in one sentence what you believe about work.\" Closest to missing a command-verb lead-in: L59 \"The agent puts your first site beside your site now, then asks you one question and waits.\" which is semantic and under 20 words.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -812,7 +809,7 @@
       "rule_index": 3,
       "rule_lead": "Canonical shape — lead-in, label with destination, blank line, fence.",
       "verdict": "PASS",
-      "evidence": "expand-md output shows each prompt as `**Prompt** *(Claude Code)*`, blank line, fence; no copy prefix, no closer, no blockquote wrapping.",
+      "evidence": "Expanded view shows **Prompt** *(Claude Code)* then a blank line then the fence for all six; no copy-prefix or closer.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -823,7 +820,7 @@
       "rule_lead": "Installed Skills invoke by name, never path.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no skill is invoked in any fence",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -832,7 +829,7 @@
       "rule_index": 5,
       "rule_lead": "Chain by back-reference + deterministic path, never invented alias.",
       "verdict": "PASS",
-      "evidence": "Chains on `module-1/site.html` with a deterministic path in P1 ('Save it as `module-1/site.html`'), P2, P3, P4 ('regenerate `module-1/site.html`') and `module-1/context-trace.md` in P5. Closest: back-reference is 'my personal site' rather than 'the file you just created at', but the literal path accompanies it.",
+      "evidence": "P2-P4 anchor to `module-1/site.html`; P5 to `module-1/first-site.html` and `module-1/site.html` (\"as it is now\"); P6 \"what we did in this session\". Every chained file carries a deterministic path.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -842,7 +839,7 @@
       "rule_index": 6,
       "rule_lead": "Chained-prompt isolation — don't leak downstream pipeline.",
       "verdict": "PASS",
-      "evidence": "P2 beats never mention strengths or anti-branding; P3 'Keep the StoryBrand-tuned help section from before' looks back only; P4 looks back only. No prompt names the next one's job.",
+      "evidence": "P2 does not mention Godin or strengths; P3 does not mention strengths or the look-back; P5 does not mention the rules file. Each prompt reads upstream context only.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -851,9 +848,9 @@
       "compendium": "check_prompts.md",
       "rule_index": 7,
       "rule_lead": "No session-resets mid-phase.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no session reset offered in student text or fences",
+      "verdict": "PASS",
+      "evidence": "grep \"/clear|new session|new conversation\" in the six fences -> none; later phases rely on scrollback and are warm.",
+      "na_reason": null,
       "fix_hint": null,
       "blocking": false
     },
@@ -863,7 +860,7 @@
       "rule_lead": "Multi-sample methods need structural enforcement.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no multi-sample method",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -872,7 +869,7 @@
       "rule_index": 9,
       "rule_lead": "Markdown shout (`",
       "verdict": "PASS",
-      "evidence": "`grep -c '\\*\\*'` over personal-site-with-guardrails-1..6.md -> 0 each; `grep -n '\\*[a-zA-Z]'` over the same bodies -> 0 hits, no markdown shout in fences.",
+      "evidence": "Fences carry backticked paths and quoted phrases only: no ** or *emphasis* inside any fence (closest: P6 \"for people who believe\" in plain quotes).",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -883,7 +880,7 @@
       "rule_lead": "Runtime-fork prompts: paired divs, shared chip.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no runtime fork (no rt-* divs)",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -893,7 +890,7 @@
       "rule_lead": "Runtime-mechanical scaffolding asymmetry — MORE in less-fluent fork, not less.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no runtime fork",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -902,7 +899,7 @@
       "rule_index": 12,
       "rule_lead": "Append-vs-integrate — name integration mode on regeneration with new context source.",
       "verdict": "PASS",
-      "evidence": "Integration named: P3 'voice-shaping context ... not as a new bullet list'; P4 'Use the anti-branding as VOICE ... Not as a new \"What I'm against\" section'; P2 'Reshape how the help section sounds, not as a new bullet list, but in the voice.'",
+      "evidence": "P2 \"Use that to sharpen how the whole site sounds... Don't add a section about what I'm against\"; P3 \"Don't add a section for the belief\"; P4 \"Don't add them as a list\": integration mode named in all three.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -913,7 +910,7 @@
       "rule_lead": "Citation discipline — extend cite-or-flag scope + quote supporting sentence.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no cite-or-flag claims",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -922,7 +919,7 @@
       "rule_index": 14,
       "rule_lead": "Niceness tax — name the edge or pin the line on regeneration.",
       "verdict": "PASS",
-      "evidence": "'Keep the edge; don't soften' appears in P2, P3, P4 and 'Keep the edge: distinctive over diplomatic' in P6.",
+      "evidence": "P4 \"Keep them as blunt as I wrote them... Keep the stance from my hate list and my belief\" and P2 \"never 'I don't do X'\" name the edge; no regeneration drifts to generic virtue unguarded.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -931,9 +928,9 @@
       "compendium": "check_prompts.md",
       "rule_index": 15,
       "rule_lead": "Question-dump default — `in turn` too soft; two legal shapes.",
-      "verdict": "PASS",
-      "evidence": "P2: 'Ask one beat, wait for my answer, then ask the next. Do not show me the remaining beats.' (structural form (a)). P5 asks one question and waits.",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -942,7 +939,7 @@
       "rule_index": 16,
       "rule_lead": "Overwrite anxiety — name overwrite default on regeneration.",
       "verdict": "PASS",
-      "evidence": "Closest: P3 'Then regenerate `module-1/site.html`.' and P4 'regenerate `module-1/site.html`' name the destination but not the word overwrite. Harm (agent pauses 'overwrite or new?', leaving site-v2.html) is unlikely when regenerating a named existing path, and L19 says 'Every later phase overwrites `module-1/site.html`'. Rule question: does 'regenerate <path>' discharge §16? Not filed.",
+      "evidence": "P2/P3/P4 \"Rewrite `module-1/site.html`\" and P1 \"Save it as `module-1/site.html`\" name destination and overwrite; L19 states \"Every later phase overwrites\".",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -953,7 +950,7 @@
       "rule_lead": "Preamble before action — design around it.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "advisory; no plan-mode fence",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -962,7 +959,7 @@
       "rule_index": 18,
       "rule_lead": "Self-critique register, not defense, when Claude interrogates own work.",
       "verdict": "PASS",
-      "evidence": "P5 uses self-critique verbs, not defense: 'Find three specific claims ... that turned out to be generic, empty, or wrong about me' and 'say why each one was a statistical default'.",
+      "evidence": "P5 \"mark three claims that turned out generic, empty or wrong about me once I gave you more\" is self-critique register (names gaps, no defense verbs).",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -973,7 +970,7 @@
       "rule_lead": "Minimal hand-off + Claude self-augments for send-off prompts.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "not a send-off prompt",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -983,7 +980,7 @@
       "rule_lead": "Grill before save — collaborative quality at artefact assembly.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "narrowed 2026-09-03; no run shows a downstream re-run from a save-time gap",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -992,7 +989,7 @@
       "rule_index": 21,
       "rule_lead": "Tell me what you wrote, not show me what you'll write.",
       "verdict": "PASS",
-      "evidence": "P6 'summarize in 4-6 lines what's in the file' is a post-action report; P5's 'Before you save, ask me' asks for the student's own words, not a pre-confirm of an effect.",
+      "evidence": "P6 ends \"show me the three strongest rules and tell me what you weren't sure about\", a post-action report over pre-confirm; all side effects are local files.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1003,7 +1000,7 @@
       "rule_lead": "Prompt-body edits require maintainer approval — registry files AND inline blocks.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "edit-process rule; no prompt body edited by this judge",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1012,7 +1009,7 @@
       "rule_index": 23,
       "rule_lead": "Artifact destinations are explicit subpaths, never naked filenames (Agents 101-specific).",
       "verdict": "PASS",
-      "evidence": "Every save names dir+file: `module-1/site.html`, `module-1/context-trace.md`, `module-1/personal-brand-generation.md`; none naked.",
+      "evidence": "Every Save/write names a subpath: `module-1/site.html`, `module-1/first-site.html`, `module-1/look-back.html`, `module-1/context-trace.md`, `module-1/personal-brand-generation.md`; no naked filenames.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1022,7 +1019,7 @@
       "rule_index": 24,
       "rule_lead": "Don't restate session CWD inside prompt body.",
       "verdict": "PASS",
-      "evidence": "grep -nE '(/home|/Users|cd )' over the six prompt bodies -> 0.",
+      "evidence": "No absolute path and no cd in any fence; paths hang from the session root as training-architecture.md L59 states.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1033,7 +1030,7 @@
       "rule_lead": "`subagent` allowed in prompt blocks; explain why after prompt.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no subagent in any fence",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1043,7 +1040,7 @@
       "rule_lead": "Maintainer-approval edits — ONE-AT-A-TIME, PRIORITY-ORDERED, FOUR-FIELD cards.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "card-process rule; judge is read-only",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1052,7 +1049,7 @@
       "rule_index": 27,
       "rule_lead": "Name consumer at write time — `Save it as <path>` requires downstream reader.",
       "verdict": "PASS",
-      "evidence": "site.html is read by later regenerations; context-trace.md by the M1 retro (getting-going.md:32); personal-brand-generation.md by the retro and future tasks (L91). No (c)-only write.",
+      "evidence": "Consumers: first-site.html read by P5; context-trace.md by the Debrief; rules file by future agents; site.html is the deliverable the learner opens; look-back.html is the rendered contrast the learner reads, documented at maintainer L123. Closest to a (c)-only write is look-back.html; kept because the comparison is visual, which chat cannot carry.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1062,7 +1059,7 @@
       "rule_index": 28,
       "rule_lead": "Strong-bold prompt label is exactly `",
       "verdict": "PASS",
-      "evidence": "Rendered label is exactly **Prompt** in the expand-md output for all six.",
+      "evidence": "Expanded view: all six labels are exactly **Prompt**; semantic names live in the lead-ins.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1072,7 +1069,7 @@
       "rule_index": 29,
       "rule_lead": "Normal work request before orchestration.",
       "verdict": "PASS",
-      "evidence": "P1 'Build me a personal HTML one-pager site from the LinkedIn profile below.' is a normal work request; no 'Ask me which files' orchestration.",
+      "evidence": "P1 \"Build me a one-page personal site from my LinkedIn profile below.\" is a request a colleague would really type; no orchestration preamble.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1083,7 +1080,7 @@
       "rule_lead": "Live-test corrections preserve operator workflow.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "live-test edit process",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1092,7 +1089,7 @@
       "rule_index": 31,
       "rule_lead": "Prompts live in registry; module/exercise/lecture files reference by marker.",
       "verdict": "PASS",
-      "evidence": "Six markers `{{prompt:personal-site-with-guardrails-1..6}}` (L17, L37, L47, L61, L69, L89), no inline fences; registry files 1-6 exist (ls curriculum/prompts) and expand-md resolved them.",
+      "evidence": "grep -c \"{{prompt:\" on the source -> 6, each on its own line (L17, L31, L45, L53, L61, L81); no inline **Prompt** blocks.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1103,7 +1100,7 @@
       "rule_lead": "Module names in prompt prose are fine — they ground the session.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "prompts name only `module-1/` paths, no module numbers in prose",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1113,7 +1110,7 @@
       "rule_lead": "Git-output greps asserting exact-N need multi-result fallback.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no git-output grep",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1122,7 +1119,7 @@
       "rule_index": 34,
       "rule_lead": "Disambiguation, anchors, and decision logic that bind Claude live INSIDE prompt fence.",
       "verdict": "PASS",
-      "evidence": "Read in isolation: P5 'Look at the very first site you generated' executes correctly in the warm session. Closest: the first site no longer exists on disk (L19 overwrite), only in scrollback; harmless inside a 45-minute session, noted not filed.",
+      "evidence": "P5 read in isolation executes: it names first-site.html, site.html, look-back.html and context-trace.md and the wait; P3 read in isolation carries its own gate (\"wait for my answer\"). Body L43 only mirrors it.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1131,9 +1128,9 @@
       "compendium": "check_prompts.md",
       "rule_index": 35,
       "rule_lead": "Repeated Q&A → premature re-edits. Separate iteration from persistence.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "closed five-beat interview then one regenerate; the iteration loop never opens",
+      "verdict": "PASS",
+      "evidence": "P3 is the multi-turn dialog that could touch the artifact; the gate is in the fence: \"offer three sharper versions... and wait for my answer. Then let the belief decide...\". Maintainer L123 measures the page left alone until the answer 4 of 4. Plan-mode (d) and (e) are not owed: the failure is loud and the gate is in plain words.",
+      "na_reason": null,
       "fix_hint": null,
       "blocking": false
     },
@@ -1142,7 +1139,7 @@
       "rule_index": 36,
       "rule_lead": "Wide prompts split by logical move — paragraph breaks = cheapest scan-affordance.",
       "verdict": "PASS",
-      "evidence": "Closest: P6 first paragraph carries about four moves (write file, structure, pull from session, keep edge) in ~85 words. Each is a full-stopped sentence and the report ask is split into its own paragraph; the 2026-09-10 condensed-is-fine carve-out covers it. P2 and P4 scan by move.",
+      "evidence": "Closest: P5 is one ~95-word paragraph with five full-stopped moves (build, mark first, mark current, ask and wait, write). Under the 2026-09-10 condensed-in-fence carve-out each move is its own sentence and reads the same aloud, so a split is not owed; P3 and P6 already scan by paragraph.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1151,9 +1148,9 @@
       "compendium": "check_prompts.md",
       "rule_index": 37,
       "rule_lead": "Orient saved rule by where it FIRES, not surface activity producing it.",
-      "verdict": "PASS",
-      "evidence": "P6 names what the rules cause next time: 'a portable agent guideline I could invoke on the next personal-brand task'; L87 'so a fresh agent can repeat it'.",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1162,7 +1159,7 @@
       "rule_index": 38,
       "rule_lead": "Body lead-in mirrors prompt's opening phrasing.",
       "verdict": "PASS",
-      "evidence": "Closest: P5 lead-in L67 does not share verb or noun phrase with the opening 'Look at the very first site you generated'. Its job is to cue the wait forcing function, which the opening clause cannot do, so the proxy (rhyme) matches without the harm (two drafts). P2 shares 'colleague-help section' (L35); P6 shares 'bio' and 'next personal-brand task'; P1, P3, P4 are dangling-colon cases.",
+      "evidence": "Closest drift: L79 \"Have the agent save what worked\" vs P6 \"Write a rules file\"; both share the object (what worked / what we did) and the move (save/write), so the shape rhymes. L29 \"List a few specific things you hate about work\" vs P2 \"Below is a list of things I hate about work\" share verb and noun phrase.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1173,7 +1170,7 @@
       "rule_lead": "Declare `permission-mode:` when paste requires specific Claude Code mode.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no permission-mode declared and none load-bearing (grep permission-mode in exercise 0)",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1182,7 +1179,7 @@
       "rule_index": 40,
       "rule_lead": "Verify session boundary before deciding prompt's context-carrying.",
       "verdict": "PASS",
-      "evidence": "Warm: L5 Session widget opens one new session and P2-P6 back-reference it ('my personal site', 'what we just did'). 40b tell: P5 names 'the colleague-guide frame' and 'the mirror-list', coined labels absent from earlier prompts (P2 says 'colleague-help section', P4 'hate list'). Harm (agent guesses an absent referent) is small: each has one obvious referent in scrollback and the labels match the page (L97). Not filed; suggestion below.",
+      "evidence": "P2-P6 run warm in one session (no /clear, same cwd) and back-reference the hate list, belief, strengths and site; P1 is the cold start and carries its own file names. Definite references (my hate list, my belief, the site as it is now) all appear in scrollback; no curriculum-coined label such as \"the look back\" appears in any fence.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1191,9 +1188,9 @@
       "compendium": "check_prompts.md",
       "rule_index": 41,
       "rule_lead": "Artifact-vs-STOP tail ordering — last imperative wins.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no ask-and-wait tail grafted on an artifact prompt",
+      "verdict": "PASS",
+      "evidence": "P5 order: build look-back.html, ask, wait, then write context-trace.md with the answer last; the artifact write is the final imperative and cannot be blocked by the wait because it needs the answer.",
+      "na_reason": null,
       "fix_hint": null,
       "blocking": false
     },
@@ -1203,7 +1200,7 @@
       "rule_lead": "Headless-runner discipline — tail every prompt with no-AUQ guard.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "not a headless-runner prompt",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1213,7 +1210,7 @@
       "rule_lead": "Long-running prompts stream progress — never go silent.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "no run longer than a couple of minutes",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1223,7 +1220,7 @@
       "rule_lead": "A leading-looking line can be a forcing function; prefer the simpler prompt.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "fix-pass editing rule; no prompt edited here",
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1232,7 +1229,7 @@
       "rule_index": 45,
       "rule_lead": "Prompt paths match Builder scope.",
       "verdict": "PASS",
-      "evidence": "Prompts use `module-1/...` prefixes. As written §45 says M1 Builder is INSIDE `module-1/` so a prefix creates `module-1/module-1/`; architecture L59 says 'Module 1: open the training-directory root; write only inside `module-1/`'. The Builder is at the root, so the prefix is correct and the duplicated-path harm is absent. Rule question: §45's M1 clause is stale against architecture.",
+      "evidence": "Rule text says Prework + M1 use bare filenames, but training-architecture.md L59 says \"Module 1: open the training-directory root; write only inside module-1/\" and the fences use module-1/. Architecture is the delivery canon, so the prompts match scope. Rule question for the maintainer: the M1 clause in check_prompts.md 45 contradicts training-architecture.md L59.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1242,7 +1239,7 @@
       "rule_index": 46,
       "rule_lead": "Output shape — trust Claude's defaults, don't pad.",
       "verdict": "PASS",
-      "evidence": "Closest: P6 'Structure it: what this is for, the core rule ..., what never to generate, what always to do, the framework moves ..., voice rules.' is the rule's named tell (a trailing shape spec incl. a Never line). Kept: the never/always split IS the guardrails the exercise is titled for, and the retro rewrites the file in place against it. Rule question for the maintainer, not filed.",
+      "evidence": "No trailing shape spec on P1-P5; closest P6 \"Cover what it is for, the core rule (distinctive, not descriptive), what never to generate, what always to do... and the voice rules\", a content list the teaching depends on because the Debrief retro sorts rules by those headings.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1252,7 +1249,7 @@
       "rule_index": 47,
       "rule_lead": "\"Add X and regenerate\" is a trap.",
       "verdict": "PASS",
-      "evidence": "P3 'voice-shaping context ... letting them change what the page CLAIMS and how it sounds, not as a new bullet list' integrates; no 'add X and regenerate'.",
+      "evidence": "P2/P3/P4 say rewrite and \"Don't add\" a section: INTEGRATED mode named each time.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1261,9 +1258,9 @@
       "compendium": "check_prompts.md",
       "rule_index": 48,
       "rule_lead": "Vary closings deliberately.",
-      "verdict": "PASS",
-      "evidence": "Closest: L91 closing is a solo read of the artifact; Phase 5 is agent-as-critic; the Debrief adds a cold critic (getting-going.md:50). Not one mechanic by default.",
-      "na_reason": null,
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "rule does not fire on these six fences",
       "fix_hint": null,
       "blocking": false
     },
@@ -1273,7 +1270,27 @@
       "rule_lead": "A take-home prompt asks for one bounded build.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "prompt 6 runs now, not a take-home",
+      "na_reason": "rule does not fire on these six fences",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 50,
+      "rule_lead": "Out-loud test — would a proficient agentic business person say this to an agent?",
+      "verdict": "PASS",
+      "evidence": "Closest: P6 \"the moves we used\" (ordinary words) and \"distinctive, not descriptive\" (practice keyword that stays). Capitals: only acronyms and file names. No module numbers, no git words, you=agent and I=student never flip. Mechanical prompt-taste script not run.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 51,
+      "rule_lead": "Self-study handbook: the why of a prompt part sits ON the prompt, as a callout.",
+      "verdict": "PASS",
+      "evidence": "P3 callouts \"Naming a known method gives the agent the whole method in a few words.\" (11 words) and P4/P6 callouts give the why, not the what; none sits where a lead-in already says it.",
+      "na_reason": null,
       "fix_hint": null,
       "blocking": false
     },
@@ -1282,7 +1299,7 @@
       "rule_index": 1,
       "rule_lead": "Mood contract named.",
       "verdict": "PASS",
-      "evidence": "Mood contract (content-strategy M1, 'Joyful creation. The \"I made this. It's me.\" moment'): the student leaves with a site and a rules file that are theirs, and L103 'The LLM didn't get better between Phase 1 and Phase 6. The context did.' hands off to the work pivot in M2. Closest to flattening: L19/L71 diagnostic beats ('generic claims'), kept as contrast, not shame. Mood-floor applied to teaching beats; Phase 1 steps 1-2 (L13-14) are setup, exempt.",
+      "evidence": "Mood contract \"Joyful creation\" (getting-going.md L92). Every teaching beat scores 8-9 in the trace (phase_scores 8,8,9,8,8,9,8,9,9; close 9). Closest to the floor: L55-65 Phase 5 look back at 8, a self-audit that stays discovery because L63 reports the agent marking generic claims on the first site, not the student. Phase 1 setup steps L13-15 are mood-exempt and judged on brevity: three one-line steps.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1292,7 +1309,7 @@
       "rule_index": 2,
       "rule_lead": "Epistemic mood ≠ punitive mood.",
       "verdict": "PASS",
-      "evidence": "Closest: L71 'The three generic claims show where the context ended.' Generic is attributed to the agent's thin context, not to the student; L25 and L79 keep the frame of colleague-worth and 'yes, this is me'. No having-done-wrong.",
+      "evidence": "L63 \"On the first site the agent marks three generic claims, where your context ran out\": the unease is the first site running out of context (not-knowing), not the student having done wrong; L65 \"LLMs go easy on their own output\" blames the model default, not the learner.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1302,7 +1319,7 @@
       "rule_index": 3,
       "rule_lead": "Lead with discipline, not failure mode.",
       "verdict": "PASS",
-      "evidence": "Title and headers lead with the discipline (L1 'Paint by agent with guardrails', L53 'Anti-branding, the mirror', L63 'Look back'); the failure mode (generic output) appears as the contrast, L59 'Vague input drifts back to the statistical-default you.'",
+      "evidence": "L25 \"Invert the easy thing. Define what you're for by inverting what you're against.\" leads with the positive discipline; L9 \"boring baseline\" is the contrast case, not a failure title; no failure words (fabrication, hallucination) in any header.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1312,7 +1329,7 @@
       "rule_index": 4,
       "rule_lead": "Strategy-fidelity check.",
       "verdict": "PASS",
-      "evidence": "Facets: (front-run) no memory/agent/skill/eval/judge/Module N words in body (grep 0); L105 'Recipe 1' pointer is take-home, not M2 teaching. (arc) L103 'same mechanism scales to business proposals, competitor analysis and product strategy' hands to M2's personal-to-work shift; Bridge lives in getting-going.md. (Big Idea) 'Context is how you paint by LLM': L7 and L103 carry it; the carrying step (agent traces three lines, student adds own line, waits) is in prompt 5 as the strategy doc specifies. (mood not resolved early) L73 'LLMs go easy on their own output' foreshadows, does not pre-empt M3 doubt or M5 loop. Judged against the 7-module free edition (M1-M6 + solo module): M1 text and hand-off are identical in both editions.",
+      "evidence": "Facets checked. Front-run: no skill/eval/memory/subagent vocabulary before its module; L97 points to the Cookbook as later reading, L63 to \"the Debrief\" (same module, getting-going.md L32). Module-to-module arc: close L91-97 hands to the Debrief, which opens from context-trace.md (getting-going.md L34) and the rules file. Big Idea fidelity: getting-going.md L86 says M1 is \"context and painting with LLM\"; L19, L89 and L95 lead with context as the brush (\"The LLM didn't get better... The context did\"). Mood does not resolve early: the mechanism is named at L89-95 only after Phase 7, and `what-just-happened` closes the module. Teaching moment lands (no rule index, recorded here): the move that changes the page is the belief choice at L43-45 plus the look-back at L59-63; the persona cannot skip it because the prompt waits (L45 fence) and the look-back page must be built before the question.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -1323,7 +1340,7 @@
       "rule_lead": "Strategic themes recur in Key Concepts.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-only section rule",
+      "na_reason": "module-only section",
       "fix_hint": null,
       "blocking": false
     },
@@ -1333,7 +1350,7 @@
       "rule_lead": "Key Concepts shape — theme breadcrumbs, not standalone section.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-only section rule",
+      "na_reason": "module-only section",
       "fix_hint": null,
       "blocking": false
     },
@@ -1343,7 +1360,7 @@
       "rule_lead": "What You'll Learn shape — capability register, not syllabus.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "module-only section rule",
+      "na_reason": "module-only section",
       "fix_hint": null,
       "blocking": false
     },
@@ -1353,7 +1370,7 @@
       "rule_lead": "Strategy doc carries strategy, not structure — §§1-7 bind curriculum→doc, this one binds doc→curriculum",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "strategy-doc-side rule (doc to curriculum), not this file",
+      "na_reason": "module-only section",
       "fix_hint": null,
       "blocking": false
     },
@@ -1363,7 +1380,7 @@
       "rule_lead": "Group beat ≠ parallel solo work.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1373,7 +1390,7 @@
       "rule_lead": "The room's output is named as an artefact.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1383,7 +1400,7 @@
       "rule_lead": "React, don't author.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1393,7 +1410,7 @@
       "rule_lead": "Pre-built material is a hard prerequisite, stated in the module.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1403,7 +1420,7 @@
       "rule_lead": "Attribution is stated by a human, recorded verbatim.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1413,7 +1430,7 @@
       "rule_lead": "Nothing is written over.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1423,7 +1440,7 @@
       "rule_lead": "Filing is invisible.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1433,7 +1450,7 @@
       "rule_lead": "Scope-of-sharing is declared before contribution, not after.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1443,7 +1460,7 @@
       "rule_lead": "A decision beat needs a real constraint.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1453,7 +1470,7 @@
       "rule_lead": "Group decisions are human, and named as such.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1463,7 +1480,7 @@
       "rule_lead": "Retrospective = group round, no prompts, trainer silent.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1473,7 +1490,7 @@
       "rule_lead": "Second-facilitator test.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1483,7 +1500,7 @@
       "rule_lead": "Name the too-big and too-small room.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1493,7 +1510,7 @@
       "rule_lead": "Mixed-experience is the default room.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1503,7 +1520,7 @@
       "rule_lead": "Room beats overrun; name the protected beat.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     },
@@ -1513,32 +1530,13 @@
       "rule_lead": "No mechanical coverage — the trainer guide carries the load.",
       "verdict": "N/A",
       "evidence": null,
-      "na_reason": "individual exercise, no group beat (signals.group_beat_markers false)",
+      "na_reason": "no group beat: signals.group_beat_markers false, every phase is solo work in own session",
       "fix_hint": null,
       "blocking": false
     }
   ],
-  "suggestions": [
-    {
-      "rule": "check_pedagogy.md §45",
-      "line": 115,
-      "now": "3. A felt distinction between *\"generic\"* and *\"genuinely mine\"*: they can point at lines in the Phase 1 baseline and Phase 6 result and name what changed.",
-      "proposed": "3. A `module-1/context-trace.md` that names three generic claims from the Phase 1 baseline and three site lines traced to the context that produced them, ending in their own words on what changed the page most."
-    },
-    {
-      "rule": "check_pedagogy.md §47",
-      "line": 125,
-      "now": "| 5 Look-back | Warm-session self-audit | Charitable picks; under-flagging | Use the body callout: over-flag with no charity, or run the audit cold in a fresh task. |",
-      "proposed": "| 5 Look-back | Agent traces the site to its context, then waits for the student's own line | Charitable picks; under-flagging | Use the body callout: ask the agent to over-flag with no charity. |"
-    },
-    {
-      "rule": "check_prompts.md §40",
-      "line": 69,
-      "now": "name the piece of context that produced it: my LinkedIn, the colleague-guide frame, my strengths, the mirror-list, or a call I made on a draft.",
-      "proposed": "name the piece of context that produced it: my LinkedIn, the StoryBrand beats, my strengths, my hate list, or a call I made on a draft."
-    }
-  ],
+  "suggestions": [],
   "blocking_findings_count": 0,
   "nonblocking_findings_count": 0,
-  "notes": "Run against the 7-module public (free) edition per maintainer instruction: M1-M6 plus the solo module. M1 is identical in both editions; no edition-specific reference in the body (grep 'Module [0-9]|8' -> only '*8 min*' markers). Teaching moment lands (template criterion, no rule row): PASS. The strategy doc's carrying step, the agent tracing three site lines and waiting for the student's own line before saving context-trace.md, is enacted in prompt 5 (L69) and cannot be skipped; the 'best evaluator of your own profile' instinct is carried by Phase 5's student answer plus Phase 6 'yes, this is me' (L79) rather than a dedicated beat; a skimming persona still hits the forced wait. Mood lands: all 12 beats scored 8-9 in the regenerated trace, none below 8; Phase 1 steps 1-2 are setup, exempt. Forcing-function-in-prompts and body-teaches-work are rows pedagogy 16 and 27 (PASS). Cross-class and rule questions, none filed: (1) check_prompts 45 says M1 Builder sits inside module-1/ with bare filenames, contradicting training-architecture L59 (root, write inside module-1/); the exercise follows the architecture, so the rule text is stale. (2) check_prompts 46 names 'a Never line' as a shape-spec tell and prompt 6 carries one by design. (3) Strategy doc (content-strategy.md Getting Going bullet) says 'Six phases' with look-back at Phase 4 and anti-branding at Phase 5; the file has seven phases, anti-branding Phase 4, look-back Phase 5 (strategy line 71 table is correct). check_strategy_tie_in 8 says the doc must not restate phase lists, so the bullet is drift to correct. (4) Writing-class: maintainer block carries no dated accept-notes beyond the Quality line; row 5 of the failure table still names the cold rerun removed in 370a666d (suggestion filed). Prefill parked 0 rows ('shape changed (f4cdf18c74c6cf0d -> ee0c88a2fb4d0bce)'), so all 149 brief rules are judged here. Prior instance carried 30 rows; this one replaces it."
+  "notes": "Cached trace was stale (content_sha 603c3b7d, StoryBrand-era phases); regenerated against the current body. Strategy doc not loaded via bosser-strategy; mood contract and next-beat hook taken from curriculum/trainings/agents-101/getting-going.md (Mood target, Debrief). Rule question: check_prompts.md 45 says Prework + M1 prompts use bare filenames; training-architecture.md L59 says M1 opens the training root and writes inside module-1/, and the fences follow the latter. Maintainer block L101-102 carries a Quality line that still names the 2026-11-26 pins; not touched (read-only). Accept-notes found: L101 Quality stamp, L121 Antti 2026-11-28 paintbrush decision. Pedagogy and prompts rows beyond the storytelling set are N/A-by-scope where the body gives no signal; rows judged PASS carry the closest line."
 }

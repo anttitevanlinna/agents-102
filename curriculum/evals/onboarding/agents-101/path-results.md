@@ -4,6 +4,19 @@ Newest first. Rubric and method in [path-rubric.md](path-rubric.md). All reads S
 
 Since 2026-11-28 the headline is the **score**: the mean of the six stages, on the same scale as the module scores. Sections below that date report **strict reach** (each reader at their weakest stage) as "Reach"; the first table re-bases every run.
 
+## 2026-11-28: First steps redo (branch claude/project-thread-4gwnbr; on main 2026-12-13)
+
+Same home page (`site/index.html`), open edition handbook built from each version.
+
+| Version | Score | arrive | start | first result | setup | briefing | Module 1 | strict reach |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main 73aa869, read 1 | **98** | 100 | 100 | 100 | 90 | 98 | 98 | 85 |
+| Main 73aa869, read 2 | **98** | 100 | 100 | 100 | 90 | 98 | 98 | 90 |
+| Redo, first draft | 92 | 100 | 100 | 100 | 70 | 83 | 100 | 68 |
+| Redo, first round | 94 | 100 | 100 | 100 | 75 | 93 | 98 | 73 |
+
+The score holds the goal; setup at 75 misses the no-stage-under-80 part. The redo drops the click list for the folder videos, and readers stop at making and adding the folder ("I've never picked a working folder"), most on Windows, where there is only a placeholder; the sim sees a video only as its label. Both versions lose readers on the course-files prompt (curl, the shell, a tar.gz, the prompt shown in short). The fix that fits the no-UI-guidance rule is the Windows folder video. The later rounds (no "send this" lead-ins; step 3: no "same session", the download fallback for a browser that unpacks the archive) change wording only and were not read: on 2026-12-13 the sim CLI had no sign-in in the restarted cloud workspace.
+
 ## 2026-11-28: main 884c945 (live "what's stuck at work?" entry with Antti's headline)
 
 | Score | arrive | start | first result | setup | briefing | Module 1 | licence | Module 1 step | strict reach |

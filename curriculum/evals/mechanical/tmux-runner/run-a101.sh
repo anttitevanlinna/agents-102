@@ -415,10 +415,12 @@ assert_turn() {
       assert_file_mtime_advanced "m3 T7 answer appended" "$sut_cwd/crux.md" "$base" || return 1
       assert_scrollback_grep "m3 T7 answer heading" "$sut_cwd/crux.md" '## Project plan' || return 1
       grep -qE '## Crux' "$sut_cwd/crux.md" && grep -qE '## Question' "$sut_cwd/crux.md" || { echo "[assert] FAIL m3 T7: ## Project plan clobbered an earlier crux/question section" >&2; return 1; }
-      # Rumelt legs present AND disagreement not smoothed to beige.
-      assert_scrollback_grep "m3 T7 rumelt legs" "$sut_cwd/crux.md" 'diagnos|guiding|coherent action|action' || return 1
+      # Kernel in plain words (the prompt asks for the call, the why, 3-5 steps,
+      # not Rumelt's labels) AND disagreement not smoothed to beige.
+      local km; km="$(a101_plan_kernel_missing "$sut_cwd/crux.md")"
+      [[ -z "$km" ]] || { echo "[assert] FAIL m3 T7 kernel: ## Project plan lacks: $km (want the call, the why, >=3 steps)" >&2; return 1; }
       assert_or_warn assert_scrollback_grep "m3 T7 disagreement named" "$t" 'disagree|sided|conflict|tension|reframe'
-      echo "[assert] PASS m3 T7: $ns stances, ## Project plan appended with Rumelt legs" ;;
+      echo "[assert] PASS m3 T7: $ns stances, ## Project plan appended with the call, the why and its steps" ;;
     m3:8)
       assert_file_exists "m3 T8 frozen project plan" "$sut_cwd/module-3/project-plan-baseline.md" || return 1
       assert_scrollback_grep "m3 T8 answer frozen" "$sut_cwd/module-3/project-plan-baseline.md" '^## Project plan' || return 1

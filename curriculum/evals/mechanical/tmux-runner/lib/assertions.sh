@@ -390,3 +390,13 @@ a101_last_judged_round() {           # $1=runs dir -> last round-N folder holdin
 a101_agent_reads_memory() {          # $1=agent file -> 0 if a line points it at memory/ without forbidding it
   grep -E '(^|[^a-z-])memory/' "$1" 2>/dev/null | grep -viqE "(do not|don't|never|not|no) (read|use|open|touch|cite)|nothing from"
 }
+a101_plan_kernel_missing() {         # $1=crux.md -> names what ## Project plan lacks (call, why, steps), blank if whole (tests/m3-plan-kernel.test.sh)
+  [[ -f "$1" ]] || { echo "file"; return 0; }
+  local sec; sec="$(awk '/^## Project plan/{on=1;next} on&&/^## /{exit} on' "$1")"
+  [[ -n "$sec" ]] || { echo "section"; return 0; }
+  local miss=()
+  grep -qiE '\bcall\b|guiding policy|recommend' <<<"$sec" || miss+=(call)
+  grep -qiE '\bwhy\b|because|diagnos' <<<"$sec" || miss+=(why)
+  [[ "$(grep -cE '^[[:space:]]*([0-9]+[.)]|[-*])[[:space:]]+' <<<"$sec")" -ge 3 ]] || miss+=(steps)
+  echo "${miss[*]:-}"
+}

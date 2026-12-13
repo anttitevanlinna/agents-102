@@ -19,7 +19,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { buildLedger } = require('./sentence-ledger.js');
+const { buildLedger, parseFile } = require('./sentence-ledger.js');
 const { flagRows } = require('./sentence-flags.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -34,7 +34,24 @@ const BANNED = [
   [/\bearns? (its|their)? ?(autonomy|trust)\b/i, 'agents do not earn autonomy'],
   [/\bactually read\b/i, 'actually read'], [/\bon Monday\b/i, 'Monday'],
   [/\bship(s|ped|ping)? (it|this|the)\b/i, 'ship framing'],
+  // A line before a prompt names the action, never the mechanics (check_prompts §2).
+  [/\bsend this\b/i, 'mechanical narration: send this'], [/\bcopy and send\b/i, 'mechanical narration: copy and send'],
+  [/\btype this in(to)?\b/i, 'mechanical narration: type this into'], [/\btype in claude\b/i, 'mechanical narration: type in Claude'],
+  [/\bcopy the (request|prompt) below\b/i, 'mechanical narration: copy the prompt below'],
 ];
+
+// Pages a training's learner reads that live outside its module list: the
+// self-study handbook's First steps and Pause/Resume.
+const EXTRA = { 'agents-101': ['delivery/agents-101-mvp/onboarding.md', 'delivery/agents-101-mvp/prework.md'] };
+
+function ledger(key) {
+  const L = buildLedger(key);
+  for (const rel of EXTRA[key] || []) {
+    const abs = path.join(ROOT, 'curriculum', rel);
+    if (fs.existsSync(abs)) L.rows.push(...parseFile(fs.readFileSync(abs, 'utf8'), rel, null));
+  }
+  return L;
+}
 
 function readIndex() {
   if (!fs.existsSync(INDEX)) return null;
@@ -43,7 +60,7 @@ function readIndex() {
 }
 
 function writeIndex(key) {
-  const L = buildLedger(key);
+  const L = ledger(key);
   const files = {};
   for (const r of L.rows) {
     if (r.kind === 'heading') continue;
@@ -57,7 +74,7 @@ function writeIndex(key) {
 function check(key) {
   const known = readIndex();
   if (!known) return { missing: true, block: [], warn: [] };
-  const L = buildLedger(key);
+  const L = ledger(key);
   const fresh = L.rows.filter(r => r.kind !== 'heading' && !known.has(r.id));
   const freshIds = new Set(fresh.map(r => r.id));
   const block = [], warn = [];

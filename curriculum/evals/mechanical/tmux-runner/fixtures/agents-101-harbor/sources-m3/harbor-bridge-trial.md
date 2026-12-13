@@ -1,0 +1,2 @@
+# Bridgebell paired callback | fictional second club field note, 24 November
+Bridgebell tried a paired callback: the duty captain phoned the keeper and one named backup before inviting extra outfield players. In three matches the roster met its numeric threshold but twice the keeper could not play. The backup covered one of those two dates. A general reserve pool cannot solve role coverage by itself. One club, three observations; the extra calling time was not recorded.

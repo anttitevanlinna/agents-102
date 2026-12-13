@@ -70,7 +70,7 @@ Your game is already saved in `agents-101`.
 <span id="3-add-the-course-files"></span>
 <span id="4-download-the-course-files"></span>
 
-The course files are a copy of this handbook and the folders your agents work in.
+The course files are a copy of this handbook and the folders your agents work in. Whenever you lose your place, tell Claude “Back to the handbook”.
 
 Glance at each prompt. Check what seems pertinent in more detail. No need to study all the detail.
 

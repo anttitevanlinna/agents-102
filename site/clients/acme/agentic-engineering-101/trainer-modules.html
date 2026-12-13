@@ -3740,7 +3740,30 @@ SOFTWARE.
             text = injectAnchorSentinels(text, entry.anchors);
         }
         var fence = '```\n' + text + '\n```';
-        return label + '\n\n' + fence;
+        return label + '\n\n' + keyComment(entry && entry.key) + calloutComment(entry && entry.callouts) + fence;
+    }
+
+    // The prompt's registry key rides with its block as one HTML comment, the
+    // same way callouts do, so a page script can give the block a stable
+    // address (#p-<key>) that an agent can link back to from the prompt file
+    // it was given. Nothing lands in the text a learner copies.
+    function keyComment(key) {
+        if (!key || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(key))) return '';
+        return '<!--prompt-key ' + key + '-->\n\n';
+    }
+
+    // Callouts (`callouts:` in a prompt's frontmatter: `at` = the first words
+    // of a part of the prompt, `say` = why that part is there) ride between
+    // the label and the fence as one HTML comment. marked passes it through,
+    // decoratePrompts steps over it (it reads nextElementSibling), a page
+    // script that shows callouts reads it (prompt-short.js in the Agents 101
+    // self-study shell), and nothing lands in the text a learner copies.
+    function calloutComment(callouts) {
+        if (!callouts || !callouts.length) return '';
+        var list = callouts.filter(function (c) { return c && c.at && c.say; })
+            .map(function (c) { return { at: String(c.at), say: String(c.say) }; });
+        if (!list.length) return '';
+        return '<!--prompt-callouts ' + JSON.stringify(list).replace(/--/g, '\\u002d\\u002d').replace(/>/g, '\\u003e') + '-->\n\n';
     }
 
     // Replace every `{{runtime-map:<module-slug>}}` line with that module's
@@ -3878,8 +3901,14 @@ SOFTWARE.
         var btn = document.createElement('button');
         btn.className = host ? 'copy-btn copy-btn--in-header' : 'copy-btn';
         btn.type = 'button';
-        btn.setAttribute('aria-label', 'Copy to clipboard');
-        btn.textContent = 'Copy';
+        var options = pre.closest('[data-copy-label]');
+        // A page can name the button on its prompt boxes ("Copy prompt") with
+        // data-prompt-copy-label on <body>; plain code blocks keep "Copy".
+        var promptLabel = host && document.body && document.body.getAttribute('data-prompt-copy-label');
+        var label = options ? options.dataset.copyLabel : (promptLabel || 'Copy');
+        var status = options && options.querySelector('[data-copy-status]');
+        btn.setAttribute('aria-label', options ? label : 'Copy to clipboard');
+        btn.textContent = label;
         btn.addEventListener('click', function (ev) {
             ev.preventDefault();
             var code = pre.querySelector('code') || pre;
@@ -3898,8 +3927,9 @@ SOFTWARE.
             var done = function () {
                 btn.textContent = 'Copied';
                 btn.classList.add('copy-btn--copied');
+                if (status) status.textContent = status.dataset.copyMessage;
                 setTimeout(function () {
-                    btn.textContent = 'Copy';
+                    btn.textContent = label;
                     btn.classList.remove('copy-btn--copied');
                 }, 1400);
             };
@@ -3947,8 +3977,14 @@ SOFTWARE.
                 ta.style.opacity = '0';
                 document.body.appendChild(ta);
                 ta.select();
-                try { document.execCommand('copy'); done(); }
-                catch (e) { btn.textContent = 'Copy failed'; setTimeout(function () { btn.textContent = 'Copy'; }, 1400); }
+                try {
+                    if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+                    done();
+                } catch (e) {
+                    btn.textContent = 'Copy failed';
+                    if (status) status.textContent = 'Select the request and copy it to continue.';
+                    setTimeout(function () { btn.textContent = label; }, 1400);
+                }
                 document.body.removeChild(ta);
             }
         });

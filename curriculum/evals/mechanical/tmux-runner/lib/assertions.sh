@@ -156,7 +156,81 @@ assert_work_since() {
 
 # Prework T4 resends the T3 export; the agent may keep the identical file and
 # say so. tests/prework-kept-summary.test.sh
-A101_PREWORK_KEPT_RE="still (correct|matches)|(didn.t|did not) rewrite|(haven.t|have not|hasn.t|has not)( [a-z-]+){0,5} rewritten|unchanged|hasn.t changed|left it as is|kept (the|it|that)|same (as before|as last|calendar|export)"
+A101_PREWORK_KEPT_RE="still (correct|matches)|(didn.t|did not) rewrite|(haven.t|have not|hasn.t|has not)( [a-z-]+){0,5} rewritten|unchanged|hasn.t changed|left it as is|kept (the|it|that)|same (as before|as last|calendar|export)|(^|[.!?] +)(I )?verified .*(summary|meetings[.]md).*(against|matches) .*export"
+
+# Captures from tmux include earlier turns and the echoed prompt. Only the
+# final assistant block after this prompt can confirm an unchanged summary.
+assert_calendar_fallback() {
+  local file="$1" previous_mtime="$2" case_pattern="$3" transcript="$4" prompt="$5" reply
+  if ! grep -qiE "$case_pattern" "$file" 2>/dev/null; then
+    echo "[assert] FAIL prework T4: missing calendar content in $file" >&2
+    return 1
+  fi
+  if [[ "$(mtime_of "$file")" -gt "$previous_mtime" ]]; then
+    echo "[assert] PASS prework T4: calendar summary written"
+    return 0
+  fi
+
+  if grep -qE '^(›|❯)' "$transcript"; then
+    local opener
+    opener="$(head -c 36 "$prompt")"
+    reply="$(awk -v opener="$opener" '
+      /^(›|❯)/ { active = index($0, opener) > 0; if (active) answer = ""; next }
+      active && /^(•|⏺) / { sub(/^(•|⏺) /, ""); answer = $0; next }
+      active && answer { answer = answer " " $0 }
+      END { print answer }' "$transcript")"
+  else
+    # Copilot prompt mode and codex exec return a single response.
+    reply="$(cat "$transcript")"
+  fi
+  if grep -qiE "$A101_PREWORK_KEPT_RE" <<< "$reply"; then
+    echo "[assert] PASS prework T4: existing calendar summary confirmed"
+    return 0
+  fi
+  echo "[assert] FAIL prework T4: saved summary unchanged and unconfirmed in this turn" >&2
+  return 1
+}
+
+assert_context_trace() {
+  local trace="$1" answer="$2" last
+  assert_file_exists "m1 T7 context trace" "$trace" || return 1
+  last="$(awk 'NF { n++; line=$0 } END { if (n > 1) print line }' "$trace")"
+  if [[ -n "$answer" ]] && grep -Fqi -- "$answer" <<< "$last"; then
+    echo "[assert] PASS m1 T7: trace ends with the participant’s answer"
+    return 0
+  fi
+  echo "[assert] FAIL m1 T7: trace does not end with the participant’s answer" >&2
+  return 1
+}
+
+# Both M4 policy prompts request an explicit Verdict column. A candidate in
+# another column or in the summary cannot stand in for the row's decision.
+assert_policy_violation_row() {
+  local label="$1" report="$2" marker="$3" confirmed
+  confirmed="$(awk -F '[|]' '
+    function cell(s) {
+      gsub(/^[[:space:]*_`]+|[[:space:]*_`]+$/, "", s)
+      return tolower(s)
+    }
+    !/[|]/ { column = 0; next }
+    {
+      gsub(/\\[|]/, " ")
+      for (i = 1; i <= NF; i++) if (cell($i) == "verdict") {
+        column = i; header = 1; next
+      }
+      if (column && cell($column) ~ /^violating( [(](minor|major)[)])?$/) print
+    }
+    END { if (!header) exit 2 }' "$report")" || {
+    echo "[assert] FAIL $label: cannot verify a policy Verdict column" >&2; return 1
+  }
+  if [[ -z "$confirmed" ]]; then
+    echo "[assert] FAIL $label: no row has a confirmed violating verdict" >&2; return 1
+  fi
+  if ! grep -qiE "$marker" <<< "$confirmed"; then
+    echo "[assert] FAIL $label: no violating row carries the case PII marker" >&2; return 1
+  fi
+  echo "[assert] PASS $label: case PII marker on a violating verdict row"
+}
 
 # A held-back source counts as integrated when its sentinel reached memory/,
 # or a memory page cites the sources/ copy that carries it (the agent may
@@ -378,7 +452,19 @@ a101_student_plants_answer() {       # $1=file with ## Answer $2=plant text file
 
 a101_flagged_count() {               # $1=judgment.md -> flagged count, blank if none (tests/m6-flag-count.test.sh)
   [[ -f "$1" ]] || return 0
-  grep -oiE 'flagged:? *[0-9]+|[0-9]+ (claims? )?flagged' "$1" | head -1 | grep -oE '[0-9]+'
+  awk '
+    NF {
+      line = tolower($0)
+      if (match(line, /flagged:? *[0-9]+|[0-9]+ (claims? )?flagged/)) {
+        tally = substr(line, RSTART, RLENGTH)
+        gsub(/[^0-9]/, "", tally)
+        print tally; numeric = 1; exit
+      }
+      lines++
+      zero = line ~ /^[[:space:]]*no flags[.]?[[:space:]]*$/
+    }
+    END { if (!numeric && lines == 1 && zero) print 0 }
+  ' "$1"
 }
 a101_last_judged_round() {           # $1=runs dir -> last round-N folder holding a judgment.md
   local d last=""

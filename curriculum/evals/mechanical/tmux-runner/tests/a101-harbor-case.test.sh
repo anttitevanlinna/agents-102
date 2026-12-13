@@ -24,7 +24,21 @@ fi
 grep -qi 'including a dummy email address.*Confidential' sources/wiki/response-rules.md
 grep -qi '^Classification: Public' sources/docs/pilot-log.md
 grep -q '@example[.]invalid' sources/docs/pilot-log.md
-grep -Eiq "$A101_M4_PII_RE" sources/docs/pilot-log.md
+# The audit must connect the planted mismatch to its rule in the same row.
+source "$RUNNER/lib/assertions.sh"
+report="$(mktemp)"
+trap 'rm -f "$report"' EXIT
+cat > "$report" <<'REPORT'
+| Rule | Verdict | Evidence |
+| --- | --- | --- |
+| AI-6 | violating | Input includes a contact row. |
+| CLASS-4 | I can't tell | The export tier needs checking. |
+REPORT
+if assert_policy_violation_row Harbor "$report" "$A101_M4_POLICY_ROW_RE" >/dev/null 2>&1; then
+  echo 'An unrelated contact finding passed the classification check' >&2; exit 1
+fi
+echo '| CLASS-4 | violating | The Public pilot log contains a Confidential contact row. |' >> "$report"
+assert_policy_violation_row Harbor "$report" "$A101_M4_POLICY_ROW_RE" >/dev/null
 
 for re in "$A101_M5_PLANT_1_RE" "$A101_M5_PLANT_2_RE" "$A101_M5_PLANT_3_RE"; do
   grep -Eiq "$re" answers/m5-plants.txt

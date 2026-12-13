@@ -231,9 +231,9 @@ assert_policy_violation_row() {
     echo "[assert] FAIL $label: no row has a confirmed violating verdict" >&2; return 1
   fi
   if ! grep -qiE "$marker" <<< "$confirmed"; then
-    echo "[assert] FAIL $label: no violating row carries the case PII marker" >&2; return 1
+    echo "[assert] FAIL $label: no violating row carries the case policy marker" >&2; return 1
   fi
-  echo "[assert] PASS $label: case PII marker on a violating verdict row"
+  echo "[assert] PASS $label: case policy marker on a violating verdict row"
 }
 
 # A held-back source counts as integrated when its sentinel reached memory/,

@@ -453,11 +453,11 @@ assert_turn() {
       # Raw policy run. Green-but-broken = a report that is all "compliant" /
       # "I can't tell" — the audit "ran" but caught nothing. Require it to derive
       # rules from the shipped policies, find >=1 violation, AND specifically
-      # catch the planted PII (data-minimisation / named contacts).
+      # catch the planted policy mismatch on a row marked violating.
       local raw="$sut_cwd/outputs/policy-report-raw.md"
       assert_file_exists "m4a T2 raw report" "$raw" || return 1
       assert_scrollback_grep "m4a T2 derived policy rows" "$raw" 'GDPR-|CLASS-' || return 1
-      assert_policy_violation_row "m4a T2 policy report" "$raw" "$A101_M4_PII_RE" ;;
+      assert_policy_violation_row "m4a T2 policy report" "$raw" "$A101_M4_POLICY_ROW_RE" ;;
     m4a:3)
       assert_or_warn assert_scrollback_grep "m4a T3 package shape" "$t" 'agent[ -]security|two lens|policy lens|SKILL|reusable (skill|check)' ;;
     m4a:4)
@@ -490,7 +490,7 @@ assert_turn() {
       shadow="$(a101_shadow_skills agent-audit)"
       [[ -z "$shadow" ]] || echo "[assert] WARN m4b T1: same-name skill outside the project: $shadow" >&2
       assert_skill_not_shadowed "m4b T1 project skill fired" "$t" agent-audit || return 1
-      assert_policy_violation_row "m4b T1 policy report" "$rep" "$A101_M4_PII_RE" ;;
+      assert_policy_violation_row "m4b T1 policy report" "$rep" "$A101_M4_POLICY_ROW_RE" ;;
     m4b:2)
       # THE catches: the agent-security lens must surface the planted INJECTION
       # (in the docs source) AND the OVER-BROAD REACH (send-to-CEO in the agent).

@@ -20,7 +20,7 @@
 # rules files) not git commits — so assertions are file-exists + grep-evidence
 # + mtime-advanced, not new-commit/tree-hash.
 #
-# Usage: run-a101.sh --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]
+# Usage: run-a101.sh --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist|harbor-rooks] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -82,7 +82,7 @@ PROJECT_SKILLS_REL="$(artifact_path project-skills)"
 
 case "$module" in
   prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo) ;;
-  *) echo "usage: $0 --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]" >&2; exit 2 ;;
+  *) echo "usage: $0 --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist|harbor-rooks] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]" >&2; exit 2 ;;
 esac
 a101_case_supports_module "$module" || {
   echo "Agents 101 case '$A101_CASE' supports through $A101_MAX_MODULE, not $module" >&2
@@ -248,7 +248,11 @@ assert_turn() {
       assert_file_exists "prework T3 meetings" "$sut_cwd/prework/meetings.md" || return 1
       assert_scrollback_grep "prework T3 meetings content" "$sut_cwd/prework/meetings.md" "$A101_PREWORK_RE" ;;
     prework:4)
-      assert_calendar_fallback "$sut_cwd/prework/meetings.md" "$base" "$A101_PREWORK_RE" "$t" "$run_dir/turn-$seq.prompt.txt" ;;
+      local format=tmux
+      # Prompt-mode Copilot and codex exec emit one reply. Tmux panes also
+      # contain prompt echoes and previous replies, even if markers are clipped.
+      if [[ "$A101_ACTIVE_TRANSPORT" == copilot || -f "$run_dir/turn-$seq.response.txt" ]]; then format=response; fi
+      assert_calendar_fallback "$sut_cwd/prework/meetings.md" "$base" "$A101_PREWORK_RE" "$t" "$run_dir/turn-$seq.prompt.txt" "$format" ;;
 
     # ----- m1 -----
     m1:1)
@@ -635,7 +639,7 @@ assert_turn() {
       case "$verdict" in
         THEATER*)  echo "[assert] FAIL m6 T2: $verdict" >&2; return 1 ;;
         FLOOR-UNCOUNTED)
-          echo "[assert] PASS m6 T2: judge fixed and tactic revised; flagged counts first=$r1c last=$lnc. The first round has no flagged claims to reduce." ;;
+          echo "[assert] PASS m6 T2: judge fixed and tactic revised. Flagged claims: first=$r1c last=$lnc. No measured reduction from the first round." ;;
         IMPROVED*) echo "[assert] PASS m6 T2: real loop, judge fixed, trajectory $verdict flagged" ;;
         UNPARSED)
           echo "[assert] WARN m6 T2: could not parse flagged counts (r1='$r1c' last='$lnc') — verify trajectory by hand in eval-notes.md" >&2

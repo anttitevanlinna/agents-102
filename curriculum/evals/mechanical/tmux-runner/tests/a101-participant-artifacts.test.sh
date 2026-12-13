@@ -13,8 +13,9 @@ capture="$tmp/capture"
 echo 'Monday 19:00, practice' > "$file"
 echo 'I just took a screenshot of my calendar week view.' > "$prompt"
 mtime="$(mtime_of "$file")"
+format=tmux
 check_calendar() {
-  assert_calendar_fallback "$file" "$mtime" 'practice' "$capture" "$prompt"
+  assert_calendar_fallback "$file" "$mtime" 'practice' "$capture" "$prompt" "$format"
 }
 must_fail() {
   if "$@" > /dev/null 2>&1; then
@@ -40,6 +41,14 @@ for markers in '› •' '❯ ⏺'; do
   [[ "$(check_calendar 2>&1)" == "[assert] PASS prework T4: existing calendar summary confirmed" ]]
 done
 
+# A clipped pane can contain an old confirmation without its turn markers.
+echo "This file is unchanged." > "$capture"
+must_fail check_calendar
+
+# A single-response transport can quote a prompt with a tmux-like glyph.
+format=response
+printf '%s\n' '› Calendar request' "I didn't rewrite it." > "$capture"
+check_calendar >/dev/null
 echo "I didn't rewrite it." > "$capture"
 check_calendar >/dev/null
 echo 'I have not verified the summary against the export.' > "$capture"
@@ -58,6 +67,12 @@ for kit in "$HERE"/../fixtures/agents-101-{synthetic,finnish-psychologist}; do
   assert_context_trace "$trace" "$answer" >/dev/null
   echo 'Something the model added.' >> "$trace"
   must_fail assert_context_trace "$trace" "$answer"
+  for changed in "$answer Extra words." "The participant said: $answer" "$(tr '[:upper:]' '[:lower:]' <<< "$answer")"; do
+    printf '%s\n' 'Earlier claims' "$changed" > "$trace"
+    must_fail assert_context_trace "$trace" "$answer"
+  done
+  printf '%s\n' 'Earlier claims' "> “$answer”" > "$trace"
+  assert_context_trace "$trace" "$answer" >/dev/null
   echo "$answer" > "$trace"
   must_fail assert_context_trace "$trace" "$answer"
   rm "$trace"
@@ -87,6 +102,19 @@ cat > "$report" <<'REPORT'
 | 14 | GDPR-2 | Check a \| b | Violating | Named contacts. |
 REPORT
 check_policy >/dev/null
+# GFM permits the outer pipes on the header and data rows independently.
+cat > "$report" <<'REPORT'
+Rule | Verdict | Evidence
+--- | --- | ---
+| GDPR-2 | Violating | Named contacts. |
+REPORT
+check_policy >/dev/null
+cat > "$report" <<'REPORT'
+| Rule | Verdict | Evidence |
+| --- | --- | --- |
+GDPR-2 | I can't tell | Violating
+REPORT
+must_fail check_policy
 echo 'GDPR-2 may be violating.' > "$report"
 must_fail check_policy
 

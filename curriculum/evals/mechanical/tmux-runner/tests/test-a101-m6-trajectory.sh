@@ -11,7 +11,7 @@
 # work — round-1 zero AND no prompt evolution, or a flat count WITH flags to fix.
 #
 # The classifier is pure (counts + real-work flag in, verdict out) so it's unit-
-# testable here AND exercised against the real on-disk M6 run at the bottom.
+# testable here and exercised against representative on-disk judgments below.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$HERE/.."
@@ -35,6 +35,8 @@ check "classic improve 7->2"        IMPROVED        0  7 2 1
 check "flat-with-flags 5->5"        THEATER         1  5 5 1
 # THE bug case: round-1 zero BUT real work done = legit floor, not theater.
 check "floor + real work 0->0"      FLOOR-UNCOUNTED 0  0 0 1
+# The documented 0->2->1->1 run also qualified for the zero-start exception.
+check "zero start, flags remain"    FLOOR-UNCOUNTED 0  0 1 1
 # True theater: round-1 zero AND no work.
 check "zero + no work 0->0"         THEATER         1  0 0 0
 # Worse trajectory with flags = theater.
@@ -42,24 +44,26 @@ check "worse 3->5"                  THEATER         1  3 5 1
 # Unparseable counts → defer, don't hard-fail.
 check "unparsed"                    UNPARSED        0  x y 1
 
-# Integration: the REAL on-disk M6 run must classify as FLOOR-UNCOUNTED (the false
-# FAIL the original logic produced), not THEATER.
-notes="$HOME/Documents/agents-101-runner/module-6/eval-notes.md"
-runs="$HOME/Documents/agents-101-runner/module-6/runs"
-if [[ -f "$notes" && -d "$runs" ]]; then
-  r1=$(a101_flagged_count "$runs/round-1/judgment.md")
-  last_dir=$(a101_last_judged_round "$runs")
-  ln=$(a101_flagged_count "$last_dir/judgment.md")
-  work=0; grep -qiE 'after round|trajector|overreach|failure class|sharpen|prompt change' "$notes" && work=1
-  out="$(eval_trajectory_verdict "$r1" "$ln" "$work")"; rc=$?
-  if [[ "$out" == FLOOR-UNCOUNTED* || "$out" == IMPROVED* ]]; then
-    echo "ok   — real M6 run classifies as '$out' (not a false THEATER fail)"
-  else
-    echo "FAIL — real M6 run classified '$out' rc=$rc (r1=$r1 last=$ln work=$work) — expected FLOOR-UNCOUNTED/IMPROVED"; fail=1
-  fi
-else
-  echo "skip — no on-disk M6 run to integration-check (ok in CI)"
-fi
+# Exercise the same round selection and count parsing as the live check.
+tmp="$(mktemp -d)" || exit 1
+trap 'rm -rf "$tmp"' EXIT
+runs="$tmp/Harbor Rooks/runs"
+mkdir -p "$runs"/round-{1,2,9,10,11} || exit 1
+printf 'No flags.\n' > "$runs/round-1/judgment.md"
+printf 'Flagged: 2 of 18 claims\n' > "$runs/round-2/judgment.md"
+printf 'Flagged: 1 of 18 claims\n' > "$runs/round-9/judgment.md"
+printf 'No flags.\n' > "$runs/round-10/judgment.md"
+check_files() {
+  local first last
+  first="$(a101_flagged_count "$runs/round-1/judgment.md")"
+  last="$(a101_last_judged_round "$runs")"
+  check "$1" "$2" "$3" "$first" "$(a101_flagged_count "$last/judgment.md")" 1
+}
+check_files "Harbor zero judgments and empty later directory" FLOOR-UNCOUNTED 0
+printf 'Claims judged: 27. Claims flagged: 3.\n' > "$runs/round-1/judgment.md"
+check_files "numeric start, zero finish" 'IMPROVED 3->0' 0
+printf 'Unstructured assessment without a tally.\n' > "$runs/round-10/judgment.md"
+check_files "prose alone does not establish a tally" UNPARSED 0
 
 [[ $fail -eq 0 ]] && echo "PASS: eval_trajectory_verdict distinguishes theater from a narrow-judge floor"
 exit $fail

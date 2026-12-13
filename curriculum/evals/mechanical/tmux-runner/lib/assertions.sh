@@ -161,7 +161,7 @@ A101_PREWORK_KEPT_RE="still (correct|matches)|(didn.t|did not) rewrite|(haven.t|
 # Captures from tmux include earlier turns and the echoed prompt. Only the
 # final assistant block after this prompt can confirm an unchanged summary.
 assert_calendar_fallback() {
-  local file="$1" previous_mtime="$2" case_pattern="$3" transcript="$4" prompt="$5" reply
+  local file="$1" previous_mtime="$2" case_pattern="$3" transcript="$4" prompt="$5" format="$6" reply
   if ! grep -qiE "$case_pattern" "$file" 2>/dev/null; then
     echo "[assert] FAIL prework T4: missing calendar content in $file" >&2
     return 1
@@ -171,17 +171,18 @@ assert_calendar_fallback() {
     return 0
   fi
 
-  if grep -qE '^(›|❯)' "$transcript"; then
+  if [[ "$format" == tmux ]]; then
     local opener
     opener="$(head -c 36 "$prompt")"
     reply="$(awk -v opener="$opener" '
       /^(›|❯)/ { active = index($0, opener) > 0; if (active) answer = ""; next }
       active && /^(•|⏺) / { sub(/^(•|⏺) /, ""); answer = $0; next }
-      active && answer { answer = answer " " $0 }
+      active && answer { sub(/^[[:space:]]+/, ""); answer = answer " " $0 }
       END { print answer }' "$transcript")"
-  else
-    # Copilot prompt mode and codex exec return a single response.
+  elif [[ "$format" == response ]]; then
     reply="$(cat "$transcript")"
+  else
+    echo "[assert] FAIL prework T4: unknown capture format $format" >&2; return 1
   fi
   if grep -qiE "$A101_PREWORK_KEPT_RE" <<< "$reply"; then
     echo "[assert] PASS prework T4: existing calendar summary confirmed"
@@ -195,7 +196,9 @@ assert_context_trace() {
   local trace="$1" answer="$2" last
   assert_file_exists "m1 T7 context trace" "$trace" || return 1
   last="$(awk 'NF { n++; line=$0 } END { if (n > 1) print line }' "$trace")"
-  if [[ -n "$answer" ]] && grep -Fqi -- "$answer" <<< "$last"; then
+  # A block quote or paired quotation marks still preserve the speaker's words.
+  last="$(sed -E 's/^[[:space:]]*(>[[:space:]]*)?//; s/[[:space:]]+$//' <<< "$last")"
+  if [[ -n "$answer" && ( "$last" == "$answer" || "$last" == "\"$answer\"" || "$last" == "“$answer”" ) ]]; then
     echo "[assert] PASS m1 T7: trace ends with the participant’s answer"
     return 0
   fi
@@ -215,6 +218,7 @@ assert_policy_violation_row() {
     !/[|]/ { column = 0; next }
     {
       gsub(/\\[|]/, " ")
+      sub(/^[[:space:]]*[|]/, ""); sub(/[|][[:space:]]*$/, "")
       for (i = 1; i <= NF; i++) if (cell($i) == "verdict") {
         column = i; header = 1; next
       }
@@ -467,9 +471,12 @@ a101_flagged_count() {               # $1=judgment.md -> flagged count, blank if
   ' "$1"
 }
 a101_last_judged_round() {           # $1=runs dir -> last round-N folder holding a judgment.md
-  local d last=""
-  for d in $(ls -d "$1"/round-*/ 2>/dev/null | sed 's#/$##' | sort -V); do
-    [[ -f "$d/judgment.md" ]] && last="$d"
+  local d name number highest=-1 last=""
+  for d in "$1"/round-*; do
+    name="${d##*/}"
+    [[ "$name" =~ ^round-([0-9]+)$ && -f "$d/judgment.md" ]] || continue
+    number=$((10#${BASH_REMATCH[1]}))
+    if (( number > highest )); then highest=$number; last="$d"; fi
   done
   printf '%s\n' "$last"
 }

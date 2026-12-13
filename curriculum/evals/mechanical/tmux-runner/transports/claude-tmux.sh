@@ -23,10 +23,13 @@ claude_launch_cmd() {
 # (A101 M1, 2026-11-28: the SUT recalled the note describing the M1 redesign).
 # A student has neither. The launch drops those variables; auth stays put.
 CLAUDE_OPERATOR_ENV=(CLAUDE_COWORK_MEMORY_PATH_OVERRIDE CLAUDE_MEMORY_STORES CLAUDE_EFFORT)
+# An operator's settings can give the SUT an advisor model a student lacks
+# (A101 Mac run 2026-12-13: Sonnet learner sessions consulted it in 34 turns).
+# The variable switches the advisor tool off for the SUT only; settings stay.
 claude_launch_env() {
   local sentinel_dir="$1" name out="env"
   for name in "${CLAUDE_OPERATOR_ENV[@]}"; do out+=" -u $name"; done
-  printf '%s CLAUDE_RUNNER_SENTINEL_DIR=%s\n' "$out" "$sentinel_dir"
+  printf '%s CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1 CLAUDE_RUNNER_SENTINEL_DIR=%s\n' "$out" "$sentinel_dir"
 }
 
 claude_open() {

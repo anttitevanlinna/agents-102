@@ -53,6 +53,8 @@ seen="$(CLAUDE_COWORK_MEMORY_PATH_OVERRIDE=/op/memory CLAUDE_MEMORY_STORES=team 
   && ok "operator memory and effort stay out of the SUT environment" || bad "operator env reaches the SUT: $prefix"
 grep -q "^CLAUDE_RUNNER_SENTINEL_DIR=$tmp/sentinels$" <<< "$seen" \
   && ok "the sentinel dir still reaches the SUT" || bad "sentinel dir lost: $prefix"
+grep -q '^CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1$' <<< "$seen" \
+  && ok "the operator's advisor model stays out of the SUT" || bad "advisor not disabled: $prefix"
 
 echo "operator-memory-isolation: $pass passed, $fail failed"
 (( fail == 0 ))

@@ -13,5 +13,5 @@ A grounded project plan can still be useless, so you need both.
 
 <!-- maintainer -->
 
-**Quality:** compendium-audited 2026-11-26 (writing@78d17fc9 technical@78d17fc9 slides@78d17fc9)
-- judges @78d17fc9: writing PASS (1 finding see instances/shared--slide--steering-raises-the-ceiling.writing.json), technical PASS, slides PASS (verify-refuted)
+**Quality:** compendium-audited 2026-12-20 (writing@28df95cf technical@78d17fc9 slides@28df95cf)
+- judges @28df95cf: writing PASS, technical PASS, slides PASS

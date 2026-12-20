@@ -30,8 +30,8 @@ The right eval checks the thing that matters, at the point where a mistake would
 
 <!-- maintainer -->
 
-**Quality:** compendium-audited 2026-11-26 (writing@78d17fc9 story@78d17fc9 technical@78d17fc9 behavior@725101ec pedagogy@78d17fc9 strategy@78d17fc9 slides@78d17fc9)
-- judges @78d17fc9: writing PASS, story PASS (1 finding see instances/agents-101--lecture--evals-as-steering.story.json), technical PASS, behavior PASS, pedagogy PASS, strategy PASS, slides PASS
+**Quality:** compendium-audited 2026-12-20 (writing@28df95cf story@78d17fc9 technical@78d17fc9 behavior@725101ec pedagogy@78d17fc9 strategy@78d17fc9 slides@28df95cf)
+- judges @28df95cf: writing PASS, story PASS (1 finding see instances/agents-101--lecture--evals-as-steering.story.json), technical PASS, behavior PASS, pedagogy PASS, strategy PASS, slides PASS
 
 **Time:** 12 minutes.
 

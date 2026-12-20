@@ -68,8 +68,8 @@ This is Plan-Do-Check-Act, run by agents. Plan is the rules, Do is a helper writ
 
 <!-- maintainer -->
 
-**Quality:** compendium-audited 2026-11-26 (behavior@42b9610a pedagogy@78d17fc9 strategy@78d17fc9 slides@78d17fc9)
-- judges @42b9610a: writing grandfathered, story grandfathered, technical grandfathered, behavior PASS, pedagogy PASS (7 findings see instances/agents-101--exercise--eval-loop.pedagogy.json), strategy PASS, slides PASS (1 finding see instances/agents-101--exercise--eval-loop.slides.json)
+**Quality:** compendium-audited 2026-12-20 (writing@28df95cf story@28df95cf technical@28df95cf behavior@28df95cf pedagogy@28df95cf strategy@78d17fc9 slides@28df95cf)
+- judges @28df95cf: writing PASS (6 findings see instances/agents-101--exercise--eval-loop.writing.json), story PASS, technical PASS (1 finding see instances/agents-101--exercise--eval-loop.technical.json), behavior PASS, pedagogy PASS (6 findings see instances/agents-101--exercise--eval-loop.pedagogy.json), strategy PASS, slides PASS (1 finding see instances/agents-101--exercise--eval-loop.slides.json)
 
 **Central concept: the loop improves the work by itself, round after round. The fixed judge is why the rise can be believed.**
 

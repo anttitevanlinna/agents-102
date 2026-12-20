@@ -58,7 +58,7 @@ One question to carry out of the course: what is going to be the next hard part 
 
 **Quality:** compendium-audited 2026-11-26 (writing@42b9610a story@42b9610a technical@78d17fc9 behavior@78d17fc9 pedagogy@42b9610a strategy@78d17fc9 slides@42b9610a)
 - judges @42b9610a: writing PASS (4 findings see instances/agents-101--module--agents-building-agents-solo.writing.json), story PASS (2 findings see instances/agents-101--module--agents-building-agents-solo.story.json), technical PASS, behavior PASS, pedagogy PASS (1 finding see instances/agents-101--module--agents-building-agents-solo.pedagogy.json), strategy PASS, slides PASS
-- cross_module @42b9610a: PASS — set=[prework,getting-going,building-agent-systems,multi-agent-systems,security,output-quality,evaluations,agents-building-agents-solo]; 7 pairs, 0 blocking; see instances/agents-101--module-set--agents-101-open-edition.cross_module.json
+- cross_module @28df95cf: PASS — set=[prework,getting-going,building-agent-systems,multi-agent-systems,security,output-quality,evaluations,agents-building-agents-solo]; 7 pairs, 0 blocking, 3 findings see instances/agents-101--module-set--agents-101-open-edition.cross_module.json
 
 **Edition:** free open edition only (`agents-101-open`: M1 to M6 plus this module), replacing M7 + M8. The licensed team edition runs `personal-to-team.md` and `agents-building-agents.md` with a neighbour, a forum and a sponsor. Antti 2026-11-25 picked this split on a decision card; plan https://claude.ai/artifact/MEhqeBGvmTXXAoTqdwCf5P.
 

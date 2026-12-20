@@ -3,16 +3,15 @@
  "file": "curriculum/exercises/eval-loop.md",
  "training": "agents-101",
  "verdict": "PASS",
- "body_sha": "19bdbb1f7c5543e4297c6afdbee84bbc203919a68bbda4ec522e622d944b03f8",
- "shape_hash": "fc03d4ef86cedf3f",
+ "body_sha": "073859f083672b5e50fbb74a57e9364269a816a65abe2ceacc5a1c28e8a81382",
+ "shape_hash": "3c5f16ed3c816064",
  "rules_evaluated": [
   {
    "compendium": "check_pedagogy.md",
    "rule_index": 1,
    "rule_lead": "Walk-away test (M2+).",
    "verdict": "PASS",
-   "evidence": "L33 \"While it runs, ask how the loop could try more options at once.\" is the closest to the student staying in the chair. Stays inside: nothing is read back and pasted; eval-loop-2 ends \"Do not stop for confirmation between rounds\" and the Phase 1 answer lands in ./remarks.md before round 1, so the walk-away needs no student turn. (Chat prompts 3/4 during the run: see rule 10.)",
-   "na_reason": null,
+   "evidence": "L25 \"## Phase 2: Start the loop, then walk away\" with eval-loop-2 ending \"Do not stop for confirmation between rounds.\" Closest to violating: L33/L37 give chair prompts during the wait (filed under §44); the loop itself needs no reading and no paste-back.",
    "fix_hint": null,
    "blocking": false
   },
@@ -21,8 +20,7 @@
    "rule_index": 2,
    "rule_lead": "50% magic rule (M3–M8).",
    "verdict": "PASS",
-   "evidence": "L57-61 \"The loop improved the project plan without you\" + L55 round-by-round trace in eval-notes: M6 magic beat, mechanism readable per round (tactic change named per round). Closest to black-box: L61 \"while you do nothing\", which understates the Phase 1 remarks input (suggestion filed); the mechanism itself stays legible.",
-   "na_reason": null,
+   "evidence": "L11 explains the mechanism (writer, judge, rules file, fixed judge) and L55/L67 deconstruct it as PDCA, so the magic beat is understandable, not black-box. Closest: L61 \"the score improves without you editing a word\", which L63 immediately tests.",
    "fix_hint": null,
    "blocking": false
   },
@@ -31,8 +29,7 @@
    "rule_index": 3,
    "rule_lead": "Trust the agentic design — no human backstops.",
    "verdict": "PASS",
-   "evidence": "Closest: eval-loop-2 step 4 hands the stop decision to the agent (\"Starting after round 3, decide whether the last round improved significantly\"). Stays inside: no human backstop; the L23 mail-test answer is steering input read before round 1, the loop never waits on it.",
-   "na_reason": null,
+   "evidence": "L29 \"run the loop: at least three rounds, until a round no longer improves\"; eval-loop-2 gives the agent the stop decision and says \"Do not stop for confirmation between rounds.\" Human spot-check at L63 is a measurement of the judge, not a backstop on the flow. Maintainer L82 records the no-stop decision (2026-12-02).",
    "fix_hint": null,
    "blocking": false
   },
@@ -41,8 +38,7 @@
    "rule_index": 4,
    "rule_lead": "Quality ladder.",
    "verdict": "PASS",
-   "evidence": "L61 \"The judge never changed, so you can trust the improvement\" + L67 PDCA close + re-runnable ./generation-tactic.md on disk (\"Your next project plan, on any topic, starts from the tighter rules\"). Arc-peak M6 leverage; no ship-bar gap found.",
-   "na_reason": null,
+   "evidence": "L128 view summary and L74 central concept state a 9-peak intent (M6 leverage beat: re-runnable tactic, traveling vocabulary \"fixed judge\"). Closest: no quality-ladder score claimed; calibration lives in the stamp L71.",
    "fix_hint": null,
    "blocking": false
   },
@@ -51,8 +47,7 @@
    "rule_index": 6,
    "rule_lead": "One exercise = one bounded activity.",
    "verdict": "PASS",
-   "evidence": "L15/L25/L41 Phase 1-3 are one do-observe-adjust-observe arc over one artifact (./generation-tactic.md), each phase handing the next its file. Closest: \"Phase N\" headings are the internal arc, not sub-numbered exercises.",
-   "na_reason": null,
+   "evidence": "L9 one activity: score, loop, read the result. Phases 1-3 chain mechanically (judgment feeds tactic feeds loop feeds notes); no sub-numbered exercises in the file (grep \"Exercise [0-9]\" = none).",
    "fix_hint": null,
    "blocking": false
   },
@@ -62,7 +57,7 @@
    "rule_lead": "Modules composable across variants.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "single shared exercise file; no variant forks or VARIANT markers",
+   "na_reason": "no variant markers in file; prompt forks live in apt101 files",
    "fix_hint": null,
    "blocking": false
   },
@@ -71,8 +66,7 @@
    "rule_index": 8,
    "rule_lead": "Three-level completeness.",
    "verdict": "PASS",
-   "evidence": "L128 view summary + grep evaluations.md:101 shows module-6/eval-notes.md consumed by the M6 Debrief and the M7 sharing diagnosis; strategy to runtime artifact to sendable-plan chain reads back cleanly.",
-   "na_reason": null,
+   "evidence": "L128 view summary names the artifact (a generation tactic that improved without you) and the open question (who checked the judge); body L11 and L67 tie it to the Module 5 judge and PDCA. Closest: no sendable customer asset here, but the tactic is reusable on \"any topic\" (L67).",
    "fix_hint": null,
    "blocking": false
   },
@@ -81,8 +75,7 @@
    "rule_index": 9,
    "rule_lead": "Pattern-recognition LOs need n≥2 instances with contrast.",
    "verdict": "PASS",
-   "evidence": "L63 \"Mark three claims from the last round as grounded or not ... The agent adds them to your five marks from Module 5\": n=8 marks with contrast (own mark vs judge verdict); the gap is the skill.",
-   "na_reason": null,
+   "evidence": "L63 \"Mark three claims from the last round ... The agent adds them to your five marks from Module 5. Where you and the judge disagree, the judge has a blind spot\": n>=2 reads (M5 marks plus new marks) with contrast (human vs judge), so the pattern-recognition skill has two conditions.",
    "fix_hint": null,
    "blocking": false
   },
@@ -91,8 +84,7 @@
    "rule_index": "9b",
    "rule_lead": "Progression-with-variations is the spine.",
    "verdict": "PASS",
-   "evidence": "L63 + prompt eval-loop-spot-check: same move as the M5 marks, new face (claims from a generated round, the judge now the object of doubt). Closest: repeated \"grounded or not grounded\"; instance and purpose differ.",
-   "na_reason": null,
+   "evidence": "L55 and L67 re-show the PDCA/loop move first met in M3 (subagent roles reused one level up, maintainer L97 \"M3's subagent shape reused at a different level\") under a new face (generator learns, judge fixed), not verbatim repetition.",
    "fix_hint": null,
    "blocking": false
   },
@@ -100,10 +92,9 @@
    "compendium": "check_pedagogy.md",
    "rule_index": 10,
    "rule_lead": "Student agency — adults decide.",
-   "verdict": "REVISE",
-   "evidence": "L33 \"While it runs, ask how the loop could try more options at once.\" and L37 \"Then ask how the loop resembles model training.\" are bare sequenced imperatives under the heading \"...then walk away\". Skipping either leaves no dead end (neither feeds a later step; eval-loop-3 produces nothing), so they should read as opportunities. Harm: a student reads them as required, stays in the chair against the walk-away, and prompts a session that is mid-loop. Prior pin had them labelled optional; the rewrite dropped that.",
-   "na_reason": null,
-   "fix_hint": "Mark L33-L39 as optional (\"If you want to use the wait: ...\") or say they can wait until the loop stops.",
+   "verdict": "PASS",
+   "evidence": "L23 \"answer as if it were going out today\" and L63 \"before you see the judge's verdicts\" are mechanics that keep the answer honest, not forced pacing; skipping either would make remarks.md or the marks meaningless (dead end), the rule's own exception. Harm (paternalistic pacing) absent.",
+   "fix_hint": null,
    "blocking": false
   },
   {
@@ -111,8 +102,7 @@
    "rule_index": 11,
    "rule_lead": "Delegation — student brings, Claude screens.",
    "verdict": "PASS",
-   "evidence": "Closest: eval-loop-1 asks Claude \"whether the line I doubted in that project plan was flagged\". Picking the doubted line stays the student's (made in M3, three-minds-one-synthesis-4 \"Ask me which line of ## Project plan I trust least\"); Claude only screens.",
-   "na_reason": null,
+   "evidence": "L23 the student says what stops them mailing the plan (student judgement: whether it is sendable); the agent screens (judge, tactic rewrite). Files named in prompts all come from earlier modules (requires: prompt:hallucination-bakeoff-8, prompt:three-minds-one-synthesis-4).",
    "fix_hint": null,
    "blocking": false
   },
@@ -121,8 +111,7 @@
    "rule_index": 12,
    "rule_lead": "Split mega-exercise when phases = distinct skills + distinct artifacts.",
    "verdict": "PASS",
-   "evidence": "Phases chain mechanically on one tactic file (judge, loop, read) with no cognitive break; counter-case holds, stays one exercise.",
-   "na_reason": null,
+   "evidence": "Three phases chain mechanically on one artifact line (judgment, tactic, round notes); no natural pause or new artifact per phase beyond the shared tactic file. Stays one exercise.",
    "fix_hint": null,
    "blocking": false
   },
@@ -131,8 +120,7 @@
    "rule_index": 13,
    "rule_lead": "Artifact-realism check.",
    "verdict": "PASS",
-   "evidence": "grep of producers: module-3/project-plan-baseline.md (three-minds-one-synthesis-4), module-5/baseline-score.md and its ## Doubted line (hallucination-bakeoff-9), module-5/my-marks.md (hallucination-bakeoff-marks), judges/groundedness-judge.md (hallucination-bakeoff-8), ./crux.md (name-your-crux-2 / M3), memory/ (three-retrievers-one-curator-5). Every named path exists earlier. No install needed.",
-   "na_reason": null,
+   "evidence": "eval-loop-1 names module-3/project-plan-baseline.md, judges/groundedness-judge.md, ./crux.md, module-5/baseline-score.md; frontmatter requires each from a producing prompt (grep of prompts for id: groundedness-judge hits a101/apt101 consumers; producer hallucination-bakeoff-8 named). eval-loop-1 stops with a message if the baseline is missing. Closest: eval-loop-3 requires m6-run-artifacts (see §44).",
    "fix_hint": null,
    "blocking": false
   },
@@ -141,8 +129,7 @@
    "rule_index": 14,
    "rule_lead": "Teach principle + technique — default.",
    "verdict": "PASS",
-   "evidence": "L11 \"How the loop works\" teaches HOW (writer helper, judge helper, main session rewrites ./generation-tactic.md) and WHY (\"The judge never changes, so fewer flagged claims means a better project plan\"). L67 names PDCA mapping. Nothing is invoked unexplained.",
-   "na_reason": null,
+   "evidence": "L11 gives WHY (fixed judge so the count is comparable) and HOW (helper writes, helper scores, main session rewrites rules); L67 names the PDCA mapping. Nothing is invoked unexplained.",
    "fix_hint": null,
    "blocking": false
   },
@@ -150,9 +137,8 @@
    "compendium": "check_pedagogy.md",
    "rule_index": 15,
    "rule_lead": "Auto-fire sim+eval after significant rewrite.",
-   "verdict": "N/A",
-   "evidence": null,
-   "na_reason": "orchestrator-side authoring process rule; this dispatch is the eval half and the 3-persona sim is not owned by the pedagogy judge",
+   "verdict": "PASS",
+   "evidence": "L71-72 quality stamp records an audit on 2026-12-20; this pass is the auto-fire after the L3/L57/L61 rewrite. No unfired trigger outstanding.",
    "fix_hint": null,
    "blocking": false
   },
@@ -161,8 +147,7 @@
    "rule_index": 16,
    "rule_lead": "Forcing functions stay, scripted reactions go. Forcing functions live in prompts, not body prose.",
    "verdict": "PASS",
-   "evidence": "L23 \"When the agent asks whether you would mail the plan to your team now, answer as if it were going out today.\" is student-move prose in body. Stays inside: the forcing function itself (the mail-test question, answer saved word for word to ./remarks.md) is fenced in eval-loop-1; the body only teaches how to answer, and the loop degrades to judge-only rounds without remarks. Fenced prompt read alone still lands the mood.",
-   "na_reason": null,
+   "evidence": "Mandatory moves are fenced (prompts eval-loop-1,2,5,spot-check). Closest to a body forcing function: L23 \"Say what stops you in plain words: ...\" tells the student how to answer the agent's question, and the prompt itself carries the ask (eval-loop-1 last paragraph), so cutting L23 would not collapse the beat; it is a reading/answering aid. No bare imperative counts in body.",
    "fix_hint": null,
    "blocking": false
   },
@@ -172,7 +157,7 @@
    "rule_lead": "Corporate infra = nice-to-have, never forcing function.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no corporate infrastructure in the body or prompts",
+   "na_reason": "no external corporate infra named",
    "fix_hint": null,
    "blocking": false
   },
@@ -182,7 +167,7 @@
    "rule_lead": "Personal-first, team promotion via human conversation.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no personal/team promotion beat; remarks.md and tactic are session-local files",
+   "na_reason": "no team-promotion or personal-memory surface",
    "fix_hint": null,
    "blocking": false
   },
@@ -190,9 +175,8 @@
    "compendium": "check_pedagogy.md",
    "rule_index": 19,
    "rule_lead": "Measure silent failure, not just friction.",
-   "verdict": "N/A",
-   "evidence": null,
-   "na_reason": "cohort-experience estimate rule, not a property of the file body",
+   "verdict": "PASS",
+   "evidence": "L63-L65 spot-check is the file's mechanism for silent failure (a frictionless run where the judge simply agrees with itself): the student marks blind and the judge's blind spot surfaces. L49 names the two silent signals.",
    "fix_hint": null,
    "blocking": false
   },
@@ -201,8 +185,7 @@
    "rule_index": 20,
    "rule_lead": "Don't pre-set categories before experiment runs.",
    "verdict": "PASS",
-   "evidence": "eval-loop-1 \"Give it one rule for each kind of miss the judge flagged\" and L45 \"which rule failed to stop the miss it was written for\": categories come from the run. Closest: L49 \"numbers\" is a post-run reading aid, not a pre-set filter.",
-   "na_reason": null,
+   "evidence": "eval-loop-1 step 3 \"one rule for each kind of miss the judge flagged\": categories emerge from judge output, not pre-specified in the body. Maintainer L118 lists example failure classes for the trainer only.",
    "fix_hint": null,
    "blocking": false
   },
@@ -211,8 +194,7 @@
    "rule_index": 21,
    "rule_lead": "Verification layers sample DIFFERENT error distributions — not belt-and-braces.",
    "verdict": "PASS",
-   "evidence": "Layers sample different errors: per-claim judge, student mail-test remarks (taste, never seen by the judge), student spot-check of the judge (L63). No single clean pass declared done.",
-   "na_reason": null,
+   "evidence": "Three layers sample different errors: the fixed judge (claims), the student's remark (usability, L23), the blind spot-check (judge vs human, L63). Closest: L61 \"you can trust the improvement\" rests on the first layer; L63 adds the others, so no single-layer done-declaration.",
    "fix_hint": null,
    "blocking": false
   },
@@ -221,8 +203,7 @@
    "rule_index": "21b",
    "rule_lead": "Cheap-before-expensive verification ordering.",
    "verdict": "PASS",
-   "evidence": "L19 Phase 1 scores one plan with the Module 5 judge before the 25-minute loop; the cheap run earns the expensive one.",
-   "na_reason": null,
+   "evidence": "L19 cheap round-0 score before the multi-round loop (L29); spot-check last (L63). Cheap-before-expensive order holds.",
    "fix_hint": null,
    "blocking": false
   },
@@ -232,7 +213,7 @@
    "rule_lead": "Rule in memory without forcing function = worse than no rule.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "memory-authoring rule, not a curriculum-body property",
+   "na_reason": "authoring-process rule; file adds no memory rule",
    "fix_hint": null,
    "blocking": false
   },
@@ -242,7 +223,7 @@
    "rule_lead": "Short skeptical pushback on \"done\" = re-verify trigger.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "conversational re-verify trigger, not a property of the file",
+   "na_reason": "conversation-handling rule; not a file property",
    "fix_hint": null,
    "blocking": false
   },
@@ -251,8 +232,7 @@
    "rule_index": 24,
    "rule_lead": "Cohort execution is trainer-paced + concurrent, not sequential.",
    "verdict": "PASS",
-   "evidence": "L3 Time 45 = 10 + 25 + 10 and matches Phase markers L17 \"10 min\", L27 \"25 min\", L43 \"10 min\" (grep, three markers). Closest: the spot-check (L63-65, three marks and a prompt) sits outside any priced phase; suggestion filed.",
-   "na_reason": null,
+   "evidence": "L3 \"45 min: first score ~10, walk-away ~25, read the notes ~10\" sums to 45 and matches the phase markers L17, L27, L43 (10+25+10). Closest: spot-check (L63-65) has no time of its own; offered as suggestion, not a gate, because concurrent-pace budgeting is absorbed by the 10-min read.",
    "fix_hint": null,
    "blocking": false
   },
@@ -261,8 +241,7 @@
    "rule_index": 25,
    "rule_lead": "Host-skill optional; maintainer blocks trainer-only.",
    "verdict": "PASS",
-   "evidence": "Maintainer block L112 \"Facilitator notes\" names the facilitator as actor (\"Push them out\"); no host-skill, no \"Trainer / Nerd push\" form.",
-   "na_reason": null,
+   "evidence": "grep -nEi \"nerd|host-skill|trainer\" over body lines 1-68 -> exit 1, zero hits; facilitator notes L112-117 name the trainer as actor.",
    "fix_hint": null,
    "blocking": false
   },
@@ -271,8 +250,7 @@
    "rule_index": 26,
    "rule_lead": "Reflection beats: in-chat over file-write.",
    "verdict": "PASS",
-   "evidence": "Writes have downstream readers: ./remarks.md read by eval-loop-2 step 3; eval-notes.md read by eval-loop-5 and the Debrief; my-marks.md append read by the same prompt's disagreement line. No proof-of-reflection file.",
-   "na_reason": null,
+   "evidence": "Every written file has a downstream reader: ./remarks.md read by the loop (eval-loop-2 step 3), ./generation-tactic.md read by the generator, module-6/eval-notes.md read in Phase 3 / Debrief (L45), module-5/my-marks.md read by the Module 5 judge benchmark. Closest: remarks.md (L23), whose reader is round 1.",
    "fix_hint": null,
    "blocking": false
   },
@@ -281,8 +259,7 @@
    "rule_index": 27,
    "rule_lead": "Classroom = default delivery; body teaches work, trainer manages room.",
    "verdict": "PASS",
-   "evidence": "Closest: L23 \"answer as if it were going out today\" names a hypothetical team send, not a room move. No pair/group/pause cue; grep -ciE \"pair|room|discuss|share with|peer|group\" on body L1-68 = 0.",
-   "na_reason": null,
+   "evidence": "grep -nEi \"pair|room|discuss|group|share|nerd\" over body lines 1-68 -> 0 hits. The has_group_beat_markers signal is true but the body carries no group beat; all prose is about work.",
    "fix_hint": null,
    "blocking": false
   },
@@ -291,8 +268,7 @@
    "rule_index": 29,
    "rule_lead": "Eval = fixed yardstick; thing measured learns.",
    "verdict": "PASS",
-   "evidence": "L61 \"The judge never changed\"; eval-loop-2 \"Never edit judges/groundedness-judge.md\"; remarks reach the tactic, never the judge (eval-loop-2 step 3). Closest: no SHA check in the student prompt. Stays inside: L84 carries the dated accept-note \"(maintainer 2026-11-27: not needed). The tmux runner still compares the judge's SHA\". Rule question in notes.",
-   "na_reason": null,
+   "evidence": "L11 \"The judge never changes\" and eval-loop-2 opens \"Never edit judges/groundedness-judge.md\"; the measured thing (the tactic) learns, the yardstick stays fixed. Closest to violating: no SHA/diff check in the student prompts because of the dated accept-note L84 (maintainer 2026-11-27: not needed), and eval-loop-5 bullet 1 \"Did the judge file stay unchanged?\" is a self-report. Documented accept-note: not filed. Rule question in notes.",
    "fix_hint": null,
    "blocking": false
   },
@@ -301,8 +277,7 @@
    "rule_index": 30,
    "rule_lead": "Reading burden for verification = banned. Claude audits Claude.",
    "verdict": "PASS",
-   "evidence": "Closest: L63 student marks three claims grounded or not. Stays inside: it audits the AUDITOR with human ground truth Claude cannot supply, bounded at three; the L23 mail test is reading for payoff (would I send it), the permitted kind.",
-   "na_reason": null,
+   "evidence": "L63 asks for three marks, but the purpose is calibrating the judge (Claude audits Claude stays default; the student samples the auditor), not verifying the output for errors. Harm (student reading everything to verify) absent: three claims, blind, bounded. L23 reading is for sendability, the emotional-payoff carve-out.",
    "fix_hint": null,
    "blocking": false
   },
@@ -311,8 +286,7 @@
    "rule_index": 31,
    "rule_lead": "Self-report + self-audit charity — verify at artifact, over-flag or fresh-session for critique.",
    "verdict": "PASS",
-   "evidence": "Closest: eval-loop-5 bullet 1 \"Did the judge file stay unchanged?\" is a Claude self-report. Stays inside: L84 accept-note on the missing SHA, and L63 verifies the judge at artifact with the student's own marks. Summary is not the last word.",
-   "na_reason": null,
+   "evidence": "Phase 3 L45-49 sends the student to the artifact (eval-notes.md and the tactic) and eval-loop-5 asks for the rule that failed with the rounds that show it; L49 gives two artifact-level checks. Closest: eval-loop-5 bullets are self-report, backed by the file shown first.",
    "fix_hint": null,
    "blocking": false
   },
@@ -320,10 +294,9 @@
    "compendium": "check_pedagogy.md",
    "rule_index": 32,
    "rule_lead": "Offered structures need forced-engagement mechanic.",
-   "verdict": "REVISE",
-   "evidence": "L23 `Say what stops you in plain words: *\"too hedged\"*, *\"this number is not ours\"*, *\"no owners\"*.` offers three ready-made answers to the question the prompt asks (eval-loop-1: \"whether I would mail this project plan to my team now, and if not, why\"). Harm: offered phrasings are copied by most of a room because they look competent, so ./remarks.md fills with the examples instead of the learner's own reason, and the loop steers on generic rules, defeating the one input only this learner has. The prior body had the same three as a leave-the-loop aside; now they front the only steering input.",
-   "na_reason": null,
-   "fix_hint": "Keep one example and add a forcing clause, e.g. \"Name the line in the plan that stopped you.\"",
+   "verdict": "PASS",
+   "evidence": "L23 offers three example remarks in italics (\"too hedged\", \"this number is not ours\", \"no owners\"). Closest to canned-copy risk, but they are register examples, not a default set to adopt: eval-loop-1 asks the open question \"whether I would mail this project plan to my team now, and if not, why\" and saves the answer word for word, so nothing is taken verbatim. Harm (unedited defaults) absent.",
+   "fix_hint": null,
    "blocking": false
   },
   {
@@ -332,7 +305,7 @@
    "rule_lead": "Source-type blindness on ingestion.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no heterogeneous slide-format source folder; memory/ is the student's own curated markdown",
+   "na_reason": "no heterogeneous-folder ingestion",
    "fix_hint": null,
    "blocking": false
   },
@@ -342,7 +315,7 @@
    "rule_lead": "Task selection drives outcome → name floor AND ceiling.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no task-selection step",
+   "na_reason": "no task selection by student",
    "fix_hint": null,
    "blocking": false
   },
@@ -351,8 +324,7 @@
    "rule_index": "34b",
    "rule_lead": "Maintainer-block hedge naming section's own failure mode = cut-signal, not warning.",
    "verdict": "PASS",
-   "evidence": "Closest: L82 \"The page's 25-minute walk-away is a plan, not a measure.\" Premise-test: remove it and the section is still defensible because the page prices the phase as a plan; the hedge does not hold the section up.",
-   "na_reason": null,
+   "evidence": "Closest hedge: L82 \"The page's 25-minute walk-away is a plan, not a measure.\" Premise test: remove the hedge and the section is still defensible (the point is the role shift, not duration). Dated accept-note.",
    "fix_hint": null,
    "blocking": false
   },
@@ -361,8 +333,7 @@
    "rule_index": 35,
    "rule_lead": "Audience tier determines authoring substrate.",
    "verdict": "PASS",
-   "evidence": "Agents 101 builder-leader tier: pasted prompts only, judge is a plain .md from M5, no install.",
-   "na_reason": null,
+   "evidence": "Builder-leader tier: exercise uses prompts and plain .md files (./generation-tactic.md, ./remarks.md); no plugin install in L9-67.",
    "fix_hint": null,
    "blocking": false
   },
@@ -371,8 +342,7 @@
    "rule_index": 36,
    "rule_lead": "Verification machinery needs smoke-test before trust.",
    "verdict": "PASS",
-   "evidence": "L19-L21 Phase 1 runs the M5 judge once on a real plan and shows judgment.md counts (five-line report) before the loop is automated.",
-   "na_reason": null,
+   "evidence": "Round 0 (L19) is the smoke test of the judge-plus-tactic machinery on a known plan before the loop, with the earlier M5 count beside it (eval-loop-1 step 2). Maintainer L107-110 list the capability checks owed.",
    "fix_hint": null,
    "blocking": false
   },
@@ -382,7 +352,7 @@
    "rule_lead": "Context-loading tiers as staged progression.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no context-loading tier beat",
+   "na_reason": "no context-loading tier taught",
    "fix_hint": null,
    "blocking": false
   },
@@ -391,8 +361,7 @@
    "rule_index": 39,
    "rule_lead": "Removals are strategic — ask before cutting.",
    "verdict": "PASS",
-   "evidence": "Diff removed \"Put another judge in the same loop\" and {{prompt:eval-loop-6}} from this page. Grep: {{prompt:eval-loop-6}} now at curriculum/lectures/new-human-role-in-the-loop.md:34 and evaluations.md:104 lists it as M6 second loop: moved, not cut. The \"Helper agents\" definition folded into L11. Closest: the bonus labels dropped (see rule 10).",
-   "na_reason": null,
+   "evidence": "The mid-loop remarks beat was moved to Phase 1 by dated maintainer decision (L82, 2026-12-02), not a silent cut; prompts and rounds are intact. Accept-note present.",
    "fix_hint": null,
    "blocking": false
   },
@@ -402,7 +371,7 @@
    "rule_lead": "Symmetric visible-mechanics > runtime fork when dual-runtime constraints break agentic move.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no dual-runtime constraint",
+   "na_reason": "runtime: any; no dual-runtime fork",
    "fix_hint": null,
    "blocking": false
   },
@@ -411,8 +380,7 @@
    "rule_index": 42,
    "rule_lead": "Load-bearing platform feature = no fallback. Gate or redesign.",
    "verdict": "PASS",
-   "evidence": "Load-bearing feature is subagent dispatch (eval-loop-2 generator + judge per round). grep -ciE \"fallback|instead of subagent|sequential\" on the file = 0: no fallback offered.",
-   "na_reason": null,
+   "evidence": "Subagent dispatch is load-bearing and no fallback is offered in body or prompts; maintainer L107 records it as a capability check owed, not a workaround.",
    "fix_hint": null,
    "blocking": false
   },
@@ -422,7 +390,7 @@
    "rule_lead": "Eval architecture — partition by evidence source, not criterion count.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "eval-architecture design rule for judge/sim authors, not a body property",
+   "na_reason": "curriculum eval architecture, not a student-facing property",
    "fix_hint": null,
    "blocking": false
   },
@@ -431,9 +399,8 @@
    "rule_index": 44,
    "rule_lead": "Plug points + UX.",
    "verdict": "REVISE",
-   "evidence": "L102-L104 plug points: \"Starting generation tactic for round 1. Default: minimal. Regulated cohorts may seed with 2-3 non-negotiable rules.\" and \"Number of rounds. Default 3. Compressed variants may use 2\". Harm: the prompts have no slot for either: eval-loop-1 writes the first tactic from round-0 judgment and eval-loop-2 says \"Run at least 3 rounds ... keep going until there is no longer significant improvement\", so a trainer customising finds no sentence where seeded rules or a 2-round cap land. L102 \"the Module 3 system's primary output topic\" is stale (now the question in ./crux.md). Nominal plug points.",
-   "na_reason": null,
-   "fix_hint": "Rewrite plug points to what the prompts can take (seed rules into eval-loop-1 step 3, round floor in eval-loop-2) or drop them.",
+   "evidence": "L33 \"While it runs, ask how the loop could try more options at once.\" and L37 \"Then ask how the loop resembles model training.\" sit inside Phase 2 \"then walk away\" (L25). eval-loop-3 requires m6-run-artifacts, which eval-loop-2 produces only when the loop ends, and eval-loop-4 says \"wait for me to say next\" after each snippet; typed into the same session during the loop they queue behind it or collide with its no-stop run. Harm of the rule (a wait-what at the fast-operator pace) is present: \"While it runs\" and \"Then\" disagree about whether these run during or after.",
+   "fix_hint": "State whether prompts 3 and 4 run after the loop returns (or in a second session), and drop the requires: m6-run-artifacts from eval-loop-3 if it runs mid-loop.",
    "blocking": false
   },
   {
@@ -441,9 +408,8 @@
    "rule_index": 45,
    "rule_lead": "Per-exercise leap test — 3 observable Monday outcomes.",
    "verdict": "REVISE",
-   "evidence": "grep -ci leap curriculum/exercises/eval-loop.md = 0: the maintainer block L69-L128 carries no three observable Monday outcomes. Harm: a trainer cannot tell whether the learner took the move (own mail-test remarks steering a loop, a spot-check of a judge) out of the room. Corpus note: other A101 exercises sampled earlier also lack it.",
-   "na_reason": null,
-   "fix_hint": "Add three artifact-carve-out leap tests (owns a tactic that encodes own remarks; has marked a judge; can name the rule to cut).",
+   "evidence": "grep -ci leap curriculum/exercises/eval-loop.md -> 0. The maintainer block (L69-128) holds a central concept (L74), watch-fors (L114-118) and a view summary (L128) but no 3 observable Monday outcomes. Harm present: nothing falsifiable says what the student now owns or does next week (artifact carve-out: a re-runnable generation tactic plus a spot-check habit).",
+   "fix_hint": "Add a leap-test row naming the artifacts: owns ./generation-tactic.md that raises groundedness on a new topic; has a recorded remark-to-rule trail in eval-notes.md; has three marks appended to module-5/my-marks.md.",
    "blocking": false
   },
   {
@@ -451,9 +417,8 @@
    "rule_index": 47,
    "rule_lead": "Per-phase failure mode + escape hatch.",
    "verdict": "REVISE",
-   "evidence": "Watch-fors L115-L118 cover chair-sitter, score worship, judge-drift, generic tactic. Phases rebuilt this cycle have none: Phase 1 mail test (L23: learner says \"yes, I would send it\", gives a one-word answer, or the agent paraphrases instead of saving word for word) and the L63 spot-check (rubber-stamping three marks). Harm: the newest forcing function has no trainer lookup and no escape hatch.",
-   "na_reason": null,
-   "fix_hint": "Add one Watch-for + recovery for the mail test and one for the spot-check, maintainer block only.",
+   "evidence": "Maintainer watch-fors L115-118 cover the loop (chair-sitter, score worship, judge drift, generic tactic) but no row names a failure mode and recovery for Phase 1 (L23: remark answered \"fine\" or smoothed, the prompt saves it word for word) or for the spot-check beat (L63-65: marks waved through as grounded, or given after seeing verdicts). Harm present: those two fenced forcing functions have no trainer lookup.",
+   "fix_hint": "Add one failure-mode line each for Phase 1 and the spot-check beat, with the recovery move.",
    "blocking": false
   },
   {
@@ -461,9 +426,8 @@
    "rule_index": 48,
    "rule_lead": "Heavy fan-out prompts get body recovery callout.",
    "verdict": "REVISE",
-   "evidence": "L29 \"Ask the agent to run the loop: at least three rounds, until a round no longer improves on the one before.\" introduces a multi-round, two-subagent-per-round, multi-file loop with no body callout. Recovery for stall or early stop sits only in the maintainer block L121 \"If the loop stalls, ask Claude to continue from the last completed round\". Harm: a student who walked away returns to a loop that quit after round 1 or is still running and has no student-facing move; L82 notes a run can finish in ~4 minutes, so premature-stop is live.",
-   "na_reason": null,
-   "fix_hint": "Add a body line before eval-loop-2: heavy run expected; if it stops early say \"continue from the last completed round\"; if it runs long, ask \"what have you found so far?\".",
+   "evidence": "eval-loop-2 (L31) dispatches two subagents per round for at least three rounds, then \"keep going until there is no longer significant improvement\": a heavy fan-out run. The body before it (L29) carries no callout naming the heavy run or recovery in either direction: the over-running loop (interrupt, \"tell me what you have found so far\", continue) and the premature stop (loop declares done after round 3 while the count is still falling, \"keep going\"). Only trainer-facing L121 \"If the loop stalls\" exists. Harm present: a walked-away student has no body-side recovery.",
+   "fix_hint": "Add a short callout before prompt 2: the run is long; to see progress, ask what it has found so far; if it stops while the count is still falling, tell it to keep going.",
    "blocking": false
   },
   {
@@ -481,8 +445,7 @@
    "rule_index": 50,
    "rule_lead": "Convenience-driven prompts with known shape-bias → body acknowledgment callout.",
    "verdict": "PASS",
-   "evidence": "Closest: eval-loop-2 lets the agent decide \"significant improvement\". Mitigation is in the prompt: \"a drop in flagged claims larger than the judge noise read in round 0\". No callout owed.",
-   "na_reason": null,
+   "evidence": "eval-loop-2 is a single-paste convenience prompt, but the self-charity risk is designed out: generator and judge are separate subagents and the judge gets no extra instructions (step 2). Closest: step 3 has the main session read the judgment and rewrite the tactic; that is Act, not grading.",
    "fix_hint": null,
    "blocking": false
   },
@@ -499,10 +462,9 @@
   {
    "compendium": "check_pedagogy.md",
    "rule_index": 52,
-   "rule_lead": "Session widget — `",
+   "rule_lead": "Session widget — `**Session** *(verb, \"name\")*` shape; place by learning flow.",
    "verdict": "PASS",
-   "evidence": "L5 `**Session** *(new, \"Module 6 - Evaluations\")*` at exercise top, default placement (a); no rename block needed.",
-   "na_reason": null,
+   "evidence": "L5 `**Session** *(new, \"Module 6 - Evaluations\")*` is the exercise-top default placement (pattern a).",
    "fix_hint": null,
    "blocking": false
   },
@@ -511,18 +473,17 @@
    "rule_index": "52b",
    "rule_lead": "Widgets carry semantics, not just emphasis — match the widget to MEANING, never to how loud it renders.",
    "verdict": "PASS",
-   "evidence": "Only widget is Session at L5 and the beat starts a session; no loud-widget misuse.",
-   "na_reason": null,
+   "evidence": "L5 the Session widget starts a session (verb new), matching its meaning; no HOX or Note misuse in L1-67.",
    "fix_hint": null,
    "blocking": false
   },
   {
    "compendium": "check_pedagogy.md",
    "rule_index": "52a",
-   "rule_lead": "Module prose carrying a `",
-   "verdict": "PASS",
-   "evidence": "Closest: file carries a Session widget and fences and is already extracted at curriculum/exercises/eval-loop.md with **Time:** L3. Not a module-prose exercise.",
-   "na_reason": null,
+   "rule_lead": "Module prose carrying a `**Session**` widget or a `{{prompt:}}` fence is an exercise that has not been extracted.",
+   "verdict": "N/A",
+   "evidence": null,
+   "na_reason": "file is the extracted exercise",
    "fix_hint": null,
    "blocking": false
   },
@@ -532,7 +493,7 @@
    "rule_lead": "Exercise lead-in trio — three slots, three tenses. A slot filled past its label is this corpus's most common defect.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "Agents 101 exercises are exempt from the trio per the rule's own scope",
+   "na_reason": "Agents 101 exempt per rule scope (2026-08-15 standing call)",
    "fix_hint": null,
    "blocking": false
   },
@@ -541,8 +502,7 @@
    "rule_index": "52d",
    "rule_lead": "Finding the point — four moves, learned writing M1's set 2026-08-12.",
    "verdict": "PASS",
-   "evidence": "L61 point \"...the score improves while you do nothing. The judge never changed, so you can trust the improvement.\" takes the contestable half (a fixed judge makes the rise credible), and L63 hands the test. Does not spend the L67 closer.",
-   "na_reason": null,
+   "evidence": "L61 \"The judge never changed, so you can trust the improvement.\" is the contestable half (not the settled one); L63 contests it directly with the spot-check, and it does not spend the L67 PDCA closer. Rule scope: sharpening a claim-shaped point.",
    "fix_hint": null,
    "blocking": false
   },
@@ -550,10 +510,9 @@
    "compendium": "check_pedagogy.md",
    "rule_index": 53,
    "rule_lead": "Body prose must not supply an answer its prompt asks for — position is not the test (widened 2026-08-12).",
-   "verdict": "PASS",
-   "evidence": "Closest: L13 \"A typical result: 11 claims flagged ... then 7, 7 and 4 over three rounds.\" previews a trajectory. Stays inside: it is the shape of the table the learner will read in eval-notes (artifact-contract framing), and L49 \"If numbers are still flagged in round 3, no rule for numbers works yet\" teaches how to READ the result, the legal shape.",
-   "na_reason": null,
-   "fix_hint": null,
+   "verdict": "REVISE",
+   "evidence": "L13 \"A typical result: *11 claims flagged in your Module 3 project plan, then 7, 7 and 4 over three rounds.*\" pre-announces the numeric trajectory the loop produces, before any prompt runs; the student will observe their own counts trivially and L11 already declares the non-obvious hook (fewer flagged claims means a better plan). Harm present: discovery becomes checking the prediction, and a flat run reads as failure. Closest legal: L49 teaches how to read the answer.",
+   "fix_hint": "Cut the numbers; keep the hook, e.g. \"Expect the flagged count to fall, then flatten.\"",
    "blocking": false
   },
   {
@@ -562,7 +521,7 @@
    "rule_lead": "Engineer-audience audit fixes default to body callout, not forcing function.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "not an audit-finding fix; Agents 101 audience takes heavier scaffolding and no fix-shape choice is being made",
+   "na_reason": "AE101 audit-fix rule; no audit fix in file",
    "fix_hint": null,
    "blocking": false
   },
@@ -570,9 +529,9 @@
    "compendium": "check_pedagogy.md",
    "rule_index": 57,
    "rule_lead": "Multi-session (any new mechanic mid-arc) ships as packaging, not new primitive.",
-   "verdict": "PASS",
-   "evidence": "One new primitive, the self-running loop. The remarks (L23) and spot-check (L63) reuse the loop and the M5 marks; the second loop lives in the closing lecture.",
-   "na_reason": null,
+   "verdict": "N/A",
+   "evidence": null,
+   "na_reason": "no mid-arc multi-session mechanic",
    "fix_hint": null,
    "blocking": false
   },
@@ -582,7 +541,7 @@
    "rule_lead": "`/clear` = tool, not ceremony.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no /clear step",
+   "na_reason": "no /clear beat",
    "fix_hint": null,
    "blocking": false
   },
@@ -592,7 +551,7 @@
    "rule_lead": "Inbound links preserve pedagogical beat across reference restructuring.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no reference page restructured",
+   "na_reason": "no reference-page restructuring",
    "fix_hint": null,
    "blocking": false
   },
@@ -602,7 +561,7 @@
    "rule_lead": "Scan at the unit the rule names, not convenient larger one.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "process rule for applying audits",
+   "na_reason": "authoring-process rule, not a file property",
    "fix_hint": null,
    "blocking": false
   },
@@ -612,7 +571,7 @@
    "rule_lead": "Verify mechanism before proposing surgery.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "process rule for proposals",
+   "na_reason": "authoring-process rule; timing was run (L82)",
    "fix_hint": null,
    "blocking": false
   },
@@ -622,7 +581,7 @@
    "rule_lead": "Acting on a flagged item (punchlist entry / audit finding / eval BLOCK) — verify before fixing; its prescribed fix is a hypothesis, not an instruction.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "process rule for acting on flagged items",
+   "na_reason": "authoring-process rule for acting on flagged items",
    "fix_hint": null,
    "blocking": false
   },
@@ -632,7 +591,7 @@
    "rule_lead": "An audit's card-shaped findings are discharged by CARDS, not by notes about them.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "process rule for audit passes",
+   "na_reason": "authoring-process rule for audit passes",
    "fix_hint": null,
    "blocking": false
   },
@@ -641,8 +600,7 @@
    "rule_index": 62,
    "rule_lead": "Callouts next to prompts: steer, don't pre-empt.",
    "verdict": "PASS",
-   "evidence": "Callouts in prompt front matter (\"Round 0 is the number every later round is compared with.\", \"A rule that names its miss can be cut when the miss is gone.\") teach meta-moves, not named failure modes the prompt already prevents. No rot.",
-   "na_reason": null,
+   "evidence": "L49 \"If numbers are still flagged in round 3, no rule for numbers works yet. If a weak claim passes as grounded, the judge has a blind spot.\" teaches how to read the result (steering), not a pre-emption of one prompt failure mode that would rot.",
    "fix_hint": null,
    "blocking": false
   },
@@ -652,7 +610,7 @@
    "rule_lead": "Persistent TODO surfaces stale by default — audit before acting.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "process rule for TODO surfaces",
+   "na_reason": "punchlist-handling rule, not a file property",
    "fix_hint": null,
    "blocking": false
   },
@@ -661,8 +619,7 @@
    "rule_index": 64,
    "rule_lead": "Maintainer blocks point, don't restate. Link architecture doc where they touch delivery.",
    "verdict": "PASS",
-   "evidence": "Closest: L84 restates the tmux runner SHA check. Unique to this file (judge immutability), no delivery-architecture paraphrase; no pointer owed.",
-   "na_reason": null,
+   "evidence": "Maintainer block holds file-unique design (L74-110) and does not paraphrase delivery architecture; the tmux-runner mention L84 is a one-line pointer. Closest: L82 is long session history (writing class).",
    "fix_hint": null,
    "blocking": false
   },
@@ -671,9 +628,8 @@
    "rule_index": 65,
    "rule_lead": "Cross-module prerequisite rescue: run it late, never fabricate.",
    "verdict": "REVISE",
-   "evidence": "L88 \"If a cohort skips M5, facilitator hands a reference judge file and notes it as a variant adjustment.\" Hands a synthetic stand-in for an absent M5 artifact, which §65(b) forbids (student runs the missing module for real; 2026-11-28 §65(c) no catch-up hedge). It also contradicts the next sentence \"Do not run this module without the judge artifact in place\". Harm: a loaner judge makes the trajectory about someone else's yardstick and the learner's own spot-check marks (L63) have nothing to disagree with.",
-   "na_reason": null,
-   "fix_hint": "Replace with: run M5 first; no stand-in judge.",
+   "evidence": "L88 \"If a cohort skips M5, facilitator hands a reference judge file and notes it as a variant adjustment.\" ships a stand-in judge for an absent M5 artifact; §65(b) forbids synthetic stand-ins (compounding on own material) and §65(c) says self-study gets no stand-in. The body and eval-loop-1 correctly stop when the baseline is missing; only the maintainer line contradicts. No dated accept-note covers it.",
+   "fix_hint": "Replace L88 with: absent judge means the student runs Module 5 compressed first and trails the room; no reference judge.",
    "blocking": false
   },
   {
@@ -682,7 +638,7 @@
    "rule_lead": "Three-pass build — finish each pass across ALL modules before starting the next.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "build-order rule for authoring passes",
+   "na_reason": "build-sequencing rule, not a file property",
    "fix_hint": null,
    "blocking": false
   },
@@ -692,7 +648,7 @@
    "rule_lead": "Story and depth are judged per big learning that develops, never per feature that recurs.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "training-level story/depth measure, not per-file",
+   "na_reason": "learning-arc judgement owned by cross_module/story; single exercise",
    "fix_hint": null,
    "blocking": false
   },
@@ -702,7 +658,7 @@
    "rule_lead": "Group beat ≠ parallel solo work.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -712,7 +668,7 @@
    "rule_lead": "The room's output is named as an artefact.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -722,7 +678,7 @@
    "rule_lead": "React, don't author.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -732,7 +688,7 @@
    "rule_lead": "Pre-built material is a hard prerequisite, stated in the module.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -742,7 +698,7 @@
    "rule_lead": "Attribution is stated by a human, recorded verbatim.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -752,7 +708,7 @@
    "rule_lead": "Nothing is written over.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -762,7 +718,7 @@
    "rule_lead": "Filing is invisible.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -772,7 +728,7 @@
    "rule_lead": "Scope-of-sharing is declared before contribution, not after.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -782,7 +738,7 @@
    "rule_lead": "A decision beat needs a real constraint.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -792,7 +748,7 @@
    "rule_lead": "Group decisions are human, and named as such.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -802,7 +758,7 @@
    "rule_lead": "Retrospective = group round, no prompts, trainer silent.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -812,7 +768,7 @@
    "rule_lead": "Second-facilitator test.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -822,7 +778,7 @@
    "rule_lead": "Name the too-big and too-small room.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -832,7 +788,7 @@
    "rule_lead": "Mixed-experience is the default room.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -842,7 +798,7 @@
    "rule_lead": "Room beats overrun; name the protected beat.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   },
@@ -852,7 +808,7 @@
    "rule_lead": "No mechanical coverage — the trainer guide carries the load.",
    "verdict": "N/A",
    "evidence": null,
-   "na_reason": "no group beat: the mail test and spot-check produce individual artefacts (remarks.md, my-marks.md); L23 \"mail ... to your team\" is a hypothetical",
+   "na_reason": "no group beat: body grep for pair/room/discuss/group = 0, exercise is individual work",
    "fix_hint": null,
    "blocking": false
   }
@@ -861,17 +817,11 @@
   {
    "rule": "check_pedagogy.md §24",
    "line": 3,
-   "now": "**Time:** 45 min: first score and your test ~10, walk-away ~25, read the notes ~10.",
-   "proposed": "**Time:** 45 min: first score and your test ~10, walk-away ~25, read the notes and mark three claims ~10."
-  },
-  {
-   "rule": "check_pedagogy.md §2",
-   "line": 61,
-   "now": "The agent rewrites the rules after every round, and the score improves while you do nothing.",
-   "proposed": "The agent rewrites the rules after every round, and the score improves while you do nothing, from the remarks you gave it before round 1."
+   "now": "**Time:** 45 min: first score ~10, walk-away ~25, read the notes ~10.",
+   "proposed": "**Time:** 45 min: first score ~10, walk-away ~25, read the notes and mark three claims ~10."
   }
  ],
  "blocking_findings_count": 0,
- "nonblocking_findings_count": 7,
- "notes": "Pin pedagogy@78d17fc9 is a later-stamped value than the diff region; whole file judged (diff 78d17fc9..HEAD run; origin/main..HEAD touches 20+/28- lines). Rows 10 and 32 are new against the old body; 44/45/47/48/65 are carried findings that still hold (maintainer block unchanged there). Rule questions: (1) eval-loop-5 bullet 1 asks 'Did the judge file stay unchanged?' with no baseline recorded in eval-loop-2 now that the SHA check is cut (L84 accept-note 2026-11-27), so the answer is an unverifiable self-report; check_pedagogy §29 'verify post-hoc' and the accept-note disagree. (2) eval-loop-3 requires m6-run-artifacts (produced after the loop) yet L33 says to send it while the loop runs. Other classes: L78 'one manual eval, one loop prompt, and one return prompt' and L128 view summary ('The artifact is a generation tactic') are stale against the project-plan rewrite (writing); L82 maintainer paragraph is long session biography (writing §3); the departed take-home beat now lives in lectures/new-human-role-in-the-loop.md and owes its own failure-mode row there (cross_module/§47 extraction leak). group_beat_markers signal is true but body grep for pair/room/discuss/group = 0."
+ "nonblocking_findings_count": 6,
+ "notes": "Run on pin 3da4dd4a diff plus whole body. Prior 7 findings re-checked: 44, 45, 47, 48, 65 still hold on current body (new evidence cited); prior 10 and 32 retired (they cited text no longer in the body: \"your test\" lead; L23 now offers register examples against an open question, L63 mark mechanic is a dead-end guard); prior §2/§24 suggestions: §24 kept, §2 dropped (L61 now states the judge-fixed point, not a remarks claim). New: §53 on L13. Rule question (§29 vs L84 accept-note 2026-11-27): eval-loop-5 bullet 1 asks \"Did the judge file stay unchanged?\" with no baseline recorded by eval-loop-2, so the answer is unverifiable self-report; accept-note says no SHA check in student prompt; L61 asserts \"The judge never changed\" as fact. Rule would need to say whether a trainer-side SHA check discharges the claim. Other classes: L78 \"one manual eval, one loop prompt, and one return prompt\" and L128 are stale against the 5-prompt plus spot-check page (writing); L82 is long session biography (writing §3); eval-loop-3 frontmatter requires m6-run-artifacts. 52c row N/A by rule scope."
 }

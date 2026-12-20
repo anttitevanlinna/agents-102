@@ -3,58 +3,58 @@
  "file": "curriculum/exercises/hallucination-bakeoff.md",
  "training": "agents-101",
  "verdict": "PASS",
- "body_sha": "5a0e1e06610664d17f9fd22072569392b2ea6d598c373af300664c0d080ed4ad",
- "shape_hash": "d9ae39b11309b87a",
+ "body_sha": "336b2119d22b470dd99504f48c8d999559832c6aa4da0cdd8a1f3de51940d81b",
+ "shape_hash": "70617db64d4a3e67",
  "chunk_map": [
   {
    "index": 0,
-   "heading": "Exercise: Hallucination benchmark (lede)",
-   "lines": "1-10"
+   "heading": "Exercise: Hallucination benchmark",
+   "lines": "1-9"
   },
   {
    "index": 1,
    "heading": "Phase 1: The target and the benchmark",
-   "lines": "11-18"
+   "lines": "11-17"
   },
   {
    "index": 2,
    "heading": "Extract the claim pool",
-   "lines": "19-24"
+   "lines": "19-23"
   },
   {
    "index": 3,
    "heading": "Phase 2: Run the four detectors",
-   "lines": "25-43"
+   "lines": "25-44"
   },
   {
    "index": 4,
    "heading": "Mark five claims yourself",
-   "lines": "44-49"
+   "lines": "46-50"
   },
   {
    "index": 5,
    "heading": "Phase 3: Scorer runs the benchmark",
-   "lines": "50-65"
+   "lines": "52-66"
   },
   {
    "index": 6,
    "heading": "Read the scoreboard and name the surprise",
-   "lines": "66-75"
+   "lines": "68-76"
   },
   {
    "index": 7,
    "heading": "Phase 4: Save the winner as a judge",
-   "lines": "76-85"
+   "lines": "78-86"
   },
   {
    "index": 8,
-   "heading": "Phase 5: Close, name the rescue",
-   "lines": "86-95"
+   "heading": "Phase 5: Close, check the line you doubted",
+   "lines": "88-96"
   },
   {
    "index": 9,
    "heading": "Carry the benchmark pattern forward",
-   "lines": "96-103"
+   "lines": "98-104"
   }
  ],
  "rules_evaluated": [
@@ -63,10 +63,10 @@
    "rule_index": 1,
    "rule_lead": "Referent resolution under a sequential deck read.",
    "verdict": "PASS",
-   "evidence": "L62 chunk 5 \"Phase 3\": \"Ask the agent to explain both using your own rows.\" closest: three metrics listed L56-58 but the prompt in-chunk (L64 region) says \"precision and recall\", so \"both\" resolves in-chunk; L70 chunk 6 \"the classic way\" is defined by the in-chunk prompt (L3 \"the classic way to quality-check\"). L90 \"the briefing\" named L15/L9. Harm (unresolved referent on a wall) not present.",
+   "evidence": "L15: \"The helper sees only your question, so the project plan cannot steer which evidence counts.\" closest: 'your question' is the Module 3 strategic question (module-arc artefact; prompt 1 names `## Question` in module-3/project-plan-baseline.md). 'the project plan' (L9) and 'the scoreboard' (L48) are named earlier in-file. Harm (unresolved referent on a slide) absent.",
    "na_reason": null,
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -74,10 +74,10 @@
    "rule_index": 2,
    "rule_lead": "Cross-file and positional callbacks.",
    "verdict": "PASS",
-   "evidence": "L90 chunk 8: \"In Module 3 you marked one line of the briefing you doubted\" names the module and the beat by content, not position; module-arc/session carve-out. L102 link names the Cookbook by title.",
+   "evidence": "L15/L92 name 'your Module 3 project plan' by title as a document the student holds (navigational, named not located). Closest: L96 'Module 6 starts from that number' is a forward naming, not a positional callback.",
    "na_reason": null,
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -85,10 +85,10 @@
    "rule_index": 3,
    "rule_lead": "Every backward reference points at a beat that exists.",
    "verdict": "PASS",
-   "evidence": "L90 \"In Module 3 you marked one line ... you doubted\": beat exists, curriculum/prompts/three-minds-one-synthesis-4.md L10 appends `## Doubted line` to module-3/briefing-baseline.md; exercise three-minds-one-synthesis.md L32 includes it; module multi-agent-systems.md L28 includes the exercise. L102 \"Recipe 5\" resolves: cookbook-for-agent-system-design.md L63 \"### R5, Earn a judge by benchmarking\".",
+   "evidence": "L92: 'In Module 3 you marked one line of the project plan you doubted.' Resolves: curriculum/prompts/three-minds-one-synthesis-4.md appends `## Doubted line` to module-3/project-plan-baseline.md (grep Doubted -> hit). L15 'as you froze it' resolves to the same prompt (copy 'as it stands'). Renamed file/section names in prompts 1 and 9 resolve (grep project-plan-baseline -> 5 prompt files).",
    "na_reason": null,
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -96,10 +96,10 @@
    "rule_index": 4,
    "rule_lead": "Live-demo beats survive a text read.",
    "verdict": "PASS",
-   "evidence": "chunk 4 L46 \"Before any agent adjudicates, you mark five claims\" puts the student mark before the scorer runs (chunk 5); closest: L68 chunk 6 narrates outcome shapes before the surprise question, but that is a which-row-surprised-you reflection, not a guess-before-reveal. No terminal-only cue, verbed sentences throughout (muted read L29 \"Four helper agents run in parallel...\").",
+   "evidence": "Closest: L48 'Before the scorer runs, mark five claims yourself.' Guess precedes any outcome; no scoreboard result is narrated above it, and the setup is a verbed sentence (muted read has a scene).",
    "na_reason": null,
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -107,7 +107,7 @@
    "rule_index": 5,
    "rule_lead": "No orphan slides.",
    "verdict": "PASS",
-   "evidence": "Smallest chunk is chunk 4 \"Mark five claims yourself\" L44-48: carries a claim (L46 \"The scoreboard then shows how often the scorer agrees with you\") plus prompt; chunk 7 L80 carries definition of judge file. No wait-state-only slide.",
+   "evidence": "Closest: chunk 4 'Mark five claims yourself' (L46-50) is two sentences plus a prompt: it carries one self-standing claim (marks vs scorer agreement). Not an orphan.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -118,7 +118,7 @@
    "rule_index": 6,
    "rule_lead": "Header self-carries at projection distance.",
    "verdict": "PASS",
-   "evidence": "closest: chunk 8 header \"Phase 5: Close, name the rescue\" L86 vs body L90 \"You decide whether the doubt was right and whether the judge caught it\" - header is a phase label plus a mood-contract word; body delivers the close it labels. chunk 1 \"Phase 1: The target and the benchmark\" L11 - body L15 covers the target and roster; the benchmark is framed in chunk 0 L9. Within phase-label latitude (rule 15).",
+   "evidence": "Closest: chunk 8 header 'Phase 5: Close, check the line you doubted' matches L92 content (doubted line verdict). Chunk 6 header 'Read the scoreboard and name the surprise' matches L70-76.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -129,7 +129,7 @@
    "rule_index": 7,
    "rule_lead": "LLM-cadence caps.",
    "verdict": "PASS",
-   "evidence": "closest: L68 \"One detector catches more... Another catches less... A third catches...\" is a varied-content trio, not anaphora. grep \"Not .*\\. Not\" none; no self-grading superlative (L100 \"a judge you can defend\" is a claim about the artefact, earned by the exercise); no number+retraction (L21 \"Thirty is enough to start seeing the pattern\" has no retraction); no abstraction stacks or empty-leg verb triplets.",
+   "evidence": "grep for 'Not X. Not Y.' constructions, superlatives, number+retraction in body: none. Closest: L70-71 'one detector... Another... A third...' varies the lead and each leg carries new content, so it is not an anaphora triple. L102 (candidates -> benchmark -> scorer -> winner) is a concrete chain, not an abstraction stack.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -140,10 +140,10 @@
    "rule_index": 8,
    "rule_lead": "Internal dialect never lands on a slide.",
    "verdict": "PASS",
-   "evidence": "closest: L86 header \"name the rescue\" - ordinary English, not repo vocabulary (maintainer block uses it as \"mood contract - mechanical rescue\" but the body word is plain); body terms judge file, roster, scorer, detector are exercise vocabulary defined on the slide. grep for compendium/surface/firing/forcing function/beat/mood in body view: none.",
+   "evidence": "grep -E 'surface|beat|mood|compendium|firing|forcing|forcing function' over body L1-105 -> 0 hits (exit 1). 'roster', 'judge file', 'scorer' are the exercise's own engineer vocabulary, defined on the slide.",
    "na_reason": null,
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -151,7 +151,7 @@
    "rule_index": 9,
    "rule_lead": "Emphasis budget \u2014 bold is for handles, and go very lightly.",
    "verdict": "PASS",
-   "evidence": "closest: chunk 9 L98 \"**The point:**\" and L102 \"**Recipe 5**\" = 2 bolds on one slide; both are labels/handles under 5 words (exercise structural marker and a coined term), no bolded sentence; chunk 0 L5/L7 \"**Session**\", \"**What you do:**\" are widget labels. Prompt widget labels are template. No whole-sentence bold.",
+   "evidence": "Bold in body: L7 '**What you do:**' and L100 '**The point:**' (template widget labels), L104 '**Recipe 5**' (handle, 2 words). Closest: chunk 9 carries 3 bolded spans; two are fixed widget labels, one is a named handle. Never a whole lead sentence.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -161,11 +161,11 @@
    "compendium": "check_slides.md",
    "rule_index": 10,
    "rule_lead": "Presence precedes content \u2014 verify against the composed deck, not long-read.",
-   "verdict": "PASS",
-   "evidence": "file is an exercise included by curriculum/trainings/agents-101/output-quality.md L28 and its sections sit under the exercise wrapper; no phase-less prose section outside it. Both layouts not rendered here (unverified by render).",
-   "na_reason": null,
+   "verdict": "N/A",
+   "evidence": null,
+   "na_reason": "diff is word swaps inside existing sentences; no heading, wrapper or section added or removed, so deck presence is unchanged (not re-rendered)",
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -173,7 +173,7 @@
    "rule_index": 11,
    "rule_lead": "Numbering \u2014 position is computed, content ordinals are linted.",
    "verdict": "PASS",
-   "evidence": "node scripts/check-slide-numbering.js --file curriculum/exercises/hallucination-bakeoff.md -> \"OK - 1 files, Phase/Step numbering consistent.\" exit 0; headers Phase 1-5 consecutive; L3 time line refs resolve.",
+   "evidence": "node scripts/check-slide-numbering.js --file curriculum/exercises/hallucination-bakeoff.md -> 'OK - 1 files, Phase/Step numbering consistent.' exit 0. Phases 1-5 consecutive; L3 time line refs Phase 1..5 match headers.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -184,10 +184,10 @@
    "rule_index": 12,
    "rule_lead": "Page geometry dies at the cut; reading order survives.",
    "verdict": "PASS",
-   "evidence": "node scripts/check-slide-deixis.js --file curriculum/exercises/hallucination-bakeoff.md -> \"OK - 1 files, no page-geometry pointers across the slide cut.\" exit 0; judgement read: L31 \"In your main session:\" is not positional.",
+   "evidence": "node scripts/check-slide-deixis.js --file curriculum/exercises/hallucination-bakeoff.md -> 'OK - 1 files, no page-geometry pointers across the slide cut.' exit 0.",
    "na_reason": null,
    "fix_hint": null,
-   "blocking": true,
+   "blocking": false,
    "chunks_flagged": []
   },
   {
@@ -195,7 +195,7 @@
    "rule_index": 13,
    "rule_lead": "In-deck links work now; whether they EARN their place is open.",
    "verdict": "PASS",
-   "evidence": "single in-body link L102 \"[Cookbook for Agent System Design](../trainings/...)\" names the document in its text, sentence works with link stripped; no geometry location. Review surface, no gate.",
+   "evidence": "node scripts/check-slide-deixis.js --file <f> --links -> 1 in-body link (L104 'Cookbook for Agent System Design'). Link text names the document, so the sentence works with the link stripped; no geometry. Review surface only.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -206,7 +206,7 @@
    "rule_index": 14,
    "rule_lead": "Slide size \u2014 210 words / 6 bullets, and the cap is machine-checked.",
    "verdict": "PASS",
-   "evidence": "node scripts/check-slide-size.js --file curriculum/exercises/hallucination-bakeoff.md -> \"slides: 9 limits: 210 words / 6 bullets  oversized: 0\" exit 0. Diff added 2 sentences to chunk 3 (L29), still within cap.",
+   "evidence": "node scripts/check-slide-size.js --file curriculum/exercises/hallucination-bakeoff.md -> slides: 9, oversized: 0, exit 0.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -217,7 +217,7 @@
    "rule_index": 15,
    "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
    "verdict": "PASS",
-   "evidence": "exercise headings are imperative or phase labels: L19 \"Extract the claim pool\", L44 \"Mark five claims yourself\", L66 \"Read the scoreboard and name the surprise\", L96 \"Carry the benchmark pattern forward\"; closest: L96 reads as a label-imperative, no declarative law owed here (no beat where the exercise names a law as a header).",
+   "evidence": "Headings: 'Phase 1: The target and the benchmark', 'Extract the claim pool', 'Mark five claims yourself', 'Phase 3: Scorer runs the benchmark', 'Read the scoreboard and name the surprise', 'Carry the benchmark pattern forward' = imperative or phase labels, as an exercise requires. Diff touches no heading (git diff origin/main..HEAD | grep '^[-+]#' -> empty).",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -228,7 +228,7 @@
    "rule_index": 16,
    "rule_lead": "A bullet earns its slot or dies \u2014 three classes that read as rigour and carry nothing.",
    "verdict": "PASS",
-   "evidence": "closest: L100 \"The winner becomes a judge you can defend.\" after L98 \"The point:\" - adds the outcome object beyond the first sentence; L84 \"It is narrow on purpose: the \"known limit\" line names what you measured and decided not to chase\" adds the move/object of the Known limit line, not a restatement. New diff sentences L29 \"If a helper agent reads far past its roster, stop it and steer it narrower.\" each add a move (steer, ask to cover). No doctrine restatement, design commentary, or koan.",
+   "evidence": "Closest: L102 'The pattern (candidates -> benchmark -> scorer -> winner) works for any quality judgment you automate.' restates the preceding sentence partly but adds the generalisation (works for any judgment), inside the exercise's own **The point:** widget, not unfenced connective tissue. L86 judge-file note adds the 'known limit' tell.",
    "na_reason": null,
    "fix_hint": null,
    "blocking": false,
@@ -238,23 +238,16 @@
    "compendium": "check_slides.md",
    "rule_index": 17,
    "rule_lead": "A retitled slide re-earns its bullets against the new header.",
-   "verdict": "N/A",
-   "evidence": null,
-   "na_reason": "no ## line changed in git diff 78d17fc9..HEAD and no provenance note in maintainer block",
+   "verdict": "PASS",
+   "evidence": "git diff origin/main..HEAD -- <f> | grep -E '^[-+]#' -> empty: no `##` line was retitled, so no body is stranded under a new header. Diff is in-sentence 'briefing' -> 'project plan' swaps only.",
+   "na_reason": null,
    "fix_hint": null,
    "blocking": false,
    "chunks_flagged": []
   }
  ],
- "suggestions": [
-  {
-   "rule": "check_slides.md \u00a71",
-   "line": 62,
-   "now": "Ask the agent to explain both using your own rows.",
-   "proposed": "Ask the agent to explain precision and recall using your own rows."
-  }
- ],
+ "suggestions": [],
  "blocking_findings_count": 0,
  "nonblocking_findings_count": 0,
- "notes": "Accept-notes in maintainer block: L106 Quality line; L109 TODO Cowork edition review 2026-04-29 (prompt-block, not a slides attestation). Neither attests a slides item. Cross-class (writing, not mine): maintainer L114 \"The body no longer carries...\" and L165 \"the Close now carries..., not a separate limit line\" state the diff rather than what is true now (check_writing s3). Diff 78d17fc9..HEAD changed body only at L29 (two added sentences). Expanded view run for prompt blocks. Brief built normally. Layout render of both decks not performed."
+ "notes": "Diff region (origin/main..HEAD): 'briefing' -> 'project plan' swaps only; whole file judged. Pin slides@42b9610a. Rule 10 not re-rendered. Body view signals: has_prompt_blocks true; read expanded view via expand-md.js; prompt-block text is fenced/exempt."
 }

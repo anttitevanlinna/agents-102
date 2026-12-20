@@ -1,39 +1,1387 @@
 {
+  "class": "writing",
   "file": "curriculum/exercises/eval-loop.md",
-  "eval_class": "writing",
-  "model": "claude-haiku-4-5-20251001",
-  "timestamp": "2026-05-03T00:00:00Z",
+  "training": "agents-101",
   "verdict": "PASS",
-  "nonblocking_findings_count": 0,
-  "blocking_findings_count": 0,
-  "blocking_findings": [],
-  "comments": [
+  "body_sha": "de29eca8beb4d8fe6f8eee50e7d29e11e46d8b87020922a1a8f69fefcc0f9ea0",
+  "shape_hash": "3c5f16ed3c816064",
+  "rules_evaluated": [
     {
-      "carve_out": "Mechanism-narration lines 163-171 (What happens) are legitimate student-facing body prose, not trainer framing. They address the student in second person and narrate what the student's generator does. Per specified carve-out, PASS.",
-      "source": "check_student_facing.md rule 7 carve-out"
+      "compendium": "check_writing.md",
+      "rule_index": 1,
+      "rule_lead": "**Banned words — grep zero-tolerance.**",
+      "verdict": "PASS",
+      "evidence": "view greps (planted_proof true, status CLEAN): em_dash 0, banned_words 0, leverage_verb 0; grep -ciE 'landscape|vendor' body.txt -> 0",
+      "fix_hint": null,
+      "blocking": false
     },
     {
-      "carve_out": "Subagents term is earned at line 11 ('isolated Claude sessions that run inside the same project'). First use links the term to a concrete definition. PASS.",
-      "source": "check_student_facing.md rule 2"
+      "compendium": "check_writing.md",
+      "rule_index": 2,
+      "rule_lead": "**Ritual / ceremony — hard ban**",
+      "verdict": "PASS",
+      "evidence": "view greps (planted_proof true, status CLEAN): ritual_ceremony 0; grep -ciE 'practice' body.txt -> 0 (Agents 101 absolute practice(n) ban)",
+      "fix_hint": null,
+      "blocking": false
     },
     {
-      "note": "Agents 101 voice trio register (Godin/Sutherland/Siilasmaa) lands consistently. Tone is peer-warm, concrete, aspirational. PASS."
+      "compendium": "check_writing.md",
+      "rule_index": 3,
+      "rule_lead": "**No stale markers, no \"fixed\" retrospectives, no session biography.**",
+      "verdict": "REVISE",
+      "evidence": "L80 'The walk-away matters, but it no longer needs theatre.' ('no longer' is a listed tell); L78 'The older version had an orchestrator file, heartbeat, dashboard, optional deltas, and explicit folder setup. ... The student-facing shape is now one manual eval, one loop prompt, and one return prompt.'; L125-126 'The older manual groundedness loop fed judge output back by hand ... The older steering exercise was a useful second dimension ... Steering now appears in the closing lecture'. Harm (a maintainer reads a transition log and a list of ghost structures instead of what binds): present, a reader who never saw the older exercise is told about an orchestrator file, heartbeat and dashboard to forbid them. NOT filed: L82 header '(2026-12-02)' is dated provenance; its mid-run-remarks timing (57 s vs ~5 min), 0-of-18 finding and 'Antti does not want one' are empirical findings and a standing constraint (licensed by section 3); L71/L84 dated stamps likewise.",
+      "fix_hint": "Restate L78/L80/L125-126 as present state (e.g. 'The exercise is one manual eval, one loop prompt, one return prompt.' / 'Steering is taught in the closing lecture.') and drop the 'older'/'no longer'/'now' clauses.",
+      "blocking": false
     },
     {
-      "note": "Phase lead-in sentences (lines 23, 45, 150) all present and semantic. No mechanical 'paste this' instructions. PASS."
+      "compendium": "check_writing.md",
+      "rule_index": 4,
+      "rule_lead": "**Register match.**",
+      "verdict": "PASS",
+      "evidence": "L67 'Plan is the rules, Do is a helper writing, Check is the judge, and Act is the main session rewriting the rules.' is the line nearest to cold-tech register; it stays inside the Agents 101 trio because it is plain, concrete and addresses the learner's own loop. grep Remember|Hold onto|Keep in mind|Never forget -> 0; no atmospheric imagery found.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 5,
+      "rule_lead": "**Rough-cut drafts for articles.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "exercise file, not an article rough cut"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 6,
+      "rule_lead": "**Credit original when paraphrasing named technique.**",
+      "verdict": "REVISE",
+      "evidence": "L3 '**Time:** 45 min: first score and the mail test ~10, walk-away ~25, read the notes ~10.' The timing clause says total only, no phase breakdown ('the breakdown answers am I on pace, so it belongs beside its phase'); each phase already carries its own italic time (L17 *10 min*, L27 *25 min*, L43 *10 min*), so the breakdown is a second copy that goes stale on edit. Harm present: drift risk, and it introduces the unexplained label 'the mail test' at the first line the learner reads (L23 describes the act as 'whether you would mail the plan to your team now' and never calls it a test). Other sentences clear: grep creator/author names in body -> 0; L67 Plan-Do-Check-Act is cultural vocabulary, name-only credit suffices. calculate-time --check -> OK (total 45 = 10+25+10), so only the line-3 wording is owed.",
+      "fix_hint": "Replace line 3 with '**Time:** 45 min.' (per-phase times stay beside their phases).",
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 7,
+      "rule_lead": "**Always \"you\", never \"the student\"; teacher framing stays out of body.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'the student' body.txt -> 0 (view greps the_student CLEAN). Closest L55 'Compare round 0, your Module 3 project plan, with the last round' stays second person; no trainer mechanics in body.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 8,
+      "rule_lead": "**Don't smuggle terms of art from maintainer into body.**",
+      "verdict": "PASS",
+      "evidence": "Closest L3 'the mail test': the label appears only at L3 in the body and in the maintainer block (L82), but L23 describes the act in plain words ('whether you would mail the plan to your team now') inside the same phase, so an earning moment exists in the file; the stray label is filed under section 6 (L3 timing) rather than here. 'goal-nudger' and 'frozen plan' appear only below the cut (L74-L126). Harm (term-of-art from strategy docs the reader must decode) is small for one plain-English label.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 9,
+      "rule_lead": "**Over-hedge detector.**",
+      "verdict": "PASS",
+      "evidence": "grep 'no penalty|fine way to|it.s OK if|not a downgrade|on the hook' body.txt -> 0. Closest L23 'The judge never sees it.' states a mechanic, it does not absolve the reader.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 10,
+      "rule_lead": "**Verbatim-frame-cite in reference artefact.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "no reference artefact or user-supplied verbatim frame"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 11,
+      "rule_lead": "**Cap practitioner attribution at one student-side mention per module.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "no practitioner named in body prose"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 12,
+      "rule_lead": "**Punchy framing keeps punch; carve-out lives downstream.**",
+      "verdict": "PASS",
+      "evidence": "Closest slogan L61 'the score improves without you editing a word of the project plan'; it is true as scoped to the plan, and the boundary sits one paragraph downstream at L63 'Where you and the judge disagree, the judge has a blind spot the loop cannot see.'",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 13,
+      "rule_lead": "**Value-prop / positioning framing belongs in sales copy + project strategy docs, NOT student-facing curriculum body.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'vendor' body.txt -> 0; no 'not marketing/not theoretical' defensive frames. Closest L61 'so you can trust the improvement' is a teaching claim, not positioning.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 14,
+      "rule_lead": "**Watch out for planting jargon too early.**",
+      "verdict": "PASS",
+      "evidence": "Closest L45 'the judge's noise': earned in the eval-loop-1 prompt step 2 ('a first read of the judge's own noise') before Phase 3; 'generation tactic' is glossed at L11 ('the file the next writer follows'); PDCA glossed in-sentence at L67.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 15,
+      "rule_lead": "**Audit closer when trimming body-prose forcing function.**",
+      "verdict": "PASS",
+      "evidence": "Closers checked: L23 'The judge never sees it.' ('it' = 'your answer', one referent in the previous sentence); L49 'the judge has a blind spot'; L67 'starts from the tighter rules'. No dangling pronoun or bypass-the-agent punchline.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 16,
+      "rule_lead": "**The `**What happened:**` block is OPTIONAL — default is to omit it (Antti-directed 2026-08-12, mandation removed from `curriculum/exercises/README.md`).**",
+      "verdict": "PASS",
+      "evidence": "L53-55 block kept: the exercise leaves a durable artifact (module-6/eval-notes.md), heading is past-tense. Closest to replay: L55 'Each project plan followed tighter rules than the one before.' States a mechanism invariant, not a recap of student actions; consistent with prompt eval-loop-2 notes spec ('the generation-tactic change after each round, naming any remark').",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 17,
+      "rule_lead": "**No combative verbs about the agent in body prose.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'bark|order |command|whip|force|drag|boss|scold|lecture' body.txt -> 0; verbs are 'Ask', 'Start', 'Mark', 'Compare'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 18,
+      "rule_lead": "**Headers must be literally true about the mechanism.**",
+      "verdict": "REVISE",
+      "evidence": "L57 '## Spot-check what the loop improved' vs L63 '**Spot-check the judge.** Mark three claims from the last round as grounded or not ... Where you and the judge disagree, the judge has a blind spot': the learner checks the judge's verdicts, not what the loop improved, so a precise reader can call the header's object false. Harm present: the header is the nav-rail handle and names the wrong object; the section opens with the trust claim L61 and then tests the instrument.",
+      "fix_hint": "Rename the header to 'Spot-check the judge' and let L63 open on the claim (a bold lead that repeats the header is then an echo, section 19c).",
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 19,
+      "rule_lead": "**Machine-cadence fat — the shape of good prose without the content.**",
+      "verdict": "PASS",
+      "evidence": "Closest L67 'This is Plan-Do-Check-Act, run by agents.': names a concept and the next sentence resolves it, so not a deictic drumroll; L23 'The judge never sees it.' states a design fact, not an empty negation. No bold-label echo found.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 20,
+      "rule_lead": "**Don't state a count the adjacent list already holds.**",
+      "verdict": "PASS",
+      "evidence": "Closest L63 'your five marks from Module 5': count refers to an artifact outside this page (carried across distance, carve-out), not a list adjacent to it; L13 '7, 7 and 4 over three rounds' is an example result. No numeral sits above its own list.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 21,
+      "rule_lead": "**A slogan that is false as stated is not punchy framing — run the truth test before reaching for §12.**",
+      "verdict": "PASS",
+      "evidence": "Superlative grep: 'never' at L11/L23/L61 ('The judge never changes') is scoped to the loop this page builds, legitimate per §21. Closest L61 'you can trust the improvement' has no superlative; see suggestion under §26.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 22,
+      "rule_lead": "**A claim binds to every body that states it, not just the one holding the stamp.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "has_backing_block false; no source-stamped claim in this file"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 23,
+      "rule_lead": "**A rule set reconstructed at session start goes stale inside the session — re-derive it per target, not per sweep.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "process rule about session-start rule sets, not a property of this file"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 24,
+      "rule_lead": "**One doc per scarce-attention audience; delta-only.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "not a trainer or exec doc"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 25,
+      "rule_lead": "**Trainer-facing text is self-contained.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "student-facing exercise; maintainer block is not a built trainer page"
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 26,
+      "rule_lead": "**A sentence saying how you'd know points at the outcome, not the nearest artifact.**",
+      "verdict": "PASS",
+      "evidence": "Closest L61 'The judge never changed, so you can trust the improvement.': the instrument that measures improvement is the thing vouched for, mildly self-witnessing; the page itself points at the outcome check one paragraph later (L63 spot-check against your own marks), so no REVISE. Suggestion filed.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 27,
+      "rule_lead": "**Say it once, at its most concrete, then at most one sentence that generalises it. Style, not a gate.**",
+      "verdict": "PASS",
+      "evidence": "Style rule, not a gate. Closest L55 restates what prompt eval-loop-2's eval-notes spec lists ('how many claims the judge flagged, which rule changed'); it also adds the remark link and the compare instruction, so it carries something the fence does not.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_writing.md",
+      "rule_index": 28,
+      "rule_lead": "**Body prose stands without the trainer — no cue-card prose.**",
+      "verdict": "PASS",
+      "evidence": "Muted read of L9-L67: every sentence has a verb and a named subject; grep \"Take a guess|before it runs|on the screen|Let's go|Your turn\" body.txt -> 0 (planted string matched 1). Closest L67 'Do is a helper writing' is enumeration after a verbed sentence (carve-out).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 1,
+      "rule_lead": "**Aspirational destination, never corrective gap.**",
+      "verdict": "PASS",
+      "evidence": "Closest L49 'If numbers are still flagged in round 3, no rule for numbers works yet.' states a result about the rules, not about the reader; no tier phrases (grep 'at your scale|beginner|senior' -> 0).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 2,
+      "rule_lead": "**Earn every technical term on first use.**",
+      "verdict": "PASS",
+      "evidence": "Closest L67 'Plan-Do-Check-Act' is glossed in the same two sentences; 'generation tactic' glossed L11; 'round 0' glossed by apposition at L55 ('round 0, your Module 3 project plan'); 'judge' earned in Module 5.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 3,
+      "rule_lead": "**Business-audience word ban (Agents 101 default).**",
+      "verdict": "PASS",
+      "evidence": "grep -iE 'embedding|vector|RAG|retrieval|pipeline|orchestrat|schema|architecture|subagent|frontmatter|inference|fine-tuning|token|context window' body.txt -> 0 (jargon-ban.md list). Body says 'helper agent', not 'subagent'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 4,
+      "rule_lead": "**Memory vs context — use deliberately.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'memory|context' body.txt -> 0 in body prose; the word does not appear outside prompt fences.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 5,
+      "rule_lead": "**Golden path only in body — THIS RULE HAS AN EXCEPTION; read to the boundary before cutting anything.**",
+      "verdict": "PASS",
+      "evidence": "Closest L49 'If a weak claim passes as grounded, the judge has a blind spot.' is interpretation of a result, not a troubleshooting branch; no 'what if X fails' recovery in body.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 6,
+      "rule_lead": "**Trust Claude's defaults for structure.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt-structure rule; prompt bodies are registry fences outside the writing scope"
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 7,
+      "rule_lead": "**Q1/Q2/Q3 retro interview is banned at every module. Compound-shape varies per module — never repeat same Debrief.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'Q1|Q2|Q3|retro' body.txt -> 0; Phase 3 is five return bullets in the prompt, not a Q1/Q2/Q3 interview.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 8,
+      "rule_lead": "**Don't smuggle another module's voice.**",
+      "verdict": "PASS",
+      "evidence": "Closest L33 'While it runs, ask how the loop could try more options at once.' keeps the leverage/walk-away mood of Module 6; no Module 1 joy or Module 4 unease register.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 9,
+      "rule_lead": "**Don't ask student to manually diff or spot-check Claude's output as error-catching.**",
+      "verdict": "PASS",
+      "evidence": "Closest L63 'Mark three claims from the last round as grounded or not, before you see the judge's verdicts.' The learner's marks are the independent calibration of the judge (the Module 6 point), recorded by the agent through eval-loop-spot-check; error-catching on the output is already done by the judge. The harm (hand-checking the agent's work) is absent.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 10,
+      "rule_lead": "**Simulation personas never alone.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "no simulation personas"
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 11,
+      "rule_lead": "**No \"What research says\" callout boxes**",
+      "verdict": "PASS",
+      "evidence": "grep -ci 'what research says' body.txt -> 0",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 12,
+      "rule_lead": "**Student moves stay in conversation with agent.**",
+      "verdict": "PASS",
+      "evidence": "Closest L23 answers the agent's question in chat and L63 marks are given to the agent through prompt; no editor, terminal or file-edit step for the learner.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 13,
+      "rule_lead": "**Specify which CLAUDE.md layer — every time.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "body never names CLAUDE.md (grep -ci 'CLAUDE.md' -> 0)"
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 14,
+      "rule_lead": "**No em-dashes. Simple sentences.**",
+      "verdict": "PASS",
+      "evidence": "em_dash body_hits 0 (planted_proof true). Longest sentence L11 'Each round, one helper agent writes a fresh project plan and a second helper agent scores it with your Module 5 judge.' has no sub-clause.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 17,
+      "rule_lead": "**Section headers use command verbs when section is about doing something.**",
+      "verdict": "PASS",
+      "evidence": "Headers L15 'Phase 1: Score your Module 3 project plan', L25 'Phase 2: Start the loop, then walk away', L41 'Phase 3: Come back to the notes', L51 'Trace what each round changed', L57 'Spot-check what the loop improved' are all verb-led with the learner as actor; none carries Claude. Closest: L57 is verb-led but names the wrong object (filed under check_writing section 18).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 18,
+      "rule_lead": "**Inline links use target's title, never filename.**",
+      "verdict": "PASS",
+      "evidence": "Phase/round numbers are the page's own labels and artifact folders (round-3), not cross-references to another surface; 'Module 3', 'Module 5' are names (MN exception). Closest L63 'your five marks from Module 5' is a count of real things.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 20,
+      "rule_lead": "**Disambiguate shared-word collisions with Claude Code primitives on first student-authored use.**",
+      "verdict": "PASS",
+      "evidence": "Closest 'plan'/'rules' collisions with Claude Code primitives: L11 disambiguates in one clause ('rules in ./generation-tactic.md, the file the next writer follows'; the main session writes them).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 21,
+      "rule_lead": "**LLM-vs-agent-vs-Claude vocabulary discipline.**",
+      "verdict": "PASS",
+      "evidence": "grep -c '\\bClaude\\b' body.txt -> 0; 'the agent' x6, 'helper agent' and 'main session' used for acting; no 'LLM' needed (no thinking/drift topic).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": "21b",
+      "rule_lead": "**Session / task / run split (all trainings).**",
+      "verdict": "PASS",
+      "evidence": "Closest L25 'Start the loop' / 'main session' L11: 'main session' names the sitting, 'run' appears only as verb ('run the loop'); no noun-run for the agent sitting. L5 '**Session**' label unchanged.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 22,
+      "rule_lead": "**No time-of-day anchors in body prose.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'tomorrow|overnight|this morning|tonight|yesterday|last night|next morning' body.txt -> 0 (planted match proven in sibling grep run).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 23,
+      "rule_lead": "**Reflection beats stay invisible in flow.**",
+      "verdict": "PASS",
+      "evidence": "Closest L33 'While it runs, ask ...' and L37 'Then ask ...' are action transitions; grep 'pause and reflect|take a moment|sit with|let it land' -> 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 24,
+      "rule_lead": "**No meta-ask when student has already decided.**",
+      "verdict": "PASS",
+      "evidence": "Closest L23: learner has not decided before the agent asks ('whether you would mail the plan to your team now'), so the question carries real information; no beat asks the learner to restate something already on screen.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 25,
+      "rule_lead": "**`.md` is default file type for student artifacts across curriculum.**",
+      "verdict": "PASS",
+      "evidence": "Student artifacts named in body: ./generation-tactic.md (L11, L19), module-6/eval-notes.md via prompts; all .md.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 26,
+      "rule_lead": "**Cut NVA: true but not moving student forward.**",
+      "verdict": "PASS",
+      "evidence": "Closest L67 'Your next project plan, on any topic, starts from the tighter rules.' changes what the learner does next, so it earns its slot; L13 example result is orientation the learner can compare against. No obvious-to-an-engineer filler found.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 27,
+      "rule_lead": "**Body \"read it\" / \"look at it\" / \"notice X\" after chat-print = dead weight.**",
+      "verdict": "PASS",
+      "evidence": "Closest L55 'Compare round 0, your Module 3 project plan, with the last round.' names a specific comparison after chat-print, with a follow-on direction; no bare 'read it'.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 28,
+      "rule_lead": "**Forward-callout closer: student as grammatical subject.**",
+      "verdict": "PASS",
+      "evidence": "Closer L67 'Your next project plan, on any topic, starts from the tighter rules.' has the learner's plan as subject; no training-as-subject or watch-for imperative.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 29,
+      "rule_lead": "**Operational reminders live at moment of use, not only where introduced.**",
+      "verdict": "PASS",
+      "evidence": "Operational reminders restated at moment of use: L19 and L63 repeat Module 5 judge / marks at point of use. Nothing removed.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 30,
+      "rule_lead": "**Echo the training's theory spine before inventing a synonym.**",
+      "verdict": "PASS",
+      "evidence": "L67 reuses the training's own frame (the loop, Check, Act); L11 'the judge', 'the rules'. No invented synonym for a theory-spine term found.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 31,
+      "rule_lead": "**Name the artifact, not the act.**",
+      "verdict": "PASS",
+      "evidence": "grep 'typing |type in|say to Claude|tell it to' body.txt -> 0; L23 names the answer as an artifact ('your answer'), not the act of typing.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 32,
+      "rule_lead": "**Name the outcome; don't walk a professional through trivial mechanics.**",
+      "verdict": "PASS",
+      "evidence": "Closest L19 'then write the first rules in ./generation-tactic.md': states the outcome, no setup recipe; grep 'run `|gh auth|install' -> 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 33,
+      "rule_lead": "**The curriculum does not narrate itself — subject test, then deletion test.**",
+      "verdict": "PASS",
+      "evidence": "Subject test on L45 'The Debrief removes that rule.': subject is a later beat, so it is arc-positioning by the letter; harm is weak because the sentence tells the learner what the 'rule to cut' they are about to name is for, and the fix loses that. Filed as a suggestion, not a gate. Other lines have the learner, the agent or the plan as subject.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 34,
+      "rule_lead": "**Four sharing strategies (Agents 101 M7 canonical) — use verbatim.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "no sharing-strategy content (Module 7)"
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 35,
+      "rule_lead": "**Agents 101 M2+ Debrief — canonical shape.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "exercise file, not a Debrief"
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 36,
+      "rule_lead": "**Trust the prompt over the scaffold.**",
+      "verdict": "PASS",
+      "evidence": "No scaffold unzip in body; learner produces the tactic and notes through prompts (L19, L29).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 37,
+      "rule_lead": "**Mood is a design constraint, not a garnish.**",
+      "verdict": "PASS",
+      "evidence": "Mood per Module 6 (leverage): L61 'the score improves without you editing a word of the project plan' keeps the walk-away; the spot-check at L63 is calibration of the judge, not eval-as-compliance. Closest wrong-edit: L49 reads as a score check, but the next line routes to blind spots.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 38,
+      "rule_lead": "**Exercise headers pass the build-squint test.**",
+      "verdict": "PASS",
+      "evidence": "Headers alone: 'Score your Module 3 project plan', 'Start the loop, then walk away', 'Come back to the notes', 'Trace what each round changed', 'Spot-check what the loop improved' reconstruct a build (score a plan, run a loop, read the notes, trace rounds, check the judge); H1 'The eval loop runs itself' names the construction, not a process. Closest: L57 names the improvement where the check is on the judge (filed under check_writing section 18).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 39,
+      "rule_lead": "**Self-study is invisible in the training flow.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'self-study|Teacher Claude' body.txt -> 0",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 40,
+      "rule_lead": "**No UI guidance in body text; the student drives through the agent.**",
+      "verdict": "PASS",
+      "evidence": "grep -ciE 'click|double-click|sidebar|open the' body.txt -> 0 for UI steps; L55 'Compare round 0 ... with the last round' goes through the notes the agent writes; the learner edits no file by hand.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_student_facing.md",
+      "rule_index": 41,
+      "rule_lead": "**Agents 101 body edits run the spoken pass (`agents-102/curriculum/language/spoken-pass.md`) before landing.**",
+      "verdict": "PASS",
+      "evidence": "Closest L3 'the mail test': a label whose noun the page never uses (L23 says 'whether you would mail the plan'); filed once under check_writing section 6 because the fix is the same line. Other sentences pass: L9-L67 each carry a verb, agent not learner writes (L19 'Ask the agent to score', L23 'answer'), platform file names are bare (./generation-tactic.md), pronouns have nouns in-sentence (L23 'it' = 'your answer'; L45 'it was written for' = 'rule').",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 1,
+      "rule_lead": "**No placeholders inside fences.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 2,
+      "rule_lead": "**Every prompt block: one-sentence action lead-in.**",
+      "verdict": "PASS",
+      "evidence": "Lead-ins: L19 'Ask the agent to score your Module 3 project plan with the Module 5 judge, then write the first rules in `./generation-tactic.md` from what the judge flagged.' (29 words, prompt eval-loop-1 is a multi-step fence so §2a allows a fuller cue); L29 'Ask the agent to run the loop: at least three rounds, until a round no longer improves on the one before.' Both open on a command verb; tells grep 'send this|copy and send|type this into|copy the prompt' -> 0.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 3,
+      "rule_lead": "**Canonical shape — lead-in, label with destination, blank line, fence.**",
+      "verdict": "PASS",
+      "evidence": "Expanded view renders `**Prompt** *(Claude Code)*` before each fence (lines under L21, L31, L35, L39, L47, L65 after expand-md); no 'copy →' prefix, no end-of-prompt closer.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 4,
+      "rule_lead": "**Installed Skills invoke by name, never path.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 5,
+      "rule_lead": "**Chain by back-reference + deterministic path, never invented alias.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 6,
+      "rule_lead": "**Chained-prompt isolation — don't leak downstream pipeline.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 7,
+      "rule_lead": "**No session-resets mid-phase.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 8,
+      "rule_lead": "**Multi-sample methods need structural enforcement.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 9,
+      "rule_lead": "**Markdown shout (`**bold**`, `*italic*`) inside fenced prompts = dead weight in Claude Code.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 10,
+      "rule_lead": "**Runtime-fork prompts: paired divs, shared chip.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 11,
+      "rule_lead": "**Runtime-mechanical scaffolding asymmetry — MORE in less-fluent fork, not less.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 12,
+      "rule_lead": "**Append-vs-integrate — name integration mode on regeneration with new context source.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 13,
+      "rule_lead": "**Citation discipline — extend cite-or-flag scope + quote supporting sentence.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 14,
+      "rule_lead": "**Niceness tax — name the edge or pin the line on regeneration.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 15,
+      "rule_lead": "**Question-dump default — `in turn` too soft; two legal shapes.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 16,
+      "rule_lead": "**Overwrite anxiety — name overwrite default on regeneration.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 17,
+      "rule_lead": "**Preamble before action — design around it.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 18,
+      "rule_lead": "**Self-critique register, not defense, when Claude interrogates own work.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 19,
+      "rule_lead": "**Minimal hand-off + Claude self-augments for send-off prompts.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 20,
+      "rule_lead": "**Grill before save — collaborative quality at artefact assembly.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 21,
+      "rule_lead": "**Tell me what you wrote, not show me what you'll write.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 22,
+      "rule_lead": "**Prompt-body edits require maintainer approval — registry files AND inline blocks.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "this file's diff edits no prompt body; prompt-body approval gate applies to registry files"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 23,
+      "rule_lead": "**Artifact destinations are explicit subpaths, never naked filenames (Agents 101-specific).**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 24,
+      "rule_lead": "**Don't restate session CWD inside prompt body.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 25,
+      "rule_lead": "**`subagent` allowed in prompt blocks; explain why after prompt.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 26,
+      "rule_lead": "**Maintainer-approval edits — ONE-AT-A-TIME, PRIORITY-ORDERED, FOUR-FIELD cards.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 27,
+      "rule_lead": "**Name consumer at write time — `Save it as <path>` requires downstream reader.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 28,
+      "rule_lead": "**Strong-bold prompt label is exactly `**Prompt**` — custom labels break renderer.**",
+      "verdict": "PASS",
+      "evidence": "grep -c '^\\*\\*Prompt\\*\\* \\*(Claude Code)\\*' on expanded view -> 6; label is exactly **Prompt**.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 29,
+      "rule_lead": "**Normal work request before orchestration.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 30,
+      "rule_lead": "**Live-test corrections preserve operator workflow.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 31,
+      "rule_lead": "**Prompts live in registry; module/exercise/lecture files reference by marker.**",
+      "verdict": "PASS",
+      "evidence": "All six prompts are markers on their own line (L21, L31, L35, L39, L47, L65: {{prompt:eval-loop-1..5,eval-loop-spot-check}}); no inline **Prompt** blocks (fence_ranges empty).",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 32,
+      "rule_lead": "**Module names in prompt prose are fine — they ground the session.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 33,
+      "rule_lead": "**Git-output greps asserting exact-N need multi-result fallback.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 34,
+      "rule_lead": "**Disambiguation, anchors, and decision logic that bind Claude live INSIDE prompt fence.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 35,
+      "rule_lead": "**Repeated Q&A → premature re-edits. Separate iteration from persistence.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 36,
+      "rule_lead": "**Wide prompts split by logical move — paragraph breaks = cheapest scan-affordance.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 37,
+      "rule_lead": "**Orient saved rule by where it FIRES, not surface activity producing it.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 38,
+      "rule_lead": "**Body lead-in mirrors prompt's opening phrasing.**",
+      "verdict": "PASS",
+      "evidence": "L19 'score your Module 3 project plan' ~ prompt opens 'Score my baseline project plan'; L29 'run the loop' ~ 'Run an eval loop'; L33 'try more options at once' ~ 'adding more generation tracks to try more options'; L37 'resembles model training' ~ 'similarity to model training'; L45 'which rule failed to stop the miss' ~ 'Which rule's named miss kept coming back'. Same verb and noun in each pair.",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 39,
+      "rule_lead": "**Declare `permission-mode:` when paste requires specific Claude Code mode.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 40,
+      "rule_lead": "**Verify session boundary before deciding prompt's context-carrying.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 41,
+      "rule_lead": "**Artifact-vs-STOP tail ordering — last imperative wins.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 42,
+      "rule_lead": "**Headless-runner discipline — tail every prompt with no-AUQ guard.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 43,
+      "rule_lead": "**Long-running prompts stream progress — never go silent.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 44,
+      "rule_lead": "**A leading-looking line can be a forcing function; prefer the simpler prompt.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 45,
+      "rule_lead": "**Prompt paths match Builder scope.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 46,
+      "rule_lead": "**Output shape — trust Claude's defaults, don't pad.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 47,
+      "rule_lead": "**\"Add X and regenerate\" is a trap.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 48,
+      "rule_lead": "**Vary closings deliberately.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 49,
+      "rule_lead": "**A take-home prompt asks for one bounded build.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "no take-home prompt in this file (the second loop runs in the closing lecture)"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 50,
+      "rule_lead": "**Out-loud test — would a proficient agentic business person say this to an agent?**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 51,
+      "rule_lead": "**Self-study handbook: the why of a prompt part sits ON the prompt, as a callout.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_prompts.md",
+      "rule_index": 52,
+      "rule_lead": "**Help with material only the learner holds = a step with an end: rough try, bounded offer, wait.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "prompt body is a registry fence (curriculum/prompts/<key>.md), outside body scope for the writing judge"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 1,
+      "rule_lead": "**CTO-repeatable test.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 2,
+      "rule_lead": "**No stylized phrase-pairs.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 3,
+      "rule_lead": "**Strip strategy-doc vocabulary.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 4,
+      "rule_lead": "**Earn every term.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 5,
+      "rule_lead": "**No M-number cross-references.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 6,
+      "rule_lead": "**\"What you build\" = 20–30 words.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 7,
+      "rule_lead": "**Describe failure modes, don't name them.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 8,
+      "rule_lead": "**Agency on right noun.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 9,
+      "rule_lead": "**No em dashes on site.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 10,
+      "rule_lead": "**No \"What research says\" callout boxes.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 11,
+      "rule_lead": "**Don't describe mood arc externally.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 12,
+      "rule_lead": "**Ownership claims scope to customer-built artifacts.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 13,
+      "rule_lead": "**Numbers carry their denominator + axis.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 14,
+      "rule_lead": "**Each fact once per page; no kicker closers.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_sales_copy.md",
+      "rule_index": 15,
+      "rule_lead": "**Headline survives the squint.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "buyer-facing copy rule; this is a student-facing curriculum exercise"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 1,
+      "rule_lead": "**Mood contract named.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 2,
+      "rule_lead": "**Epistemic mood ≠ punitive mood.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 3,
+      "rule_lead": "**Lead with discipline, not failure mode.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 4,
+      "rule_lead": "**Strategy-fidelity check.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 5,
+      "rule_lead": "**Strategic themes recur in Key Concepts.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 6,
+      "rule_lead": "**Key Concepts shape — theme breadcrumbs, not standalone section.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 7,
+      "rule_lead": "**What You'll Learn shape — capability register, not syllabus.**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
+    },
+    {
+      "compendium": "check_strategy_tie_in.md",
+      "rule_index": 8,
+      "rule_lead": "**Strategy doc carries strategy, not structure — §§1-7 bind curriculum→doc, this one binds doc→curriculum**",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "na_reason": "module-level Big Idea / Key Concepts / mood-contract rule; this exercise carries none and the strategy class owns it"
     }
   ],
-  "recommended_next_action": "Fix markdown shout in all four prompt blocks. Strip ** on list items and replace with plain bullets/numbers. Keep backticks for paths. Re-run writing-class judge after fix.",
-  "context": {
-    "file_type": "exercise",
-    "surface_type": "student-facing",
-    "compendiums_loaded": [
-      "check_writing.md",
-      "check_student_facing.md",
-      "check_prompts.md"
-    ]
-  },
-  "rerun_note": "PASS: current eval-loop.md already has markdown shout removed from fenced prompts; stale 2026-05-03 finding no longer applies.",
-  "class": "writing",
-  "training": "agents-101"
+  "suggestions": [
+    {
+      "rule": "check_student_facing.md §33",
+      "line": 45,
+      "now": "Ask the agent whether the last round beat your Module 3 project plan by more than the judge's noise, and which rule failed to stop the miss it was written for. The Debrief removes that rule.",
+      "proposed": "Ask the agent whether the last round beat your Module 3 project plan by more than the judge's noise, and which rule failed to stop the miss it was written for."
+    },
+    {
+      "rule": "check_writing.md §26",
+      "line": 61,
+      "now": "The judge never changed, so you can trust the improvement.",
+      "proposed": "The judge never changed, so a lower flagged count is a change in the plan, not in the yardstick."
+    }
+  ],
+  "blocking_findings_count": 0,
+  "nonblocking_findings_count": 3,
+  "notes": "Maintainer block: writing template exempts it, but check_writing section 3 extends to maintainer blocks, so section 3 is filed non-blocking on L78/L80/L125-126 (L82 left alone: empirical finding plus standing constraint under a dated header). Prompt-class rules judged only where body-visible (2, 3, 28, 31, 38); other prompt-body rules N/A as registry fences. Unverified mechanics: prompts eval-loop-1/-2/-5/-spot-check show body edits in the working tree and .claude/prompt-approvals holds only .pending markers for eval-loop-1 and eval-loop-2 (no .confirmed), so the section 22 gate may block commit; not judged here. L55 inside the What happened block uses an imperative ('Compare round 0 ...'), a drift risk under section 16 but not filed. Cross-class: L128 view summary says 'half an hour' against the page's 25 min walk-away (maintainer block, story/technical lane)."
 }

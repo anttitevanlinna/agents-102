@@ -1,6 +1,6 @@
 # Exercise: The eval loop runs itself
 
-**Time:** 45 min: first score and your test ~10, walk-away ~25, read the notes ~10.
+**Time:** 45 min: first score ~10, walk-away ~25, read the notes ~10.
 
 **Session** *(new, "Module 6 - Evaluations")*
 
@@ -54,11 +54,11 @@ If numbers are still flagged in round 3, no rule for numbers works yet. If a wea
 
 The notes list every round: how many claims the judge flagged, which rule changed before the round, and which of your remarks became a rule. Compare round 0, your Module 3 project plan, with the last round. Each project plan followed tighter rules than the one before.
 
-## The loop improved the project plan without you
+## Spot-check what the loop improved
 
 **The point:**
 
-The agent rewrites the rules after every round, and the score improves while you do nothing. The judge never changed, so you can trust the improvement.
+The agent rewrites the rules after every round, and the score improves without you editing a word of the project plan. The judge never changed, so you can trust the improvement.
 
 **Spot-check the judge.** Mark three claims from the last round as grounded or not, before you see the judge's verdicts. The agent adds them to your five marks from Module 5. Where you and the judge disagree, the judge has a blind spot the loop cannot see.
 
@@ -79,7 +79,7 @@ This exercise is one of the three Agents 101 magic beats (M3, M6, M8). M5 picks 
 
 **The walk-away matters, but it no longer needs theatre.** The facilitator should still push the student out of the chair once the loop has started.
 
-**Remarks before the loop, no stop (2026-12-02).** The learner answers the mail test on the frozen Module 3 plan in Phase 1, so `./remarks.md` holds their words before round 1 and `eval-loop-2` runs to the end without stopping. Remarks typed mid-run arrived too late: a Claude Code run on Sonnet rewrote the tactic 57 seconds after round 1 and finished in about 4 minutes, while reading round 1 takes about 5. A stop after round 1 fixed the timing; Antti questioned it ("what is this stopping? I think I have not wanted such?"). Round 0 stays the frozen plan: a fresh plan written under the Module 5 rules in the root instructions scored 0 of 18 flagged (one Sonnet run on the 11-28 walk's memory), so a fresh round 0 leaves the first loop nothing to fix. The page's 25-minute walk-away is a plan, not a measure. The run note is the payoff. If the loop completes quickly, that is fine; the teaching moment is the role shift, not the duration.
+**Remarks before the loop, no stop (2026-12-02).** The learner answers the mail test on the frozen Module 3 plan in Phase 1, so `./remarks.md` holds their words before round 1 and `eval-loop-2` runs to the end without stopping. Remarks typed mid-run arrived too late: a Claude Code run on Sonnet rewrote the tactic 57 seconds after round 1 and finished in about 4 minutes, while reading round 1 takes about 5. No stop after round 1: Antti does not want one ("what is this stopping? I think I have not wanted such?"). Round 0 stays the frozen plan: a fresh plan written under the Module 5 rules in the root instructions scored 0 of 18 flagged (one Sonnet run on the 11-28 walk's memory), so a fresh round 0 leaves the first loop nothing to fix. The page's 25-minute walk-away is a plan, not a measure. The run note is the payoff. If the loop completes quickly, that is fine; the teaching moment is the role shift, not the duration.
 
 **Mechanism legibility is non-negotiable.** Every round writes a project plan and a judgment, and `module-6/eval-notes.md` names how `./generation-tactic.md` changed. A student who asks *"but did it really learn, or did the judge just get easier?"* must be able to read the tactic changes round by round. The prompt tells the agent never to edit `judges/groundedness-judge.md`; the student prompt carries no SHA check (maintainer 2026-11-27: not needed). The tmux runner still compares the judge's SHA before and after.
 

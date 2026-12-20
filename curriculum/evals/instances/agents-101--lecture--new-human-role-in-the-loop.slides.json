@@ -1,255 +1,262 @@
 {
- "class": "slides",
- "file": "curriculum/lectures/new-human-role-in-the-loop.md",
- "training": "agents-101",
- "verdict": "PASS",
- "body_sha": "e53c5d3ab46c15b463ffa8c09cf79f359ed11114a58499c3fbd5f19b49572ed4",
- "shape_hash": "bdf48097411514e1",
- "chunk_map": [
-  {
-   "index": 0,
-   "heading": "The New Human Role in the Loop (title + lede)",
-   "lines": "1-5"
-  },
-  {
-   "index": 1,
-   "heading": "Which check would let it send the mail without you?",
-   "lines": "7-17"
-  },
-  {
-   "index": 2,
-   "heading": "Variety in, selection out, memory keeps",
-   "lines": "19-23"
-  },
-  {
-   "index": 3,
-   "heading": "The human moves one level up",
-   "lines": "25-31"
-  },
-  {
-   "index": 4,
-   "heading": "Make the goal-nudger",
-   "lines": "33-37"
-  },
-  {
-   "index": 5,
-   "heading": "I drifted too",
-   "lines": "39-43"
-  },
-  {
-   "index": 6,
-   "heading": "The better it gets, the less you watch",
-   "lines": "45-47"
-  },
-  {
-   "index": 7,
-   "heading": "When did you last read one yourself?",
-   "lines": "49-53"
-  },
-  {
-   "index": 8,
-   "heading": "The full picture, and what it is made of",
-   "lines": "55-61"
-  }
- ],
- "rules_evaluated": [
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 1,
-   "rule_lead": "Referent resolution under a sequential deck read.",
-   "verdict": "PASS",
-   "evidence": "chunk 3 \"The human moves one level up\": line 31: \"automatic when the groundedness judge passes and the goal-nudger scores high\" comes closest: goal-nudger is named on the next slide (l.33), a forward pointer. Stays inside: the term is arc-earned in exercises/eval-loop.md and evals-as-steering.md (grep confirmed), same for line 21 \"three stances and four detectors\", \"tactic file\", \"floor and ceiling\". Harm (reader cannot resolve a term) absent. Also l.51 \"one of these\" resolves via l.53 \"one piece of the work the loop produced\".",
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 2,
-   "rule_lead": "Cross-file and positional callbacks.",
-   "verdict": "PASS",
-   "evidence": "line 13-17 \"(Module 1)\"..\"(Module 5)\" are module-name pointers, spine vocabulary; no \"the opening lecture\"-style positional callback. grep 'opening|earlier lecture|last lecture' on body: none.",
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 3,
-   "rule_lead": "Every backward reference points at a beat that exists.",
-   "verdict": "PASS",
-   "evidence": "line 21 \"the three stances and four detectors\", line 23 \"the tactic file\", line 33 goal-nudger prompt: all resolve to existing beats (three-minds-one-synthesis.md, grounded.md/hallucination-bakeoff.md, eval-loop.md, evals-as-steering.md; checked by grep). Line 41 \"a module of this course\" is the author's own story, not a student beat.",
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 4,
-   "rule_lead": "Live-demo beats survive a text read.",
-   "verdict": "N/A",
-   "evidence": null,
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": "no guess/reveal demo beat, no live-demo setup on any slide",
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 5,
-   "rule_lead": "No orphan slides.",
-   "verdict": "PASS",
-   "evidence": "chunk 5 l.39-43 \"I drifted too\" is the shortest content slide and carries a self-standing claim (\"A check loop caught what the helpers missed. I caught what the loop missed.\"); every other chunk has 2+ lines of claim.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 6,
-   "rule_lead": "Header self-carries at projection distance.",
-   "verdict": "PASS",
-   "evidence": "chunk 5 \"I drifted too\": l.41 \"the rules sat in its context the whole time... leaks... across three helper agents\" is the closest to contradicting its header, since the drifting shown is the agent's and helpers'; the header's title set is maintainer-sanctioned (l.76 blend note) and \"I caught what the loop missed\" ties the human in. Harm (reader misled about slide topic) marginal; see notes.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 7,
-   "rule_lead": "LLM-cadence caps.",
-   "verdict": "PASS",
-   "evidence": "l.3 \"Files are the handles. Connectors bring material in. Agents read and write. Judges hold a line. Loops make the next session sharper.\" is the closest: five short declaratives, each concrete (what it does), no shared anaphoric opener, no Not-X-Not-Y, no number+retraction, no self-grading superlative. grep '—' and banned_words CLEAN in body view.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 8,
-   "rule_lead": "Internal dialect never lands on a slide.",
-   "verdict": "PASS",
-   "evidence": "banned_words CLEAN (body view greps); grep -Ei 'beat|mood|compendium|surface|firing|forcing' on body → no hits. \"goal-nudger\", \"tactic file\", \"yardstick\" are course-earned terms, not repo dialect.",
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 9,
-   "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
-   "verdict": "PASS",
-   "evidence": "grep -c '\\*\\*' on body lines 1-62 → 0 bold spans; budget of ≤1 per slide met.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 10,
-   "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
-   "verdict": "PASS",
-   "evidence": "lecture is included in the agents-101 evaluations module (trainings/agents-101/evaluations.md:35 \"Closing: The new human role in the loop\") so it renders under .phase--lecture; all 8 chunks are `##` headings, slide_count 8 per body view; no phase-less prose section.",
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 11,
-   "rule_lead": "Numbering — position is computed, content ordinals are linted.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-numbering.js --file curriculum/lectures/new-human-role-in-the-loop.md → \"OK — 1 files, Phase/Step numbering consistent.\"",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 12,
-   "rule_lead": "Page geometry dies at the cut; reading order survives.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-deixis.js --file curriculum/lectures/new-human-role-in-the-loop.md → \"OK — 1 files, no page-geometry pointers across the slide cut.\" Closest in prose: l.35 \"Ask the agent to build it with you:\" followed by the prompt marker in the same chunk.",
-   "blocking": true,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 13,
-   "rule_lead": "In-deck links work now; whether they EARN their place is open.",
-   "verdict": "N/A",
-   "evidence": null,
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": "no in-body links (has_urls false; check-slide-deixis --links reports none)",
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 14,
-   "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
-   "verdict": "PASS",
-   "evidence": "node scripts/check-slide-size.js --file curriculum/lectures/new-human-role-in-the-loop.md → \"slides: 8 limits: 210 words / 6 bullets, oversized: 0\"; largest bullet list is chunk 1, 5 bullets (l.13-17).",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 15,
-   "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
-   "verdict": "PASS",
-   "evidence": "lecture headings: \"The human moves one level up\" (l.25, the law slide) is a claim as required; \"Make the goal-nudger\" (l.33) is an imperative task label inside a walk, \"The full picture, and what it is made of\" (l.55) an orientation/catalogue header, both exempt per the rule's NOT-violations list. Closest: l.7 \"Which check would let it send the mail without you?\" is a question, not a claim, but it opens a prompt-the-reader beat rather than a law slide.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 16,
-   "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
-   "verdict": "PASS",
-   "evidence": "closest: l.43 \"That is why the loop still has a person in it.\" restates l.25-31's doctrine, but it ties the l.41 evidence to it and is the slide's only claim; l.61 closing line adds \"conditions for giving the system more autonomy\" (new content vs l.5 / l.29); l.23 supplies memory (tactic file) that l.21 never mapped. Classes (a)(b)(c) not present.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 17,
-   "rule_lead": "A retitled slide re-earns its bullets against the new header.",
-   "verdict": "PASS",
-   "evidence": "l.9-17 chunk 1: header changed to \"Which check would let it send the mail without you?\" (diff 4d9c4af2..HEAD) and the body was rewritten in the same edit, with l.11 \"What would have to be true before you let the agent hit send?\" added as the bridge; bullets 1-4 answer conditions rather than strictly checks, but they were re-earned, not inherited. Other renamed chunks (3, 5-8) were rewritten whole.",
-   "blocking": false,
-   "chunks_flagged": [],
-   "na_reason": null,
-   "fix_hint": null
-  }
- ],
- "suggestions": [
-  {
-   "rule": "check_slides.md §1",
-   "line": 51,
-   "now": "when did you last read one of these start to finish, without the agent summarising it first?",
-   "proposed": "when did you last read one of the loop's outputs start to finish, without the agent summarising it first?"
-  }
- ],
- "blocking_findings_count": 0,
- "nonblocking_findings_count": 0,
- "notes": "Class brief built (17 rules, prefill parked 0: shape changed). Pin 4d9c4af2, diff-region; the body was rewritten whole since the pin. Accept-notes read: 2026-11-13 point-of-view pass, 2026-09-24 figure, 2026-09-23 story blend (slide set and titles maintainer-sanctioned), 2026-08-20 section 6 carve-out. Rule 6 observation not filed: header 'I drifted too' has no antecedent for 'too' in this file and the drift shown is the agent's/helpers' (l.41); titles come from blend.md so left to maintainer. Maintainer block has two stale/odd items outside my class: line 80 Placement says 'when M7/M8 are not held' while title reads as the 7-module public deck, and blank double-lines; write class owns. Figure marker and prompt marker not expanded: has_prompt_blocks/has_figures true but no line cited sits inside them."
+  "class": "slides",
+  "file": "curriculum/lectures/new-human-role-in-the-loop.md",
+  "training": "agents-101",
+  "verdict": "PASS",
+  "body_sha": "7772e544429b16a2ee546eae330ebc51f4ac7a510982f1104b452312e0eb475e",
+  "shape_hash": "809e2c8686d9ecd5",
+  "chunk_map": [
+    {
+      "index": 0,
+      "heading": "The New Human Role in the Loop",
+      "lines": "1-5"
+    },
+    {
+      "index": 1,
+      "heading": "Good enough for your team, not just for you",
+      "lines": "7-18"
+    },
+    {
+      "index": 2,
+      "heading": "Make a goal-nudger",
+      "lines": "20-24"
+    },
+    {
+      "index": 3,
+      "heading": "Put a second judge in the same loop",
+      "lines": "26-34"
+    },
+    {
+      "index": 4,
+      "heading": "Make many, pick the best, keep what won",
+      "lines": "36-40"
+    },
+    {
+      "index": 5,
+      "heading": "The human moves one level up",
+      "lines": "42-48"
+    },
+    {
+      "index": 6,
+      "heading": "I drifted too",
+      "lines": "50-54"
+    },
+    {
+      "index": 7,
+      "heading": "The better it gets, the less you watch",
+      "lines": "56-58"
+    },
+    {
+      "index": 8,
+      "heading": "When did you last read one yourself?",
+      "lines": "60-64"
+    },
+    {
+      "index": 9,
+      "heading": "The full picture, and what it is made of",
+      "lines": "66-72"
+    }
+  ],
+  "rules_evaluated": [
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 1,
+      "rule_lead": "Referent resolution under a sequential deck read.",
+      "verdict": "PASS",
+      "evidence": "chunk 3 \"Put a second judge in the same loop\" line 32: \"run the same loop on your project plan again, with the goal-nudger as a second judge\" - closest to violating; 'the loop' is arc-earned spine vocabulary (M6 eval-loop, line 3 'Loops make the next session better') and 'goal-nudger'/'second judge' are named in chunks 1-2 (lines 17-18, 22).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 2,
+      "rule_lead": "Cross-file and positional callbacks.",
+      "verdict": "PASS",
+      "evidence": "grep for positional/cross-file callbacks ('opening lecture', 'earlier file') in body lines 1-72: 0; closest line 40 'the three stances in Module 3' names source by module and claim.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 3,
+      "rule_lead": "Every backward reference points at a beat that exists.",
+      "verdict": "PASS",
+      "evidence": "line 32 'run the same loop ... again' resolves to the M6 eval-loop beat: evaluations.md includes when-the-score-stops-moving.md and this lecture; prompt eval-loop-6 requires the groundedness judge and generation-tactic from eval-loop-2.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 4,
+      "rule_lead": "Live-demo beats survive a text read.",
+      "verdict": "PASS",
+      "evidence": "no guess-before-reveal beat; closest line 9-11 'Is the project plan good enough ... What would have to be true first?' is a verbed question, no outcome narrated above it.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 5,
+      "rule_lead": "No orphan slides.",
+      "verdict": "PASS",
+      "evidence": "every chunk carries a claim; closest chunk 3 (lines 26-34) is carried by line 28 bold take-home + line 32 instruction + figure.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 6,
+      "rule_lead": "Header self-carries at projection distance.",
+      "verdict": "PASS",
+      "evidence": "chunk 4 line 36 header 'Make many, pick the best, keep what won' matches lines 38-40; chunk 3 header 'Put a second judge in the same loop' matches line 32.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 7,
+      "rule_lead": "LLM-cadence caps.",
+      "verdict": "PASS",
+      "evidence": "no 'Not X. Not Y. Z.'; closest line 58 'Every clean week ... Every clean week also' is a pair, not a triple; no superlatives, numbers with retractions, or empty verb triplets.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 8,
+      "rule_lead": "Internal dialect never lands on a slide.",
+      "verdict": "PASS",
+      "evidence": "grep for surface/firing/compendium/forcing function/beat/mood in body lines 1-72: 0 (goal-nudger is taught on slide at line 22).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 9,
+      "rule_lead": "Emphasis budget \u2014 bold is for handles, and go very lightly.",
+      "verdict": "REVISE",
+      "evidence": "chunk 3 \"Put a second judge in the same loop\": line 28: \"**Take-home: put any judge in a loop that improves the thing it scores.**\" - whole 13-word lead sentence bolded; harm (bold stops marking a handle and dilutes emphasis) is present, no \u00a734/menu/LO exception applies.",
+      "na_reason": null,
+      "fix_hint": "Bold only 'Take-home:' and leave the sentence plain.",
+      "blocking": false,
+      "chunks_flagged": [
+        3
+      ]
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 10,
+      "rule_lead": "Presence precedes content \u2014 verify against the composed deck, not long-read.",
+      "verdict": "PASS",
+      "evidence": "all 9 ## chunks are top-level lecture sections included via evaluations.md; closest new chunk 3 has a figure + prompt marker, both expand (expand-md.js output shows the SVG and prompt body).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 11,
+      "rule_lead": "Numbering \u2014 position is computed, content ordinals are linted.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-numbering.js --file curriculum/lectures/new-human-role-in-the-loop.md -> exit 0 'OK - Phase/Step numbering consistent'.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 12,
+      "rule_lead": "Page geometry dies at the cut; reading order survives.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-deixis.js --file curriculum/lectures/new-human-role-in-the-loop.md -> exit 0 'no page-geometry pointers'; closest line 32 'again' is temporal, not geometric.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 13,
+      "rule_lead": "In-deck links work now; whether they EARN their place is open.",
+      "verdict": "PASS",
+      "evidence": "no in-body links in lines 1-72 (grep '](' -> 0); rule states no editorial gate.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 14,
+      "rule_lead": "Slide size \u2014 210 words / 6 bullets, and the cap is machine-checked.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-size.js --file curriculum/lectures/new-human-role-in-the-loop.md -> exit 0, 9 slides, oversized: 0.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 15,
+      "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
+      "verdict": "PASS",
+      "evidence": "line 36 '## Make many, pick the best, keep what won' and lines 20/26 imperative headings: closest to the claim requirement; they are an instruction walk and a maxim-shaped law slide, not orientation labels, and the 'not every header owes a claim' carve-out covers walk labels; line 42 '## The human moves one level up' is a claim.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 16,
+      "rule_lead": "A bullet earns its slot or dies \u2014 three classes that read as rigour and carry nothing.",
+      "verdict": "PASS",
+      "evidence": "line 38 'In a loop that improves, something makes several candidates, something else picks, and what wins is kept.' sits closest to doctrine restatement of its header; it is the first statement of the mechanism, line 40 then carries the concrete mapping.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 17,
+      "rule_lead": "A retitled slide re-earns its bullets against the new header.",
+      "verdict": "PASS",
+      "evidence": "diff 78d17fc9..HEAD: chunk 4 header changed 'Variety in, selection out, memory keeps' -> 'Make many, pick the best, keep what won' and its body was rewritten with it (lines 38-40); chunk 2 'Make the goal-nudger' -> 'Make a goal-nudger' body rewritten (line 22); no inherited old-header bullets remain.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    }
+  ],
+  "suggestions": [
+    {
+      "rule": "check_slides.md \u00a79",
+      "line": 28,
+      "now": "**Take-home: put any judge in a loop that improves the thing it scores.**",
+      "proposed": "**Take-home:** put any judge in a loop that improves the thing it scores."
+    }
+  ],
+  "blocking_findings_count": 0,
+  "nonblocking_findings_count": 1,
+  "notes": "Pin slides@78d17fc9, diff-region read plus whole file. Read-only. Cross-class: eval-loop-6 prompt line 'Never edit ./goal-nudger-eval.md' not judged here."
 }

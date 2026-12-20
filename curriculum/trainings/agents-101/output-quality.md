@@ -139,5 +139,7 @@ You can spot ungrounded output with a judge. Next, the judge goes into a loop, a
 | Artefact | Stable identifier | Produced by | Consumed by |
 |---|---|---|---|
 | Module 5 benchmark artifacts | `module-5/evidence-roster.md`, `module-5/project-plan.md`, `module-5/claim-pool.md`, `module-5/detectors/`, `module-5/adjudicated-claims.md`, `module-5/scoreboard.md` | M5 hallucination benchmark | M5 Debrief; M6 eval-loop setup; M7 sharing diagnosis |
+| Module 5 baseline score | `module-5/baseline-score.md` (adjudicated counts, judge count, `## Doubted line`) | M5 baseline scoring (`hallucination-bakeoff-9`) | M6 round 0 reads the judged and flagged counts beside today's (`eval-loop-1`) |
+| Learner marks | `module-5/my-marks.md` (one `- module-5 #N` line per mark) | M5 marking turn | M5 scorer comparison; M6 spot-check appends its three marks (`eval-loop-spot-check`) |
 | Groundedness judge | `judges/groundedness-judge.md` | M5 benchmark winner packaging | M6 eval loop as fixed yardstick; M7-M8 quality infrastructure |
 | Root groundedness rules | `./CLAUDE.md` groundedness checks | M5 Debrief | M6-M8 fresh sessions before trusted outputs or actions |

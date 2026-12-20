@@ -3,29 +3,21 @@
   "file": "curriculum/lectures/new-human-role-in-the-loop.md",
   "training": "agents-101",
   "verdict": "PASS",
-  "body_sha": "e53c5d3ab46c15b463ffa8c09cf79f359ed11114a58499c3fbd5f19b49572ed4",
+  "body_sha": "7772e544429b16a2ee546eae330ebc51f4ac7a510982f1104b452312e0eb475e",
   "suggestions": [],
   "blocking_findings_count": 0,
   "nonblocking_findings_count": 0,
-  "notes": "Pin 725101ec (count-mismatch), own diff run: lecture body condensed; prompt registry new-human-role-in-the-loop-1 unchanged, prompt_sha 23a0e033 matches cached trace, entry reused. Single med risk (question-dump) is below the 2-med REVISE bar; in-prompt cap (at most three per round, no hidden list, two-round stop) bounds it. Accept-notes respected: 2026-11-13 point-of-view pass, 2026-09-24 figure, 2026-08-20 section 6 student-run carve-out, 2026-09-23 story blend. default-acceptance (recommend inferred answer) low-risk: student must also pick/adapt and gets a final correction round.",
-  "trace_status": "cached",
-  "prompts_evaluated": 1,
+  "notes": "Staleness diff-region; own diff run (origin/main..HEAD): lecture now carries prompts new-human-role-in-the-loop-1 (project plan, remarks.md anchor) and eval-loop-6 (take-home second loop). Both prompt_shas changed, trace regenerated (2 prompts). Prompt 1: single med question-dump, capped in-prompt (three at a time, wait, two rounds) -> below 2-med bar. Prompt 2: low risks only, carve-outs integrate-verb-personal-scope (./generation-tactic.md is a student artifact; callout says both loops sharpen it) and evidence-backed-debrief (scores from separate judge subagents, per-round files). Non-catalog observation, not filed: goal-nudger pressure can tempt a generator/main session to swap the plan's decision rather than its wording (one of 4 test rounds did); the prompt's 'Never trade a flagged claim for a higher score' guards groundedness not the decision, and the handback to the learner is the lesson per the maintainer-side discussion; no catalog pattern covers it. ./remarks.md is produced upstream by eval-loop-1 (requires/produces chain checked).",
+  "trace_status": "partial_regen",
+  "prompts_evaluated": 2,
   "prompts_findings": [
-    {
-      "prompt_index": 1,
-      "prompt_lead": "Help me create a steering eval for internal mail I might let an agent draft or s",
-      "verdict": "PASS",
-      "load_bearing": true,
-      "blocking": false,
-      "risks_fired": [
-        {
-          "pattern_id": "question-dump",
-          "confidence": "med",
-          "blocking": false,
-          "evidence": "Ask me at most three questions at a time, wait for my answers, and do not show a longer hidden list.",
-          "fix_hint": "Cap is already structural; could say 'one question at a time' if three-at-a-time batches prove heavy."
-        }
-      ]
-    }
+    {"prompt_index":1,"prompt_lead":"Help me create a goal-nudger for my project plan. A goal-nudger is an eval that doe","verdict":"PASS","load_bearing":true,"blocking":false,
+     "risks_fired":[
+      {"pattern_id":"question-dump","confidence":"med","blocking":false,"evidence":"Ask me at most three questions at a time and wait for my answers.","fix_hint":"Cap already structural; 'one question at a time' only if batches prove heavy."},
+      {"pattern_id":"default-acceptance","confidence":"low","blocking":false,"carve_out":"offered-default-is-inferred-and-final-correction-gate","evidence":"recommend the answer you infer from my context so I can accept or correct it","fix_hint":"Final-correction gate bounds it."}]},
+    {"prompt_index":2,"prompt_lead":"Run the same loop on my project plan again, with my goal-nudger as a second judge.","verdict":"PASS","load_bearing":true,"blocking":false,
+     "risks_fired":[
+      {"pattern_id":"file-preservation-gap","confidence":"low","blocking":false,"carve_out":"integrate-verb-personal-scope","evidence":"rewrites ./generation-tactic.md in place before the next round","fix_hint":"Personal-scope integrate verb; callout covers it."},
+      {"pattern_id":"self-report-inflation","confidence":"low","blocking":false,"carve_out":"evidence-backed-debrief","evidence":"write notes.md ... the goal-nudger score and the flagged claims for each round","fix_hint":"Scores sourced from judge subagents' files."}]}
   ]
 }

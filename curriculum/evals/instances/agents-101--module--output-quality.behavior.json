@@ -3,24 +3,24 @@
  "file": "curriculum/trainings/agents-101/output-quality.md",
  "training": "agents-101",
  "verdict": "PASS",
- "body_sha": "3b9c10ff58227b0b27285772e429d4ddb32bbb446169b5f4f51a873feb3fd3ea",
+ "body_sha": "6c08fead1a5925708e85f306656699c006572264d5703e44ffe8d617d41480a3",
  "suggestions": [
   {
    "rule": "file-preservation-gap",
    "line": 34,
-   "now": "quote one earlier rule the judge now covers and cut it, or say none exists",
-   "proposed": "quote one earlier rule in the Groundedness checks section that the judge now covers and cut it, or say none exists"
+   "now": "If the judge now covers an earlier rule, quote that rule and cut it.",
+   "proposed": "If the judge now covers an earlier rule under \"Groundedness checks\", quote that rule and cut it. Leave every other section as it is."
   }
  ],
  "blocking_findings_count": 0,
  "nonblocking_findings_count": 0,
- "notes": "Pin 78d17fc9, count-mismatch. Diff: Mollick pre-read link formatted, maintainer Quality/judges rows and red-thread note moved; no prompt-body change (registry a101-m5-debrief-groundedness-rules last touched 2026-11-14, before the cached trace), so the trace is reused. Accept-notes: red thread 2026-11-13, Key Concepts minimal 2026-09-24, story blend 2026-09-23; none covers a behavior pattern. Debrief prose says cuts \"any earlier rule\", prompt says \"one\": minor, not a behavior risk.",
- "trace_status": "cached",
+ "notes": "Diff-region run, whole prompt re-judged: the registry prompt a101-m5-debrief-groundedness-rules was rewritten (project plan wording, no 'preserve every other section verbatim', no 'No plan or preamble'), so the cached trace (old prompt_sha b20a13a2) was regenerated. Only file-preservation-gap fires at med; with no second med or high risk the prompt passes. preamble-before-action dropped: prompt opens on an action verb. Accept-notes (red thread 2026-11-13, Key Concepts minimal 2026-09-24, story blend 2026-09-23) touch no behavior pattern. Debrief prose says the agent 'cuts any earlier rule the judge now covers'; the prompt matches.",
+ "trace_status": "full_regen",
  "prompts_evaluated": 1,
  "prompts_findings": [
   {
    "prompt_index": 1,
-   "prompt_lead": "Start by reading the files. No plan or preamble.\n\nReview this session and update",
+   "prompt_lead": "Read `./CLAUDE.md` if it exists, then scan `module-5/evidence-roster.md`, `module-5/claim-p",
    "verdict": "PASS",
    "load_bearing": true,
    "risks_fired": [
@@ -28,23 +28,23 @@
      "pattern_id": "file-preservation-gap",
      "confidence": "med",
      "blocking": false,
-     "evidence": "\"quote one earlier rule the judge now covers and cut it, or say none exists\" sits beside \"preserve every other section verbatim\"; an earlier rule may live outside the Groundedness checks section",
-     "fix_hint": "Scope the cut: \"quote one earlier rule in the Groundedness checks section that the judge now covers and cut it\"."
+     "evidence": "\"If the judge now covers an earlier rule, quote that rule and cut it.\" Harm: a cut outside the Groundedness checks section goes unreviewed, because the prompt asks to be shown only the rules now in the file. Present at med; the quote-before-cut requirement and the 'up to four rules under Groundedness checks' bound keep it below blocking.",
+     "fix_hint": "Scope the cut to the Groundedness checks section."
     },
     {
      "pattern_id": "self-report-inflation",
      "confidence": "low",
-     "carve_out": "self-report-inflation evidence-backed Debrief carve-out",
+     "carve_out": "evidence-backed Debrief carve-out",
      "blocking": false,
-     "evidence": "\"which claim shape you are LEAST confident you caught correctly\" - prompt names scoreboard, adjudicated-claims and detector files and demands exact-text read-back",
+     "evidence": "\"the kind of claim you are least sure the judge catches\" with scoreboard row or claim required behind each rule",
      "fix_hint": "none owed"
     },
     {
      "pattern_id": "self-audit-charity",
      "confidence": "low",
-     "carve_out": "self-report-inflation and self-audit-charity evidence-backed Debrief carve-out",
+     "carve_out": "evidence-backed Debrief carve-out",
      "blocking": false,
-     "evidence": "Same line; student-in-loop push-back section follows (\"Correct the agent where a rule is vague\")",
+     "evidence": "same line; 'Push back on the summary' section follows",
      "fix_hint": "none owed"
     }
    ]

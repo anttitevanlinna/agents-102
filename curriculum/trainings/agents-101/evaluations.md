@@ -34,7 +34,7 @@ The judge checks every draft, and the agent turns each flag into a rule for the 
 
 ## Debrief
 
-Five minutes. The agent reviews every round, rewrites `./generation-tactic.md` once more and adds one line to your <span class="rt-claude-skills">`CLAUDE.md`</span><span class="rt-agent-skills">`AGENTS.md`</span>: every project plan you ask for in this folder follows the rules in that file and is scored by the judge. The judge file stays as it is.
+Five minutes. The agent reviews every round, rewrites `./generation-tactic.md` once more and adds one line to your <span class="rt-claude-skills">`CLAUDE.md`</span><span class="rt-agent-skills">`AGENTS.md`</span>: every project plan you ask for in this folder follows the rules in `./generation-tactic.md` and is scored by the judge. The judge file stays as it is.
 
 {{prompt:a101-m6-debrief-tactic-sharpen}}
 
@@ -97,6 +97,7 @@ Your system now improves its own output. Next, it starts working for someone bes
 | Artefact | Stable identifier | Produced by | Consumed by |
 |---|---|---|---|
 | Fixed groundedness judge | `judges/groundedness-judge.md` | M5 benchmark winner | M6 eval loop; M6 Debrief integrity check; M7-M8 quality infrastructure |
+| Mail-test answer | `./remarks.md` (the learner's answer, word for word) | M6 mail test on the frozen plan (`eval-loop-1`) | M6 loop tactic rewrites (`eval-loop-2`); goal-nudger (`new-human-role-in-the-loop-1`) |
 | Generation tactic | `./generation-tactic.md` | M6 eval-loop setup, the second loop (`eval-loop-6`) and Debrief rewrite | M6 repeated rounds; post-training always-on eval work |
 | Module 6 eval trail | `module-6/runs/`, `module-6/eval-notes.md` | M6 eval-loop run | M6 Debrief; M7 sharing diagnosis; post-training loop tuning |
 | Person trigger | `module-6/trigger.md` | M6 Bring to Module 7 homework | Solo M7 pick-one-person; solo M7 Prework |

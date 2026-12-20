@@ -3,12 +3,12 @@
   "file": "curriculum/trainings/agents-101/building-agent-systems.md",
   "training": "agents-101",
   "verdict": "PASS",
-  "body_sha": "bc048bc41b991eb2e2ca935ba7c6b11056620f830cb939d519e42cc8a97c5d86",
+  "body_sha": "fc1d4706f1678b26a4f73f412b134e1e2b1fcede5947d62f40ac93c55fb834f9",
   "shape_hash": "f4b90124f13ddcb9",
   "chunk_map": [
     {
       "index": 0,
-      "heading": "Building Agent Systems (H1)",
+      "heading": "Building Agent Systems",
       "lines": "1-2"
     },
     {
@@ -83,8 +83,7 @@
       "rule_index": 1,
       "rule_lead": "Referent resolution under a sequential deck read.",
       "verdict": "PASS",
-      "evidence": "Closest: chunk 9 \"The model will change under this\" L61: header 'this' resolves to the memory/folder named in the next two lines of the same chunk (L63 'Your memory will not', L65 'Your folder'); L74 'It reads your challenge memory' binds to the bolded lead 'A daily agent' in-chunk; L29 'that challenge' binds to L27 'What challenge' in-chunk; L51 'the agent's summary' continues the Debrief slide's subject.",
-      "na_reason": null,
+      "evidence": "chunk 9 \"The model will change under this\": L61: \"The model will be replaced. Your memory stays.\" closest: header 'this' = the system built in this module, resolved by L65 'Your folder holds your challenge, your sources and your rules'; chunk 12 L84 'Save the run' is a session-close instruction, not a binding referent.",
       "fix_hint": null,
       "blocking": true,
       "chunks_flagged": []
@@ -94,8 +93,7 @@
       "rule_index": 2,
       "rule_lead": "Cross-file and positional callbacks.",
       "verdict": "PASS",
-      "evidence": "Closest: L19 'Module 1's scrollback stays behind' and L21 'empty from prework' name the module and document, not a position; L80 pre-read link names its target in link text. No 'the opening lecture' style pointers (grep above/below/top returned 0).",
-      "na_reason": null,
+      "evidence": "chunk 4 \"Start here\": L19: \"The new session does not see Module 1's conversation.\" names the module by title, no positional pointer; L21 'in the Debrief' names the section.",
       "fix_hint": null,
       "blocking": true,
       "chunks_flagged": []
@@ -105,8 +103,139 @@
       "rule_index": 3,
       "rule_lead": "Every backward reference points at a beat that exists.",
       "verdict": "PASS",
-      "evidence": "Closest: L21 'empty from prework' resolves to lectures/module-2-prework.md (L8, ls confirms file); L37 'the agent has your challenge in scrollback' follows exercises/name-your-challenge.md (ls confirms); L33/L35/L39/L41 include targets lectures/first-scheduled-agent.md, exercises/build-your-challenge-memory.md, lectures/compounding.md exist (ls). No 'the X you did/caught' phrasing.",
-      "na_reason": null,
+      "evidence": "chunk 4 L21: \"empty from prework\" -> L6-8 ## Prework exists; chunk 5 L37: \"The agent still has your challenge in the conversation\" -> exercise name-your-challenge.md included at L35 and resolves at curriculum/exercises/ (ls: module-3-prework.md, personal-agent-homework.md, compounding.md, first-scheduled-agent.md all present).",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 5,
+      "rule_lead": "No orphan slides.",
+      "verdict": "PASS",
+      "evidence": "chunk 9 \"The model will change under this\" is shortest (2 short paras, L63-65) and carries a self-contained claim: 'The model will be replaced. Your memory stays.'",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 6,
+      "rule_lead": "Header self-carries at projection distance.",
+      "verdict": "PASS",
+      "evidence": "chunk 8 \"Fix the output, then fix the rule\" L57-59: blockquote says fix the rule when the miss repeats; closest to drifting but content matches header.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 7,
+      "rule_lead": "LLM-cadence caps.",
+      "verdict": "PASS",
+      "evidence": "chunk 5 L27: \"Pick a challenge, not a task.\" single contrast, not a Not-X-Not-Y-Z chain; chunk 9 L63 'The model will be replaced. Your memory stays.' is a pair, no third leg; no superlatives/number retractions/verb triplets found.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 8,
+      "rule_lead": "Internal dialect never lands on a slide.",
+      "verdict": "PASS",
+      "evidence": "grep of body view dialect terms (compendium|forcing function|beat|mood|firing) -> 0 in body; closest: chunk 10 L70 'rules file' is ordinary engineering vocabulary.",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 9,
+      "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
+      "verdict": "REVISE",
+      "evidence": "chunk 11 \"Bring to Module 3\": L74: \"**Bring a daily agent, scheduled, with a week of observation behind it.**\" bolds a whole 13-word lead sentence (the violation shape); it is not a §34 task-size floor/ceiling callout so the Bring-to exception does not reach it. Harm: bold stops marking a handle and the whole slide reads as shouting. Also chunk 6 L45 bolds a 7-word span 'the first CLAUDE.md in this directory' (over the ~5-word cap, minor).",
+      "fix_hint": "Bold only the handle: **Bring a daily agent**, scheduled, with a week of observation behind it.",
+      "blocking": false,
+      "chunks_flagged": [
+        11
+      ]
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 10,
+      "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
+      "verdict": "PASS",
+      "evidence": "All sections are top-level module sections; check-slide-size --file reports 'slides: 13' via the renderer's own chunking, so Pre-reads (L78) and Bring to Module 3 (L72) are counted in the deck. Full both-layout render diff not run (unverified).",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 11,
+      "rule_lead": "Numbering — position is computed, content ordinals are linted.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-numbering.js --file curriculum/trainings/agents-101/building-agent-systems.md -> 'OK — 1 files, Phase/Step numbering consistent.' exit 0",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 12,
+      "rule_lead": "Page geometry dies at the cut; reading order survives.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-deixis.js --file curriculum/trainings/agents-101/building-agent-systems.md -> 'OK — 1 files, no page-geometry pointers across the slide cut.' exit 0",
+      "fix_hint": null,
+      "blocking": true,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 13,
+      "rule_lead": "In-deck links work now; whether they EARN their place is open.",
+      "verdict": "PASS",
+      "evidence": "Review surface only. Link text names its document (L80 'Agent Trigger List, After Module 2', L82 'Before Module 3'); none locates by geometry.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 14,
+      "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-size.js --file curriculum/trainings/agents-101/building-agent-systems.md -> 'slides: 13 ... oversized: 0' exit 0",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 15,
+      "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
+      "verdict": "PASS",
+      "evidence": "chunk 8 L55 'Fix the output, then fix the rule' (imperative) and chunk 9 L61 'The model will change under this' (claim) sit in a module file; closest: chunk 4 'Start here' is an orientation header, exempt.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 16,
+      "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
+      "verdict": "PASS",
+      "evidence": "closest: chunk 8 L59: \"Finding a miss and fixing its cause is continuous improvement, done by hand.\" names the practice the header states, but adds the 'continuous improvement by hand' framing the blockquote does not hold; maintainer L100 documents the slide's job. Not cut.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 17,
+      "rule_lead": "A retitled slide re-earns its bullets against the new header.",
+      "verdict": "PASS",
+      "evidence": "Pin diff 78d17fc9..HEAD changes bodies under unchanged headers (chunk 4 'Start here', chunk 5) and retitles none; chunk 9 header 'The model will change under this' matches both lines under it (L63, L65). origin/main..HEAD diff touches only L121 (maintainer artefact table), outside the body.",
       "fix_hint": null,
       "blocking": true,
       "chunks_flagged": []
@@ -118,169 +247,21 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no guess/predict cue or narrated reveal on any slide; the connector demo is a link (L33) with its script in the maintainer block",
-      "fix_hint": null,
-      "blocking": true,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 5,
-      "rule_lead": "No orphan slides.",
-      "verdict": "PASS",
-      "evidence": "Closest: chunk 9 L63 'The model will change. Your memory will not.' plus L65 'A better model reads your folder better.' is self-carrying; chunk 12 L84 'Save the run, then end this session.' sits under two pre-read pointers with their own claim.",
-      "na_reason": null,
-      "fix_hint": null,
+      "fix_hint": "",
       "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 6,
-      "rule_lead": "Header self-carries at projection distance.",
-      "verdict": "PASS",
-      "evidence": "Closest: chunk 8 'Fix the output, then fix the rule' L55: body L57 delivers the rule half ('sharpen the memory, tighten a rule'); the output half is the preceding chunk's push-back. Maintainer note L99 attests this header/body split. Harm (header contradicted by content) absent: nothing on the slide contradicts it.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 7,
-      "rule_lead": "LLM-cadence caps.",
-      "verdict": "PASS",
-      "evidence": "Closest: L27 'Not a task. You'll build a memory around it.' is one 'Not', not 'Not X. Not Y. Z.'; L45 'what worked, what rubbed, what got repeated' three distinct concrete legs (not an empty-leg triplet); L87 'drafts, ranks, or prepares' each concrete. Self-grading superlatives: none; number+retraction: none; abstraction stacks: none.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 8,
-      "rule_lead": "Internal dialect never lands on a slide.",
-      "verdict": "PASS",
-      "evidence": "grep -nEi 'surface|firing|compendium|forcing function|beat|mood' over body L1-88 -> 0 hits (exit 1). 'rules file', 'scrollback' are engineer-register vocabulary.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": true,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 9,
-      "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
-      "verdict": "PASS",
-      "evidence": "Closest: L45 Debrief bolds a 10-word clause '**and the first root instructions file in this directory.**' (one bold on slide, but over the handle cap; see suggestion). L74 '**A daily agent, scheduled, with a week of observation behind it.**' is a whole lead sentence, but curriculum/module-shape.md L42-43 prescribes 'Bring to Module [N]: Bold the ask', so the template mandates the spend. L12-15 LO verbs are template-mandated. Harm (emphasis dilution) absent: one bold per slide.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 10,
-      "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
-      "verdict": "PASS",
-      "evidence": "Module file: all 13 body slides sit under the top-level section.module; check-slide-size.js --file reports slides: 13, matching the 13 `##` headings (L3-L86). No phase-less prose section outside a module wrapper.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": true,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 11,
-      "rule_lead": "Numbering — position is computed, content ordinals are linted.",
-      "verdict": "PASS",
-      "evidence": "node scripts/check-slide-numbering.js --file curriculum/trainings/agents-101/building-agent-systems.md -> 'OK — 1 files, Phase/Step numbering consistent.' exit 0. No hand-numbered headers.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 12,
-      "rule_lead": "Page geometry dies at the cut; reading order survives.",
-      "verdict": "PASS",
-      "evidence": "node scripts/check-slide-deixis.js --file ... -> 'OK — 1 files, no page-geometry pointers across the slide cut.' exit 0; grep -Ei 'above|below|further down|see below|at the top' body -> 0.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": true,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 13,
-      "rule_lead": "In-deck links work now; whether they EARN their place is open.",
-      "verdict": "PASS",
-      "evidence": "check-slide-deixis.js --file ... --links lists 3 in-body links (L8, L80 x2), each names its document in link text so the sentence works with the link stripped. Review surface, no gate.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 14,
-      "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
-      "verdict": "PASS",
-      "evidence": "node scripts/check-slide-size.js --file curriculum/trainings/agents-101/building-agent-systems.md -> 'slides: 13 ... oversized: 0' exit 0.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 15,
-      "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
-      "verdict": "PASS",
-      "evidence": "Closest: L61 declarative 'The model will change under this' lands as a declaration at the module's generalising moment; module-file headings are labels/orientation (Start here, Debrief, Next), not exercise/lecture headings; L55 'Fix the output, then fix the rule' is an imperative. No label standing in for a required claim.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 16,
-      "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
-      "verdict": "PASS",
-      "evidence": "Closest: L59 'Watching where it bends is continuous improvement, done by hand.' (class c kicker risk) adds the named practice the header and quote do not state; L63 'The model will change. Your memory will not.' echoes its header but adds the second half, attested by maintainer note L99 (blend seed). L87 `## Next` runs four sentences against the 'two plain sentences' closer rule, but it is the carry-in task, not a mechanism aside or coined term; filed as suggestion, not gate (red thread L91 asks align-not-add).",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 17,
-      "rule_lead": "A retitled slide re-earns its bullets against the new header.",
-      "verdict": "PASS",
-      "evidence": "Diff 4d9c4af2..HEAD: '## Sharpen where it bends' became '## Fix the output, then fix the rule' and the body was rewritten in the same change (old 'Every miss turns into a line of context...' removed); L57 now answers the new header. No inherited old-header bullets remain.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
+      "carried_from": "bc048bc41b991eb2e2ca935ba7c6b11056620f830cb939d519e42cc8a97c5d86",
+      "carried_shape": "f4b90124f13ddcb9"
     }
   ],
   "suggestions": [
     {
       "rule": "check_slides.md §9",
-      "line": 45,
-      "now": "Five minutes. A retro, **and the first root instructions file in this directory.** The agent writes the rules every agent here reads: what worked, what rubbed, what got repeated.",
-      "proposed": "Five minutes. A retro, and the **first root instructions file** in this directory. The agent writes the rules every agent here reads: what worked, what rubbed, what got repeated."
-    },
-    {
-      "rule": "check_slides.md §16 (Next closer)",
-      "line": 87,
-      "now": "Before the next module, have the agent build a few more agents you need. Pick by pain: a task you keep doing manually. Meeting prep and calendar triage are fine starters. Keep the first version proposal-only: the agent drafts, ranks, or prepares; you decide what leaves the system.",
-      "proposed": "Before the next module, have the agent build a few more agents you need, picked by pain: a task you keep doing manually. Keep the first version proposal-only: the agent drafts, ranks, or prepares; you decide what leaves the system."
+      "line": 74,
+      "now": "**Bring a daily agent, scheduled, with a week of observation behind it.** It reads your challenge memory.",
+      "proposed": "**Bring a daily agent**, scheduled, with a week of observation behind it. It reads your challenge memory."
     }
   ],
   "blocking_findings_count": 0,
-  "nonblocking_findings_count": 0,
-  "notes": "Accept-notes found in maintainer block: L91 Red thread 2026-11-13, L93 Quality stamp 2026-08-25, L97 Key Concepts minimal 2026-09-24, L99 Story blend M2 Debrief 2026-09-23. Prompt block {{prompt:a101-m2-debrief-claude-md}} expanded and read; prompt fence exempt. Not a slides finding: maintainer artefact table (L120-124) and Meta reference M3-M8, which sits oddly against the maintainer's relayed request for the 7-module public version, not the 8-module one; flag for the orchestrator (other classes own it). Prefill fell through (shape changed), so all 17 rules were judged by me."
+  "nonblocking_findings_count": 1,
+  "notes": "Staleness diff-region: origin/main..HEAD touches only L121 (maintainer artefact table, 'briefing'->'project plan'), outside body; whole body judged anyway. The project-plan rename does not touch any slide. Pre-existing nonblocking rule 9 finding only. Rule 4 parked N/A via prefill. Cross-class note: chunk 12 L84 'Save the run' is slightly vague (writing/story)."
 }

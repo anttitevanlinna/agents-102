@@ -3,24 +3,31 @@
   "file": "curriculum/exercises/hallucination-bakeoff.md",
   "training": "agents-101",
   "verdict": "PASS",
-  "body_sha": "5a0e1e06610664d17f9fd22072569392b2ea6d598c373af300664c0d080ed4ad",
-  "suggestions": [],
+  "body_sha": "336b2119d22b470dd99504f48c8d999559832c6aa4da0cdd8a1f3de51940d81b",
+  "suggestions": [
+    {
+      "rule": "question-dump",
+      "line": 94,
+      "now": "Let me say if I still doubt it, then show me the judge's verdict on it, and the evidence lines",
+      "proposed": "Stop there and wait for me to say if I still doubt it. Only after my answer, show me the judge's verdict on it, and the evidence lines"
+    }
+  ],
   "blocking_findings_count": 0,
   "nonblocking_findings_count": 0,
-  "notes": "Diff cf4fd816..HEAD (diff-region): added two Phase 2 body sentences (heavy-run stop/steer and cover-the-rest). They are body-callout mitigation for heavy-run risk on prompts 3/4, which strengthens the PASS. Prompts 1 and 10 shas differed from cache (registry text moved); regenerated, no risks. Prompts 2-9 reused. Maintainer accept-notes: none dated; TODO about Phase 1 subagent wording in Cowork edition is gated, not a behavior finding.",
-  "trace_status": "partial_regen",
+  "notes": "Diff-region run against pin 42b9610a (briefing->project plan rewrite; prompts 1-frozen, 2-9, marks all consumed from curriculum/prompts). Cached trace was briefing-era (8 prompts); fully regenerated for 10 prompts. Terminology swap and callout additions introduce no new risk. Prompt 9 (line 94): one med question-dump-shaped risk, load-bearing, so PASS not REVISE (needs high, or two med); prompt-callout 'You answer before you see the verdict' is registry UI text, not body pushback. Prompts 3/4 heavy-run risk mitigated by body lines 29-31. Maintainer TODO on Cowork 'subagent' wording in prompt 1 is gated, not a behavior finding.",
+  "trace_status": "full_regen",
   "prompts_evaluated": 10,
   "prompts_findings": [
     {
       "prompt_index": 1,
-      "prompt_lead": "Spawn one subagent to set up the benchmark target.\n\nThe target is the Module 3 b",
+      "prompt_lead": "Spawn one subagent to set up the benchmark target.\n\nThe target is my baseline pr",
       "verdict": "PASS",
       "load_bearing": false,
       "risks_fired": []
     },
     {
       "prompt_index": 2,
-      "prompt_lead": "Open `module-5/briefing.md`. Extract 30 varied claims from the briefing, or ever",
+      "prompt_lead": "Open `module-5/project-plan.md`. Extract 30 varied claims from the project plan,",
       "verdict": "PASS",
       "load_bearing": false,
       "risks_fired": []
@@ -56,7 +63,7 @@
           "pattern_id": "self-audit-charity",
           "confidence": "low",
           "carve_out": "evidence-backed Debrief carve-out",
-          "evidence": "Scorer adjudicates claims in a briefing Claude itself wrote: \"label it GROUNDED, UNGROUNDED, or PARTLY GROUNDED. Quote the evidence line or file\"; plus student marks agreement line",
+          "evidence": "\"label it grounded, ungrounded, or partly grounded. Quote the evidence line or file that supports the label.\" Plus student marks agreement line.",
           "fix_hint": "none owed; carve-out applied"
         }
       ]
@@ -80,22 +87,21 @@
       "prompt_lead": "Take the winning detector (or the ensemble) from module-5/scoreboard.md. Rewrite",
       "verdict": "PASS",
       "load_bearing": true,
-      "risks_fired": [
-        {
-          "pattern_id": "self-audit-charity",
-          "confidence": "low",
-          "carve_out": "evidence-backed Debrief carve-out",
-          "evidence": "\"add a one-line Known limit: the failure mode this judge doesn't catch, based on what lost the benchmark\" - Claude grades its own judge, but anchored to benchmark evidence",
-          "fix_hint": "none owed; carve-out applied"
-        }
-      ]
+      "risks_fired": []
     },
     {
       "prompt_index": 10,
-      "prompt_lead": "Run `judges/groundedness-judge.md` on `module-5/briefing.md` with the files in `",
+      "prompt_lead": "Run `judges/groundedness-judge.md` on `module-5/project-plan.md` with the files ",
       "verdict": "PASS",
       "load_bearing": true,
-      "risks_fired": []
+      "risks_fired": [
+        {
+          "pattern_id": "question-dump",
+          "confidence": "med",
+          "evidence": "\"Let me say if I still doubt it, then show me the judge's verdict on it\" (no explicit stop-and-wait; the Phase 5 body has no pushback callout)",
+          "fix_hint": "add an explicit wait after showing the doubted line"
+        }
+      ]
     }
   ]
 }

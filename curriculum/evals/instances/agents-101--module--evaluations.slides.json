@@ -3,7 +3,7 @@
   "file": "curriculum/trainings/agents-101/evaluations.md",
   "training": "agents-101",
   "verdict": "PASS",
-  "body_sha": "1ab775a9ad834ef68c05cb4f690d93bec5af8d928de62bda003cf706cf9b0ac6",
+  "body_sha": "56f1cbc3a2011313e3d09d941f3ab1a070e99c6b6d76111c23277298e22310d6",
   "shape_hash": "5b7999df1fcc1fec",
   "chunk_map": [
     {
@@ -29,37 +29,37 @@
     {
       "index": 4,
       "heading": "Start here",
-      "lines": "15-22"
+      "lines": "15-20"
     },
     {
       "index": 5,
       "heading": "Run the loop without you in it",
-      "lines": "23-36"
+      "lines": "21-34"
     },
     {
       "index": 6,
       "heading": "Debrief",
-      "lines": "37-42"
+      "lines": "35-40"
     },
     {
       "index": 7,
       "heading": "Push back on the summary",
-      "lines": "43-50"
+      "lines": "41-46"
     },
     {
       "index": 8,
       "heading": "Key Concepts",
-      "lines": "51-56"
+      "lines": "47-52"
     },
     {
       "index": 9,
       "heading": "Bring to Module 7",
-      "lines": "57-64"
+      "lines": "53-60"
     },
     {
       "index": 10,
       "heading": "Next",
-      "lines": "65-67"
+      "lines": "61-63"
     }
   ],
   "rules_evaluated": [
@@ -68,10 +68,10 @@
       "rule_index": 1,
       "rule_lead": "Referent resolution under a sequential deck read.",
       "verdict": "PASS",
-      "evidence": "Harm: reader cannot resolve a referent on a projected slide; absent. Closest: chunk 5 \"Run the loop without you in it\" L25 \"The same judge keeps catching what slipped past\" and L29 \"The same pattern applies to actions\" (pattern = the judge-in-loop of L25 plus the inlined lecture directly above, check-before-action stated in the same sentence run); chunk 8 L53 \"Groundedness protects the floor\" is arc-earned spine vocabulary (M5 groundedness judge, L76 accept-note: laws earned in the lectures inlined before Key Concepts). Pronouns bind inside chunk.",
+      "evidence": "Harm: a projected slide whose referent never resolves; absent. Closest (changed line): chunk 6 \"Debrief\" L37 \"every project plan you ask for in this folder follows the rules in that file\" — \"project plan\" is an indefinite generic noun, not a back-pointer, and \"that file\" binds to `./generation-tactic.md` in the same sentence. Also chunk 4 L19 \"The question, to you:\" and chunk 5 L27 \"The same check works for actions\" (check = the judge of L23, same chunk).",
       "na_reason": null,
       "fix_hint": null,
-      "blocking": true,
+      "blocking": false,
       "chunks_flagged": []
     },
     {
@@ -79,10 +79,10 @@
       "rule_index": 2,
       "rule_lead": "Cross-file and positional callbacks.",
       "verdict": "PASS",
-      "evidence": "Closest: L8 \"the judge you saved at the close of Module 5\" and L63 \"Module 7 starts fresh\" name the source by module, not by deck position; no \"the opening lecture\" style callback. grep body for positional callbacks: none.",
+      "evidence": "Closest: chunk 2 \"Prework\" L8 \"Start with the judge you saved at the close of Module 5.\" — names the module and the artefact, a navigational pointer to a document the student holds (carve-out), not a positional \"the opening lecture\" callback.",
       "na_reason": null,
       "fix_hint": null,
-      "blocking": true,
+      "blocking": false,
       "chunks_flagged": []
     },
     {
@@ -90,19 +90,8 @@
       "rule_index": 3,
       "rule_lead": "Every backward reference points at a beat that exists.",
       "verdict": "PASS",
-      "evidence": "Closest: L8 \"the judge you saved at the close of Module 5\" and L39 \"the round-by-round trail\": maintainer L88/L102-104 artefact contracts and L117 hard M5 dependency show both beats exist (judges/groundedness-judge.md, module-6/runs/); L49 \"the first always-on eval\" is forward, not backward.",
+      "evidence": "Closest: L8 \"the judge you saved at the close of Module 5\" — output-quality.md L142 contract table: `judges/groundedness-judge.md` produced by \"M5 benchmark winner packaging\", so the beat exists. L37 \"every project plan you ask for\" — plan is the Module 3 output carried through M5/M6 (output-quality.md L24 \"your Module 3 project plan\"; exercises/eval-loop.md L9).",
       "na_reason": null,
-      "fix_hint": null,
-      "blocking": true,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 4,
-      "rule_lead": "Live-demo beats survive a text read.",
-      "verdict": "N/A",
-      "evidence": null,
-      "na_reason": "no guess-before-reveal demo beat; muted-read check on L39 \"Five minutes.\" and L49 \"The artifact: ...\" finds duration and label lead-ins, not scene setups or terminal-pointing cues",
       "fix_hint": null,
       "blocking": false,
       "chunks_flagged": []
@@ -112,7 +101,7 @@
       "rule_index": 5,
       "rule_lead": "No orphan slides.",
       "verdict": "PASS",
-      "evidence": "Smallest slide L65-66 chunk 10 \"Next\": two self-carrying sentences \"Your system now improves its own output. Next, it starts working for someone besides you.\"; chunk 2 Prework L8 carries link plus instruction. No wait-state-only chunk.",
+      "evidence": "Closest: chunk 10 \"Next\" L62 two sentences, each a self-carrying claim; chunk 3 \"What You'll Learn\" L12-13 two template bullets. Every chunk carries a claim.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -123,7 +112,7 @@
       "rule_index": 6,
       "rule_lead": "Header self-carries at projection distance.",
       "verdict": "PASS",
-      "evidence": "Closest: chunk 5 header \"Run the loop without you in it\" vs body L25 \"the system absorbs the catches without your edits\" plus the loop lecture/exercise includes: header true. Chunk 7 \"Push back on the summary\" L45-47 is exactly that.",
+      "evidence": "Closest: chunk 6 \"Debrief\" L35-37 — header names the beat and the body (agent reviews rounds, rewrites tactic, adds the project-plan line) is a Debrief; chunk 5 \"Run the loop without you in it\" L23 \"the agent turns each flag into a rule for the next draft\" matches the header. No contradiction.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -134,7 +123,7 @@
       "rule_index": 7,
       "rule_lead": "LLM-cadence caps.",
       "verdict": "PASS",
-      "evidence": "Closest: L39 \"reads the round-by-round trail, sharpens the generator's tactic file in place and points your root instructions at it\" is one sentence of three concrete verbs, not a triplet tic; no Not-X-Not-Y, no anaphora triple, no superlative, no number+retraction, no abstraction stack (grep of body: none).",
+      "evidence": "Grep of numbered body for \"Not X. Not Y.\" / triples / superlatives / number+retraction / abstraction stacks: none. Closest: chunk 6 L37 \"reviews every round, rewrites `./generation-tactic.md` once more and adds one line\" — three concrete verbs, each answers \"what does this mean\" (reads trail, edits file, edits instructions); not an empty-leg triplet. L45 two quoted pushbacks, not anaphora.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -145,18 +134,18 @@
       "rule_index": 8,
       "rule_lead": "Internal dialect never lands on a slide.",
       "verdict": "PASS",
-      "evidence": "grep body_numbered \\b(surface|firing|compendium|forcing function|beat|mood|Connections)\\b -> 0 hits (view: hits [] ). tactic file, root instructions, yardstick are student-room vocabulary.",
+      "evidence": "derive-body-view greps (em_dash, banned_words, ritual_ceremony, leverage_verb, the_student, author_we, session_biography, dated_line) all CLEAN, 0 body hits; a separate grep for \\b(surface|firing|compendium|forcing function|beat|mood|Connections)\\b over body L1-63 gives 0. \"project plan\", \"tactic file\", \"yardstick\" are room vocabulary.",
       "na_reason": null,
       "fix_hint": null,
-      "blocking": true,
+      "blocking": false,
       "chunks_flagged": []
     },
     {
       "compendium": "check_slides.md",
       "rule_index": 9,
-      "rule_lead": "Emphasis budget \u2014 bold is for handles, and go very lightly.",
+      "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
       "verdict": "PASS",
-      "evidence": "L59 \"**Your first five agent calls at work, written down**\" bolds a 9-word noun phrase naming the artefact on a Bring-to-Module-N slide, the only bold on the slide (budget <=1 met); not a whole sentence. What You'll Learn L12-13 bolds are template-mandated verbs (exempt per rule). Suggestion filed for the handle cap.",
+      "evidence": "Closest: chunk 9 \"Bring to Module 7\" L55 bolds a 13-word lead sentence \"**Tell the agent five moments at work when you would bring it in.**\" — the whole-sentence shape the rule names, not a task-size callout; but the only bold on the slide, and every sibling Bring-to (prework L74, security L58) bolds its lead sentence the same way, so per the rule's sibling test the house practice is the answer. Filed as suggestion, not gate. What You'll Learn L12-13 bolded verbs are template-mandated (N/A per rule). L19 \"**The question, to you:**\" is a label handle. Not in this cycle's diff.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -165,9 +154,9 @@
     {
       "compendium": "check_slides.md",
       "rule_index": 10,
-      "rule_lead": "Presence precedes content \u2014 verify against the composed deck, not long-read.",
+      "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
       "verdict": "PASS",
-      "evidence": "Module file: every `##` section sits under the module wrapper, which reaches the composed deck; includes are standalone-paragraph links (L27,31,33,35). Render of both layouts not run here (mechanical claim unverified); no renderer or tier-marker change in the diff.",
+      "evidence": "Module file: every `##` sits under the module wrapper; includes at L25, L29, L31, L33 are standalone-paragraph links. No renderer or tier-marker change in the diff (git diff origin/main..HEAD touches L37 and maintainer lines only). Render of both layouts not run here: mechanical claim unverified.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -176,9 +165,9 @@
     {
       "compendium": "check_slides.md",
       "rule_index": 11,
-      "rule_lead": "Numbering \u2014 position is computed, content ordinals are linted.",
+      "rule_lead": "Numbering — position is computed, content ordinals are linted.",
       "verdict": "PASS",
-      "evidence": "node scripts/check-slide-numbering.js --file curriculum/trainings/agents-101/evaluations.md -> \"OK \u2014 1 files, Phase/Step numbering consistent.\"; grep (Phase|Step) \\d in body -> 0.",
+      "evidence": "node scripts/check-slide-numbering.js --file curriculum/trainings/agents-101/evaluations.md -> \"OK — 1 files, Phase/Step numbering consistent.\" exit 0.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -189,7 +178,7 @@
       "rule_index": 12,
       "rule_lead": "Page geometry dies at the cut; reading order survives.",
       "verdict": "PASS",
-      "evidence": "grep body_numbered (below|above|further down|see below|top of) -> 0 hits; node scripts/check-slide-deixis.js --file ... --report -> no matches printed.",
+      "evidence": "node scripts/check-slide-deixis.js --file curriculum/trainings/agents-101/evaluations.md -> \"OK — 1 files, no page-geometry pointers across the slide cut.\" exit 0.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -200,7 +189,7 @@
       "rule_index": 13,
       "rule_lead": "In-deck links work now; whether they EARN their place is open.",
       "verdict": "PASS",
-      "evidence": "Review surface, no gate. Link text names the document: L8/L19 \"Ethan Mollick, The Bitter Lesson versus The Garbage Can\", L59 \"Agent Trigger List\", L61 \"Cookbook for Agent System Design\" / \"What is an Agent\"; none located by geometry.",
+      "evidence": "Review surface, no gate. Link text names the document: L8/L19 \"The Bitter Lesson versus The Garbage Can\", L55 \"Agent Trigger List\", L57 \"Cookbook for Agent System Design\" / \"What is an Agent\"; none located by geometry.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
@@ -209,13 +198,36 @@
     {
       "compendium": "check_slides.md",
       "rule_index": 14,
-      "rule_lead": "Slide size \u2014 210 words / 6 bullets, and the cap is machine-checked.",
+      "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
       "verdict": "PASS",
-      "evidence": "node scripts/check-slide-size.js --file curriculum/trainings/agents-101/evaluations.md --report -> 10 slides, oversized: 0; largest \"Push back on the summary\" 82 words / 0 bullets (limit 210 / 6).",
+      "evidence": "node scripts/check-slide-size.js --file curriculum/trainings/agents-101/evaluations.md -> \"slides: 10 limits: 210 words / 6 bullets oversized: 0\" exit 0.",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false,
       "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 16,
+      "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
+      "verdict": "PASS",
+      "evidence": "Closest: chunk 8 \"Key Concepts\" L48 \"The loop improves the work round after round with nobody editing.\" restates L4 Big Idea (16a), but maintainer Red thread (2026-11-13) attests \"Say it in different ways without adding more content\" and Key Concepts-minimal note (2026-09-24) attests the glance list. Accept-notes cover; the changed L37 adds no bullet.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 4,
+      "rule_lead": "Live-demo beats survive a text read.",
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "no guess-before-reveal demo beat; muted-read check on L39 \"Five minutes.\" and L49 \"The artifact: ...\" finds duration and label lead-ins, not scene setups or terminal-pointing cues",
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "1ab775a9ad834ef68c05cb4f690d93bec5af8d928de62bda003cf706cf9b0ac6",
+      "carried_shape": "5b7999df1fcc1fec"
     },
     {
       "compendium": "check_slides.md",
@@ -224,20 +236,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "module file: `##` headings are canonical sections or imperatives (L23 \"Run the loop without you in it\", L43 \"Push back on the summary\"); no exercise/lecture law slide here",
-      "fix_hint": null,
+      "fix_hint": "",
       "blocking": false,
-      "chunks_flagged": []
-    },
-    {
-      "compendium": "check_slides.md",
-      "rule_index": 16,
-      "rule_lead": "A bullet earns its slot or dies \u2014 three classes that read as rigour and carry nothing.",
-      "verdict": "PASS",
-      "evidence": "Closest: L25 \"The same judge keeps catching what slipped past, and the system absorbs the catches without your edits.\" and L52 \"The loop improves the output round after round with nobody editing\" restate L4 (doctrine restatement, 16a), but maintainer L70 Red thread (2026-11-13) attests deliberate: \"align on common theme. Say it in different ways without adding more content.\" Accept-note covers; no edit.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false,
-      "chunks_flagged": []
+      "carried_from": "1ab775a9ad834ef68c05cb4f690d93bec5af8d928de62bda003cf706cf9b0ac6",
+      "carried_shape": "5b7999df1fcc1fec"
     },
     {
       "compendium": "check_slides.md",
@@ -246,20 +248,21 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no `##` line changed in the 4d9c4af2..HEAD diff (grep '^[-+]#' -> none); only bodies under unchanged headers were aligned",
-      "fix_hint": null,
+      "fix_hint": "",
       "blocking": false,
-      "chunks_flagged": []
+      "carried_from": "1ab775a9ad834ef68c05cb4f690d93bec5af8d928de62bda003cf706cf9b0ac6",
+      "carried_shape": "5b7999df1fcc1fec"
     }
   ],
   "suggestions": [
     {
-      "rule": "check_slides.md \u00a79",
-      "line": 59,
-      "now": "**Your first five agent calls at work, written down**, using [Agent Trigger List]",
-      "proposed": "Write down **your first five agent calls at work**, using [Agent Trigger List]"
+      "rule": "check_slides.md §9",
+      "line": 55,
+      "now": "**Tell the agent five moments at work when you would bring it in.**",
+      "proposed": "Tell the agent **five moments** at work when you would bring it in."
     }
   ],
   "blocking_findings_count": 0,
   "nonblocking_findings_count": 0,
-  "notes": "Accept-notes found: L70 Red thread 2026-11-13; L72 Quality stamp; L76 Key Concepts minimal 2026-09-24; L78 Story blend M6 2026-09-23; L114/L115 source stamps. Prompt body (a101-m6-debrief-tactic-sharpen, fenced) exempt. Task wake mentioned 7-module public version; this file is the agents-101 M6 module, judged as given. Rendered-deck presence (rule 10) not render-verified."
+  "notes": "Cycle diff (origin/main..HEAD) changes one body line: L37 Debrief 'briefing' -> 'project plan' (matches prompt a101-m6-debrief-tactic-sharpen and exercises/eval-loop.md); every other hunk is in the maintainer block. Whole file read anyway. Rendered-deck presence (rule 10) not render-verified. Rules 4, 15, 17 parked by prefill sidecar."
 }

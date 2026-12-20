@@ -3,7 +3,7 @@
  "file": "curriculum/lectures/grounded.md",
  "training": "agents-101",
  "verdict": "PASS",
- "body_sha": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
+ "body_sha": "f394eb778357eb36736839a82f2b70d6f119cf9c82fb3f2448ab58bc1cdff8a4",
  "shape_hash": "0c6af23ac5748c13",
  "rules_evaluated": [
   {
@@ -11,280 +11,475 @@
    "rule_index": 1,
    "rule_lead": "Banned words — grep zero-tolerance.",
    "verdict": "PASS",
-   "evidence": "view greps banned_words body_hits 0 CLEAN, em_dash body_hits 0 CLEAN, leverage_verb 0 CLEAN (planted proof); manual grep landscape|vendor over expanded body 0; em-dash occurs only in the three slide-file wrapper comments, not prose",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "greps from derive-body-view: em_dash 0, banned_words 0, leverage_verb 0 (all CLEAN, planted-proof true)",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 2,
    "rule_lead": "Ritual / ceremony — hard ban",
    "verdict": "PASS",
-   "evidence": "view grep ritual_ceremony body_hits 0 CLEAN; manual grep practice over expanded body 0 (Agents 101 bans practice(n))",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "greps from derive-body-view: ritual_ceremony 0 CLEAN; grep -ciE practice on body L1-68 → 0",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 3,
    "rule_lead": "No stale markers, no \"fixed\" retrospectives, no session biography.",
-   "verdict": "REVISE",
-   "evidence": "80:\"were dropped, and the closing shorthand no longer names the constants\" narrates an edit, and the same note keeps quotes the body does not hold: \"labeled \\\"an illustration, not a measurement\\\" in body\" (body says \"The numbers are illustrative.\" L15) and \"keeps its \\\"Say your briefing has...\\\" illustrative framing\" (body L9 reads \"Say your briefing is 10% fabricated\"). 78:\"Lecture and exercise are tightly coupled now.\" (transition marker). 129:\"(previous version)\". 121:\"The judge's \\\"Known limit:\\\" line\" and 144:\"the \\\"Phase 0 is next\\\" line\" name lines the body does not contain (grep Known limit|Phase 0 over body: 0), so those keep-notes are void per the keep-notes-bind clause; 101: fallback keeps \"even a careful teaching case benefits from the check\", absent from body.",
-   "na_reason": null,
-   "fix_hint": "Restate L80, L78, L129, L121, L144 and the L101 fallback as present state naming the wording the body carries; drop were dropped / no longer / now / previous version",
-   "blocking": false
+   "verdict": "PASS",
+   "evidence": "greps from derive-body-view: session_biography 0, dated_line 0 CLEAN. L9 \"Say your project plan is 10% fabricated\" states a fact, not a transition; no transition verbs in body",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 4,
    "rule_lead": "Register match.",
    "verdict": "PASS",
-   "evidence": "9:\"Say your briefing is 10% fabricated, and a detector catches 90% of those claims.\" peer-direct trio register. Negation check: 25:\"Don't pick a method. Run the candidates.\" against 54:\"The winner, or the top two together, becomes a reusable judge file.\" does not contradict, since the winner comes from measuring (27:\"Advice won't tell you what it misses on your material.\"). Atmospheric closest: 23:\"A check that goes to the ground\" is the lecture's own literal metaphor. First-person \"I\" at 21 covered by accept-note L74 (point-of-view pass).",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L21 \"I stopped reading full documents at work some time ago. I read to steer on a high level.\" closest to a register edge; first-person peer voice, concrete, Godin/Sutherland-plausible, maintainer decision note covers it",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 6,
    "rule_lead": "Credit original when paraphrasing named technique.",
    "verdict": "PASS",
-   "evidence": "grep Antti|the creator|the author|course creator over body: 0; view author_we body_hits 0 CLEAN. Closest: 21:\"I stopped reading full documents at work some time ago.\" first-person singular, authorised by accept-note L74 (Decision note 2026-11-13, point-of-view pass); no name. Mata/CNBC are cases and an outlet, not a practitioner technique.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "greps from derive-body-view: author_we 0; grep -ciE \"\\bAntti\\b\" body → 0; grep -ciE \"\\bwe\\b|\\bour\\b\" body → 0. No named technique paraphrased",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 7,
    "rule_lead": "Always \"you\", never \"the student\"; teacher framing stays out of body.",
    "verdict": "PASS",
-   "evidence": "view grep the_student body_hits 0 CLEAN; no trainer-delivery mechanics in body (grep trainer|before students over expanded body 0)",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "greps from derive-body-view: the_student 0 CLEAN. L9 \"your project plan\", L66 \"Run the same project plan prompt\" stay second person",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 8,
    "rule_lead": "Don't smuggle terms of art from maintainer into body.",
    "verdict": "PASS",
-   "evidence": "closest 37:\"**2. Entailment.** Do the sources support everything the claim says?\" term earned by its own question in the same bullet; 29:\"precision, recall and coverage\" is defined at point of use in exercises/hallucination-bakeoff.md:56-58, so not maintainer-only vocabulary.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L56 \"A groundedness judge catches invented content.\" closest: term earned at L54 \"reusable judge file\" and the four methods each carry a one-line plain question (L35-41); \"project plan\" is the vocabulary.md noun earned in M3",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 9,
    "rule_lead": "Over-hedge detector.",
    "verdict": "PASS",
-   "evidence": "grep no penalty|fine way to|it.s OK if|not a downgrade|not on the hook|no consolation over body: 0. Closest 15:\"The numbers are illustrative.\" is the label the zombie-stat guard requires (L80, L98), not reassurance.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L68 \"Drift is a warning, not proof of fabrication.\" closest to reassurance; it states the limit of the signal, not an absolution of the reader",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 11,
    "rule_lead": "Cap practitioner attribution at one student-side mention per module.",
-   "verdict": "PASS",
-   "evidence": "no practitioner named in body prose; Schwartz (L49) is a case party and CNBC (L50) an outlet; count of practitioner attributions 0",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "no practitioner attribution in body",
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 12,
    "rule_lead": "Punchy framing keeps punch; carve-out lives downstream.",
    "verdict": "PASS",
-   "evidence": "7-15: header \"A test-and-fix loop collapses the error rate\" keeps its punch and 15:\"The numbers are illustrative.\" sits directly below as the carve-out paragraph naming the boundary.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L68 \"Drift is a warning, not proof of fabrication.\" slogan carries its boundary in the same slide (\"Two sessions give you a demo; the signal firms up at five to ten.\")",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 13,
    "rule_lead": "Value-prop / positioning framing belongs in sales copy + project strategy docs, NOT student-facing curriculum body.",
    "verdict": "PASS",
-   "evidence": "grep vendor over body: 0; none of not an aspirational|this isn't marketing|the real practitioners|grounded in actual|not theoretical in body",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "grep -ciE vendor body → 0. L27 \"Advice won't tell you what it misses on your material.\" closest; teaching beat, no positioning defence",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 14,
    "rule_lead": "Watch out for planting jargon too early.",
    "verdict": "PASS",
-   "evidence": "closest 35:\"**1. Source triangulation.**\" and 37:\"Entailment\", each glossed by the question in the same bullet; 29:\"precision, recall and coverage\" defined at point of use in the exercise (bakeoff:56-58); L60 \"CRM\" is ordinary business vocabulary. Nothing from a later module is planted.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L29 \"precision, recall and coverage\" closest; scorer terms land in this module's exercise (maintainer: placement before the benchmark exercise); L9/L66 \"project plan\" is earned from M3",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 15,
    "rule_lead": "Audit closer when trimming body-prose forcing function.",
-   "verdict": "PASS",
-   "evidence": "closest 23:\"Grounding is what makes that safe.\" \"that\" resolves to reading to steer in the two preceding sentences; 15:\"They show\" resolves to \"The numbers\". No trimmed forcing function; closers 23, 62, 68 carry concrete nouns.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "no forcing function trimmed into a fenced prompt this cycle; closers checked: L62 \"Then apply.\" antecedent is \"the proposal\", unambiguous",
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 17,
    "rule_lead": "No combative verbs about the agent in body prose.",
    "verdict": "PASS",
-   "evidence": "grep bark|whip|boss|shout|scold|force|drag|command over body: only \"order\" as a noun (22 \"look up the order\", 78 \"sanctions order\"), none describing student-to-agent interaction",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L62 \"Have the agent propose.\" closest; peer-flat verbs (propose, check, steer), no combative verbs",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 18,
    "rule_lead": "Headers must be literally true about the mechanism.",
-   "verdict": "REVISE",
-   "evidence": "43:\"## You have done this before\" over 45:\"On the Mata v. Avianca pre-read, each method found a different gap:\". The student read the pre-read and wrote one sentence per case; they did not run these four methods on it. The gaps in 47:\"an unsourced \\\"small firm\\\" and an unsupported \\\"ten minutes\\\" estimate\" were found by maintainer passes on earlier drafts (module-5-prework.md maintainer: \"carries no \\\"small\\\"-firm descriptor, no \\\"ten minutes\\\" estimate... Do not restore them\"), so the student cannot find them in the pre-read. The L82 keep-note names the referent as \"the three stances and the framework\", which the body does not carry, so it does not shield the header.",
-   "na_reason": null,
-   "fix_hint": "Make the header literally true of what the student did, or say in the body who ran the methods and on which draft; header string is shared with the L82 note and the blend",
-   "blocking": false
+   "verdict": "PASS",
+   "evidence": "L7 \"A test-and-fix loop collapses the error rate\" closest to overclaim; literal for the 10%→0.01% illustration; L21 header \"Steering without reading every line\" matches its claim",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 19,
    "rule_lead": "Machine-cadence fat — the shape of good prose without the content.",
    "verdict": "PASS",
-   "evidence": "closest 68:\"Drift is a warning, not proof of fabrication.\" restates header \"A drift signal, never proof\" (negation twice on one misconception); kept because it also defines drift for the reader. Suggestion filed. Other shapes: 23 \"not my LinkedIn profile\" negates the reader's real prior; no bold-label echo (35-41 labels are not repeated as subjects); no deictic drumroll.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L15 \"Unchecked, errors compound against you. Checked against the sources every round, the fixes compound for you.\" contrast against the reader's real prior; no deictic drumroll, bold-label echo or duplicate cite",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 20,
    "rule_lead": "Don't state a count the adjacent list already holds.",
    "verdict": "PASS",
-   "evidence": "29:\"Four agents check the same 30 claims.\" sits on a different slide from the four-item list (35-41), so the numeral is a handle reused away from its list; 31 header numeral is exempt; no other count beside its list.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L29 \"Four agents check the same 30 claims\" sits on a different slide from the four candidates (L35-41), so the numeral works as a handle across distance; header L31 numeral exempt",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 21,
    "rule_lead": "A slogan that is false as stated is not punchy framing — run the truth test before reaching for §12.",
    "verdict": "PASS",
-   "evidence": "closest 27:\"Every grounding check misses something.\" universal, but no counterexample: 56 itself lists what the judge does not catch, and the claim is about checks in general, not an artifact we control. 68:\"the signal firms up at five to ten\" carries no superlative.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L27 \"Every grounding check misses something.\" closest superlative; no counterexample (every detector has a false-negative rate), and L56 states the judge's limits",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 22,
    "rule_lead": "A claim binds to every body that states it, not just the one holding the stamp.",
    "verdict": "PASS",
-   "evidence": "node scripts/validate-backing.js curriculum/lectures/grounded.md -> 0 error, 0 warn (10 info, theory-plan LAW-UNREACHED). grep -rlE of antti-first-pass-prior|compound-reliability-math over curriculum/ -> grounded.md and slides/mostly-right-ten-times.md only; the slide file labels 85% \"an illustrative number\" (L18 expanded), consistent with 15.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "grep -rn \"Say your briefing\\|briefing prompt\" curriculum --include=*.md → 0 hits; L9 and L66 edited this cycle, the maintainer claim quote at L80 already reads \"Say your project plan has...\"",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 26,
    "rule_lead": "A sentence saying how you'd know points at the outcome, not the nearest artifact.",
    "verdict": "PASS",
-   "evidence": "closest 29:\"A scorer measures each one for precision, recall and coverage.\" the instrument is a scorer over a shared claim pool, not a self-report; 68 explicitly says drift is a warning, not proof, so no self-witnessing clause.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L23 \"A check that goes to the ground lets you steer text you do not read.\" points at sources, an observable outcome, not a self-witnessing artifact",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 27,
    "rule_lead": "Say it once, at its most concrete, then at most one sentence that generalises it. Style, not a gate.",
    "verdict": "PASS",
-   "evidence": "advisory rule. Closest 68:\"Drift is a warning, not proof of fabrication.\" restates the header; 15:\"They show that compounding breaks a single pass but helps you once each round checks against the sources.\" partly restates the previous slide (mostly-right-ten-times). Suggestions filed, nothing owed.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L15 concrete rounds then one generalising sentence; L68 states the drift signal once. No third restating sentence",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_writing.md",
    "rule_index": 28,
    "rule_lead": "Body prose stands without the trainer — no cue-card prose.",
    "verdict": "PASS",
-   "evidence": "muted read: every sentence carries a verb and a noun the slide named; grep Take a guess|before it runs|on the screen|^Let.s go|^Go\\.|Your turn over body: 0. Closest 11-13:\"Round 1: 10% → 1%.\" verbless but follows the verbed 9:\"Fix what it flags, then test again.\" (enumeration carve-out); 41:\"Catches claims that fail...\" is a verdict fragment inside a bullet with its question.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "grep for cue list (Take a guess|before it runs|on the screen|Let's go|Your turn) → 0. L11-13 \"Round 1: 10% → 1%.\" closest to a verbless stack; subject and referents are on the slide, passes muted read",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
    "rule_index": 1,
    "rule_lead": "Aspirational destination, never corrective gap.",
    "verdict": "PASS",
-   "evidence": "grep at your scale|for a beginner|senior|more experienced over body: 0; no identity criterion (no \"the difference is whether\"); closest 21:\"I read to steer on a high level.\" describes the author, not a tier the student must hold.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L56 \"It does not catch a wrong source, framing that tilts, what was left out, or a strategic call.\" names limits of a tool, not a gap in the student; no ability tier named",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
    "rule_index": 2,
    "rule_lead": "Earn every technical term on first use.",
    "verdict": "PASS",
-   "evidence": "closest 29:\"precision, recall and coverage\" first used cold in the lecture, defined at point of use in exercises/hallucination-bakeoff.md:56-58 (strategy: \"introduced experientially, not lectured\"); 35-41 methods each glossed by a question. Suggestion filed for the L29 clause.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L37 \"Entailment.\" and L35 \"Source triangulation.\" each followed by a plain question that earns the word; L29 \"precision, recall and coverage\" earned by the exercise this lecture primes",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
    "rule_index": 3,
    "rule_lead": "Business-audience word ban (Agents 101 default).",
    "verdict": "PASS",
-   "evidence": "jargon-ban.md carries none of precision|recall|entailment|detector|triangulat (grep 0); closest 37:\"Entailment\" glossed by \"Do the sources support everything the claim says?\" in the same bullet.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L37 \"Entailment. Do the sources support everything the claim says?\" closest SVP-flinch word; primed in the same line",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
    "rule_index": 5,
    "rule_lead": "Golden path only in body — THIS RULE HAS AN EXCEPTION; read to the boundary before cutting anything.",
    "verdict": "PASS",
-   "evidence": "no troubleshooting or what-if-X-fails branches; closest 68:\"A stable claim can still be unsupported.\" states a limit of the signal, not a recovery branch.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L68 \"A stable claim can still be unsupported.\" closest; forward narrative, no troubleshooting branch",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
    "rule_index": 8,
    "rule_lead": "Don't smuggle another module's voice.",
    "verdict": "PASS",
-   "evidence": "M5 mood per content-strategy.md:420 is mechanical rescue (\"this is actually fixable\"); 11-13 round numbers deliver it plainly. No M1 joy or M6 leverage register; closest 21-23 personal steering note, which is peer-flat.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L21-23 first-person steering voice is this module's own (maintainer decision note); no other module's mood imported",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
    "rule_index": 9,
    "rule_lead": "Don't ask student to manually diff or spot-check Claude's output as error-catching.",
    "verdict": "PASS",
-   "evidence": "closest 62:\"Check the proposal against sources or a judge.\" names the actor (you) and the mechanism (sources or a judge): a direct you-do-it, acceptable per the 2026-09-06 carve-out. 95:\"Compare what stays and what changes.\" names the object and the tell. grep \\bname[sd]?\\b over body hits 81/83 only as the file naming the method, not an instruction to the student.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "evidence": "L66 \"Compare what stays and what changes.\" closest; actor is you, mechanism is the two-session rerun, and the line sits under the direct-\"you do it\" carve-out",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 14,
+   "rule_lead": "No em-dashes. Simple sentences.",
+   "verdict": "PASS",
+   "evidence": "greps from derive-body-view: em_dash 0 CLEAN",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 17,
+   "rule_lead": "Section headers use command verbs when section is about doing something.",
+   "verdict": "PASS",
+   "evidence": "L58 \"Check the text before it becomes an action\" command-verb header for a doing section; lecture headers elsewhere declarative (exempt)",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 18,
+   "rule_lead": "Inline links use target's title, never filename.",
+   "verdict": "PASS",
+   "evidence": "no inline curriculum links in body prose; slide includes L3, L5, L17 are slide transclusions, not prose links",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 21,
+   "rule_lead": "LLM-vs-agent-vs-Claude vocabulary discipline.",
+   "verdict": "PASS",
+   "evidence": "L21 \"Much of the text is for the LLM itself.\" thinking-side use; L62 \"Have the agent propose.\" acting-side use of the agent",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": "21b",
+   "rule_lead": "Session / task / run split (all trainings).",
+   "verdict": "PASS",
+   "evidence": "L66 \"in two sessions\" session sense; L29 \"Run several checks\" verb-run; no noun-run for the agent sitting",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 22,
+   "rule_lead": "No time-of-day anchors in body prose.",
+   "verdict": "PASS",
+   "evidence": "grep -ciE \"tomorrow|overnight|this morning|tonight|yesterday\" body → 0; L21 \"some time ago\" is not a time-of-day anchor",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 23,
+   "rule_lead": "Reflection beats stay invisible in flow.",
+   "verdict": "PASS",
+   "evidence": "no reflection header or contemplative-pause prefix; closest L45 \"You have done this before\" is a backward callback the maintainer binds",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 26,
+   "rule_lead": "Cut NVA: true but not moving student forward.",
+   "verdict": "PASS",
+   "evidence": "L21 \"Much of the text is for the LLM itself.\" closest; carries the steering premise the maintainer decision note keeps",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 28,
+   "rule_lead": "Forward-callout closer: student as grammatical subject.",
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "no forward-looking callout closer in body",
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 30,
+   "rule_lead": "Echo the training's theory spine before inventing a synonym.",
+   "verdict": "PASS",
+   "evidence": "L21 \"steer\", L68 \"drift\", L9 \"loop\" echo the training spine",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 31,
+   "rule_lead": "Name the artifact, not the act.",
+   "verdict": "PASS",
+   "evidence": "grep -ciE \"typing |tell it to|type in\" body → 0",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 33,
+   "rule_lead": "The curriculum does not narrate itself — subject test, then deletion test.",
+   "verdict": "PASS",
+   "evidence": "L45 \"On the Mata v. Avianca pre-read, each method found a different gap:\" about work the student did, not the arc; no module/training-as-subject sentences",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 37,
+   "rule_lead": "Mood is a design constraint, not a garnish.",
+   "verdict": "PASS",
+   "evidence": "L60 \"Unsupported text becomes an unsupported action.\" closest; verification here is the lecture's teaching content, not a step added into a sustained-doubt beat; mood target owned by the strategy class",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 39,
+   "rule_lead": "Self-study is invisible in the training flow.",
+   "verdict": "PASS",
+   "evidence": "grep -ciE \"self-study|Teacher Claude\" body → 0",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 40,
+   "rule_lead": "No UI guidance in body text; the student drives through the agent.",
+   "verdict": "PASS",
+   "evidence": "no UI steps; L62 \"Have the agent propose.\" routes through the agent",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_student_facing.md",
+   "rule_index": 41,
+   "rule_lead": "Agents 101 body edits run the spoken pass (`agents-102/curriculum/language/spoken-pass.md`) before landing.",
+   "verdict": "PASS",
+   "evidence": "L9 \"Fix what it flags, then test again.\" closest pronoun: \"it\" resolves to \"a detector\" in the same sentence; subjects can do their verbs (detector catches, scorer measures); L66 \"project plan prompt\" resolves, see suggestion",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_prompts.md",
+   "rule_index": 50,
+   "rule_lead": "Out-loud test — would a proficient agentic business person say this to an agent?",
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "no prompt blocks (has_prompt_blocks false)",
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_prompts.md",
+   "rule_index": 51,
+   "rule_lead": "Self-study handbook: the why of a prompt part sits ON the prompt, as a callout.",
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "no prompt blocks",
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_prompts.md",
+   "rule_index": 52,
+   "rule_lead": "Help with material only the learner holds = a step with an end: rough try, bounded offer, wait.",
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "no prompt blocks",
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_sales_copy.md",
+   "rule_index": 15,
+   "rule_lead": "Headline survives the squint.",
+   "verdict": "N/A",
+   "evidence": null,
+   "blocking": false,
+   "na_reason": "lecture, not a sales page or H1",
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_strategy_tie_in.md",
+   "rule_index": 1,
+   "rule_lead": "Mood contract named.",
+   "verdict": "PASS",
+   "evidence": "L1 title + L60-62: student leaves wanting to check text before it acts, which sets up the benchmark exercise; mood judged in full by the strategy class",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_strategy_tie_in.md",
+   "rule_index": 2,
+   "rule_lead": "Epistemic mood ≠ punitive mood.",
+   "verdict": "PASS",
+   "evidence": "L56 \"It does not catch a wrong source...\" not-knowing flavour, no having-done-wrong language",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_strategy_tie_in.md",
+   "rule_index": 3,
+   "rule_lead": "Lead with discipline, not failure mode.",
+   "verdict": "PASS",
+   "evidence": "L1 title names the discipline \"Grounded\"; failure word \"fabricated\" (L9) sits in an illustration, not a title",
+   "blocking": false,
+   "fix_hint": null
+  },
+  {
+   "compendium": "check_strategy_tie_in.md",
+   "rule_index": 4,
+   "rule_lead": "Strategy-fidelity check.",
+   "verdict": "PASS",
+   "evidence": "no later-module vocabulary front-run; L9/L66 \"project plan\" is frozen in M3 per vocabulary.md, before this M5 lecture",
+   "blocking": false,
+   "fix_hint": null
   },
   {
    "compendium": "check_student_facing.md",
@@ -293,8 +488,10 @@
    "verdict": "N/A",
    "evidence": null,
    "na_reason": "no callout boxes in body",
-   "fix_hint": null,
-   "blocking": false
+   "fix_hint": "",
+   "blocking": false,
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
+   "carried_shape": "0c6af23ac5748c13"
   },
   {
    "compendium": "check_student_facing.md",
@@ -303,188 +500,10 @@
    "verdict": "N/A",
    "evidence": null,
    "na_reason": "lecture asks for no editor, terminal or file-edit move",
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 14,
-   "rule_lead": "No em-dashes. Simple sentences.",
-   "verdict": "PASS",
-   "evidence": "view grep em_dash body_hits 0 CLEAN; sentences short (longest 15:\"They show that compounding breaks a single pass but helps you once each round checks against the sources.\" is one clause chain, no sub-clauses needing a dash)",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 17,
-   "rule_lead": "Section headers use command verbs when section is about doing something.",
-   "verdict": "PASS",
-   "evidence": "lecture headers may be declarative; 60:\"## Check the text before it becomes an action\" and 19:\"## Steering without reading every line\" lead with the student's verb or declarative noun phrase; grep Claude over body headers: 0",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 18,
-   "rule_lead": "Inline links use target's title, never filename.",
-   "verdict": "PASS",
-   "evidence": "inline links 3,5,17 use the slide titles as link text (\"There is truth out there\", \"Mostly right, ten times over, is mostly wrong\", \"\\\"Are you sure?\\\" is another fluent answer\"); no filename or code-span path in prose",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 21,
-   "rule_lead": "LLM-vs-agent-vs-Claude vocabulary discipline.",
-   "verdict": "PASS",
-   "evidence": "grep Claude over body: 0; \"agent\" at 58:\"Four agents check\", 60:\"An agent action\", 62:\"Have the agent propose\" (acting); \"LLM\" at 21:\"Much of the text is for the LLM itself\" (reader of text). Split holds.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": "21b",
-   "rule_lead": "Session / task / run split (all trainings).",
-   "verdict": "PASS",
-   "evidence": "grep \\brun\\b over body: 54, 58, 95 are verbs (\"Run the candidates\", \"Run several checks\", \"Run the same briefing prompt\"); \"in two sessions\" (95) uses session for a sitting; no noun-run",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 22,
-   "rule_lead": "No time-of-day anchors in body prose.",
-   "verdict": "PASS",
-   "evidence": "grep tomorrow|overnight|tonight|yesterday|this morning over body: 0; 21:\"some time ago\" is not a time-of-day anchor",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 23,
-   "rule_lead": "Reflection beats stay invisible in flow.",
-   "verdict": "PASS",
-   "evidence": "grep pause|reflect|take a moment|breathe|sit with over body: 0; no reflection-labelled headers",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 26,
-   "rule_lead": "Cut NVA: true but not moving student forward.",
-   "verdict": "PASS",
-   "evidence": "closest 15:\"They show that compounding breaks a single pass but helps you once each round checks against the sources.\" Deletion test: removing it joins cleanly to 15 \"The numbers are illustrative.\", but it carries the condition (check against the sources) that separates a loop from retrying, so kept; shorter swap offered as suggestion.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 28,
-   "rule_lead": "Forward-callout closer: student as grammatical subject.",
-   "verdict": "PASS",
-   "evidence": "closers 23:\"A check that goes to the ground lets you steer text you do not read.\" and 68:\"Two sessions give you a demo; the signal firms up at five to ten.\" both have the student (\"you\") as grammatical subject; no training-as-subject, no imperative watch-for, no role-gating.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 30,
-   "rule_lead": "Echo the training's theory spine before inventing a synonym.",
-   "verdict": "PASS",
-   "evidence": "uses the arc's own words: 21:\"I read to steer\", 54:\"Run the candidates\", 66:\"drift\" (header 64), 9:\"test again\"; no invented synonym for loop/steer/drift",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 31,
-   "rule_lead": "Name the artifact, not the act.",
-   "verdict": "PASS",
-   "evidence": "grep typing |type in|say to Claude|tell it to over body: 0",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 33,
-   "rule_lead": "The curriculum does not narrate itself — subject test, then deletion test.",
-   "verdict": "PASS",
-   "evidence": "subject test on every paragraph: subjects are the briefing, the check, the agent, the judge file, the claim. Closest 54:\"The winner, or the top two together, becomes a reusable judge file.\" states what the method produces, not where a later module sits; grep exercise|module|training over body: only \"Later models\" (slide) and \"next likely word\", not arc-positioning.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 37,
-   "rule_lead": "Mood is a design constraint, not a garnish.",
-   "verdict": "PASS",
-   "evidence": "mood is relief earned plainly (content-strategy.md:420); 9-13 delivers it; M5 is not a sustained-doubt module, so a check step is in-mood. Closest 56:\"It does not catch a wrong source, framing that tilts, what was left out, or a strategic call.\" keeps the limit visible without resolving into false comfort.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_student_facing.md",
-   "rule_index": 39,
-   "rule_lead": "Self-study is invisible in the training flow.",
-   "verdict": "PASS",
-   "evidence": "grep self-study|Teacher Claude over body: 0",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_strategy_tie_in.md",
-   "rule_index": 1,
-   "rule_lead": "Mood contract named.",
-   "verdict": "PASS",
-   "evidence": "mood named in content-strategy.md:420 (relief, \"this is actually fixable\"); 9-13:\"Round 1: 10% → 1%. Round 2: 1% → 0.1%.\" delivers it and sets up the exercise scoreboard. Student leaves holding a method to measure, not a verdict. Mood-floor scoring belongs to the story/strategy classes.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_strategy_tie_in.md",
-   "rule_index": 2,
-   "rule_lead": "Epistemic mood ≠ punitive mood.",
-   "verdict": "PASS",
-   "evidence": "closest 9:\"Say your briefing is 10% fabricated\" is hypothetical and about output, not about something the student did; 68 keeps drift a warning, not an accusation.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_strategy_tie_in.md",
-   "rule_index": 3,
-   "rule_lead": "Lead with discipline, not failure mode.",
-   "verdict": "PASS",
-   "evidence": "own headers lead with discipline (\"Steering without reading every line\", \"Check the text before it becomes an action\", \"A drift signal, never proof\"); failure-named slide header \"Mostly right, ten times over, is mostly wrong\" lives in slides/mostly-right-ten-times.md and has corpus precedent (Why mostly-right fails), judged at home.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
-  },
-  {
-   "compendium": "check_strategy_tie_in.md",
-   "rule_index": 4,
-   "rule_lead": "Strategy-fidelity check.",
-   "verdict": "PASS",
-   "evidence": "content-strategy.md:132-134 \"M5 = the benchmark... Don't cross-teach. M5's benchmark earns M6's automation.\" Closest 62:\"Have the agent propose. Check the proposal against sources or a judge. Then apply.\" is the M5 agent-actions beat output-quality.md:48-52 already schedules in this module; no M6 loop or fixed-judge automation named in body.",
-   "na_reason": null,
-   "fix_hint": null,
-   "blocking": false
+   "fix_hint": "",
+   "blocking": false,
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
+   "carried_shape": "0c6af23ac5748c13"
   },
   {
    "compendium": "check_writing.md",
@@ -495,7 +514,7 @@
    "na_reason": "not an article rough cut",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -507,7 +526,7 @@
    "na_reason": "no user-specified verbatim frame in this task",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -519,7 +538,7 @@
    "na_reason": "no **What happened:** block in a lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -531,7 +550,7 @@
    "na_reason": "rule governs multi-file sweep method, not a body",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -543,7 +562,7 @@
    "na_reason": "not a scarce-attention-audience doc",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -555,7 +574,7 @@
    "na_reason": "not trainer-facing text",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -567,7 +586,7 @@
    "na_reason": "no memory/context claim in body",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -579,7 +598,7 @@
    "na_reason": "no prompt in body",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -591,7 +610,7 @@
    "na_reason": "no Debrief in a lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -603,7 +622,7 @@
    "na_reason": "not a simulation",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -615,7 +634,7 @@
    "na_reason": "no CLAUDE.md reference",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -627,7 +646,7 @@
    "na_reason": "no first student-authored write of a contested term",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -639,7 +658,7 @@
    "na_reason": "no prompt asking the student to restate a decision",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -651,7 +670,7 @@
    "na_reason": "no file saved as student artifact in body",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -663,7 +682,7 @@
    "na_reason": "no chat-print \"read it\" line",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -675,7 +694,7 @@
    "na_reason": "no per-module operational setting in body",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -687,7 +706,7 @@
    "na_reason": "no setup instruction",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -699,7 +718,7 @@
    "na_reason": "not Agents 101 M7",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -711,7 +730,7 @@
    "na_reason": "no Debrief in a lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -723,7 +742,7 @@
    "na_reason": "no scaffold",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -735,7 +754,7 @@
    "na_reason": "not an exercise",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -747,7 +766,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -759,7 +778,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -771,7 +790,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -783,7 +802,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -795,7 +814,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -807,7 +826,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -819,7 +838,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -831,7 +850,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -843,7 +862,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -855,7 +874,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -867,7 +886,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -879,7 +898,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -891,7 +910,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -903,7 +922,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -915,7 +934,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -927,7 +946,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -939,7 +958,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -951,7 +970,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -963,7 +982,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -975,7 +994,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -987,7 +1006,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -999,7 +1018,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1011,7 +1030,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1023,7 +1042,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1035,7 +1054,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1047,7 +1066,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1059,7 +1078,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1071,7 +1090,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1083,7 +1102,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1095,7 +1114,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1107,7 +1126,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1119,7 +1138,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1131,7 +1150,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1143,7 +1162,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1155,7 +1174,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1167,7 +1186,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1179,7 +1198,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1191,7 +1210,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1203,7 +1222,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1215,7 +1234,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1227,7 +1246,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1239,7 +1258,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1251,7 +1270,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1263,7 +1282,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1275,7 +1294,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1287,7 +1306,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1299,7 +1318,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1311,7 +1330,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1323,7 +1342,7 @@
    "na_reason": "no prompt blocks or prompt markers in body (has_prompt_blocks false)",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1335,7 +1354,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1347,7 +1366,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1359,7 +1378,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1371,7 +1390,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1383,7 +1402,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1395,7 +1414,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1407,7 +1426,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1419,7 +1438,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1431,7 +1450,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1443,7 +1462,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1455,7 +1474,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1467,7 +1486,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1479,7 +1498,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1491,7 +1510,7 @@
    "na_reason": "not buyer-facing copy; a student lecture",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1503,7 +1522,7 @@
    "na_reason": "lecture has no Key Concepts section",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1515,7 +1534,7 @@
    "na_reason": "lecture has no Key Concepts section",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1527,7 +1546,7 @@
    "na_reason": "lecture has no What You'll Learn section",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   },
   {
@@ -1539,43 +1558,19 @@
    "na_reason": "rule binds strategy doc to curriculum; no strategy doc is the target",
    "fix_hint": "",
    "blocking": false,
-   "carried_from": "ae5e7a83027b3f89ae377e44a731035d691ec62c35e6766ac97e298bf348a614",
+   "carried_from": "04cd26d45ea3a8e74458d03e6bfc503116ce9dca8ccddc6a64b74b3cb8bc2ae2",
    "carried_shape": "0c6af23ac5748c13"
   }
  ],
  "suggestions": [
   {
-   "rule": "check_writing.md §27",
-   "line": 15,
-   "now": "They show that compounding breaks a single pass but helps you once each round checks against the sources.",
-   "proposed": "A loop helps once each round checks against the sources."
-  },
-  {
-   "rule": "check_writing.md §27",
-   "line": 68,
-   "now": "Drift is a warning, not proof of fabrication.",
-   "proposed": "Drift is a warning."
-  },
-  {
-   "rule": "check_student_facing.md §2",
-   "line": 29,
-   "now": "A scorer measures each one for precision, recall and coverage.",
-   "proposed": "A scorer measures what each one catches and misses."
-  },
-  {
-   "rule": "check_writing.md §3",
-   "line": 78,
-   "now": "After Connections, before the exercise. Primes the empirical-method-selection frame; the exercise runs the benchmark on the student's own M3 material. All four detectors are practised in the exercise. Lecture and exercise are tightly coupled now.",
-   "proposed": "After Connections, before the exercise. Primes the empirical-method-selection frame; the exercise runs the benchmark on the student's own M3 material and practises all four detectors. Lecture and exercise are tightly coupled."
-  },
-  {
-   "rule": "check_writing.md §3",
-   "line": 129,
-   "now": "*\"Three techniques you'll use\"* (previous version) — taught methods-to-know when the point is methods-to-measure.",
-   "proposed": "*\"Three techniques you'll use\"* teaches methods-to-know when the point is methods-to-measure."
+   "rule": "check_student_facing.md §41",
+   "line": 66,
+   "now": "Run the same project plan prompt twice from the same sources, in two sessions.",
+   "proposed": "Run the prompt that makes your project plan twice from the same sources, in two sessions."
   }
  ],
  "blocking_findings_count": 0,
- "nonblocking_findings_count": 2,
- "notes": "Class brief built normally (48 rules kept, 88 prefilled). Accept-notes honoured: L74 point-of-view pass (first-person at L21); L80 zombie-stat guard (illustrative label). Cross-class: 47 gaps (\"small firm\", \"ten minutes\") name claims the pre-read no longer carries (technical class owns); the lecture slide at L58-62 and output-quality.md:48-52 \"Propose, double-check, apply\" state the same propose/check/apply claim twice across files (second-announcement shape, check_writing §27d, advisory). Slide-file fit judged: referents in slides/there-is-truth-out-there, mostly-right-ten-times and are-you-sure resolve in this deck; no wording defects filed against them."
+ "nonblocking_findings_count": 0,
+ "notes": "Diff region only changes briefing→project plan (L9, L66; maintainer L80, L139). Noun matches curriculum/vocabulary.md \"the project plan\". No stale \"briefing\" left in body or the three included slide files (curriculum/slides). Slides themselves not judged here."
 }

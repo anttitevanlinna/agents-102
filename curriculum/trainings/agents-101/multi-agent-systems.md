@@ -102,7 +102,8 @@ Until Module 4, keep working on your real problem: add an agent for a critical d
 **Artefact contracts**
 | Artefact | Stable identifier | Produced by | Consumed by |
 |---|---|---|---|
-| Crux file | `./crux.md` | M3 name-your-crux exercise | M3 synthesis; M5 benchmark target; M6 eval-loop generation target |
+| Crux file | `./crux.md` (`## Project plan` appended by the M3 synthesis) | M3 name-your-crux exercise; M3 synthesis | M3 synthesis; M6 generators and judges read it without its `## Project plan` section |
+| Frozen project plan | `module-3/project-plan-baseline.md` (`## Project plan` + `## Doubted line`) | M3 freeze (`three-minds-one-synthesis-4`) | M5 benchmark copy and doubted-line verdict (`hallucination-bakeoff-1-frozen`, `-9`); M6 round 0 and mail test (`eval-loop-1`) |
 | Module 3 synthesis artifacts | `module-3/` | M3 retriever, curator, and synthesis exercises | M3 Debrief; M5 benchmark; M6 eval loop; M7 sharing diagnosis |
 | Curated memory update | `memory/` (including `memory/_synthesis-m3.md` when present) | M3 curator/synthesizer update | M4 security audit; M5-M8 downstream system work |
 | Root rules file update | `./CLAUDE.md` | M3 Debrief | M4-M8 fresh sessions as handoff and division-of-work rules |

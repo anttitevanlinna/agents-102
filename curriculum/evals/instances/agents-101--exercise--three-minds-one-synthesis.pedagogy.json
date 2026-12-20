@@ -2,8 +2,8 @@
   "class": "pedagogy",
   "file": "curriculum/exercises/three-minds-one-synthesis.md",
   "training": "agents-101",
-  "verdict": "REVISE",
-  "body_sha": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+  "verdict": "PASS",
+  "body_sha": "4b4d618974311173d06b4477c2a27c0c9fad7ebdd77edcf06c9f5ced138f48a6",
   "shape_hash": "8cff3366bf4c17a3",
   "rules_evaluated": [
     {
@@ -11,7 +11,257 @@
       "rule_index": 1,
       "rule_lead": "Walk-away test (M2+).",
       "verdict": "PASS",
-      "evidence": "L7 \"wait for `memory/_synthesis-m3.md`\" and prompt 1 \"Start dispatching immediately. No plan or preamble.\": the run goes without paste-backs; closest is \"Show me before saving\", a single gate on a write to ./crux.md, not a reply-by-reply loop.",
+      "evidence": "L7/prompt-1: \"Show me before saving\" is the closest gate; it guards the single write to ./crux.md, the three helpers run unattended meanwhile.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 3,
+      "rule_lead": "Trust the agentic design — no human backstops.",
+      "verdict": "PASS",
+      "evidence": "Prompt-1 \"Show me before saving\" confirms only the user-visible write to ./crux.md; no manual-observer ruleset (L7 recovery is steering, not a backstop).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 6,
+      "rule_lead": "One exercise = one bounded activity.",
+      "verdict": "PASS",
+      "evidence": "L39 maintainer \"Atomic — no phase markers\"; L28 \"Close\" is a move inside one run, no sub-numbering (grep ^## → 0).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 7,
+      "rule_lead": "Modules composable across variants.",
+      "verdict": "PASS",
+      "evidence": "L9-22 rt-code/rt-cowork blocks share the same sentence and differ only in prompt key; no forked file.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 10,
+      "rule_lead": "Student agency — adults decide.",
+      "verdict": "PASS",
+      "evidence": "L24 \"If the list of issues is long, ask the agent to pick…\" is optional (prompt-3 context: optional); L30 \"Pick the line you trust least\" leaves the call to the student.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 11,
+      "rule_lead": "Delegation — student brings, Claude screens.",
+      "verdict": "PASS",
+      "evidence": "Prompt-4 \"Ask me which line of `## Project plan` I trust least\": picking the doubt is the student's; agent drafts the plan from local memory/ (no connector needed).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 12,
+      "rule_lead": "Split mega-exercise when phases = distinct skills + distinct artifacts.",
+      "verdict": "PASS",
+      "evidence": "Phases chain mechanically (stances → plan → freeze) with no cognitive break; L39 keeps one exercise.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 13,
+      "rule_lead": "Artifact-realism check.",
+      "verdict": "PASS",
+      "evidence": "memory/_synthesis-m3.md (L7) is produced by prompts/three-retrievers-one-curator-5.md L36 (grep verified); ./crux.md from name-your-crux-2; module-3/stances/ is created by prompt-1. No missing artifact.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 14,
+      "rule_lead": "Teach principle + technique — default.",
+      "verdict": "PASS",
+      "evidence": "L11 names Rumelt's kernel and prompt-1 deconstructs it: \"the call is his guiding policy, the why is his diagnosis in plain language, and the steps are his coherent actions\" — why and how both present.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 16,
+      "rule_lead": "Forcing functions stay, scripted reactions go. Forcing functions live in prompts, not body prose.",
+      "verdict": "PASS",
+      "evidence": "L7 \"stop it, narrow its task, then say continue\" is a recovery steer allowed in body (carve-out); the load-bearing forcing functions (unsummarised stances, named disagreement, show before saving, change nothing) sit in fences.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 24,
+      "rule_lead": "Cohort execution is trainer-paced + concurrent, not sequential.",
+      "verdict": "N/A",
+      "evidence": null,
+      "na_reason": "no sim overrun or sequential-time math in body; L3 states a single ~22 minutes",
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 25,
+      "rule_lead": "Host-skill optional; maintainer blocks trainer-only.",
+      "verdict": "PASS",
+      "evidence": "grep -ci nerd on file → 0; maintainer watch-fors L61 name \"coach\" (trainer) as actor.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 26,
+      "rule_lead": "Reflection beats: in-chat over file-write.",
+      "verdict": "PASS",
+      "evidence": "module-3/stances/ has a downstream reader (the synthesis step in the same prompt, and the M3 debrief per the prompt produces note); baseline file is read by Module 5/6 (L30).",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 27,
+      "rule_lead": "Classroom = default delivery; body teaches work, trainer manages room.",
+      "verdict": "PASS",
+      "evidence": "grep -ciE \"discuss|pair|room|compare with|share with\" on L1-33 → 0; closest L7 is a recovery move about the work, not room management.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 30,
+      "rule_lead": "Reading burden for verification = banned. Claude audits Claude.",
+      "verdict": "PASS",
+      "evidence": "L30 \"Pick the line you trust least\" asks for a judgement of trust, not a manual correctness read; L30 \"Nothing checks it yet\" defers verification to Module 5.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 31,
+      "rule_lead": "Self-report + self-audit charity — verify at artifact, over-flag or fresh-session for critique.",
+      "verdict": "PASS",
+      "evidence": "Prompt-1 \"name where the three stances disagreed and which one you sided with and why; don't smooth the disagreement. Show me before saving\" and L30 refuse to treat the agent summary as verified.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 32,
+      "rule_lead": "Offered structures need forced-engagement mechanic.",
+      "verdict": "PASS",
+      "evidence": "Offered structure (3-5 steps) is paired with a forced-engagement move: prompt-4 requires the student to name the line they trust least, L30 \"Pick the line you trust least\".",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": "34b",
+      "rule_lead": "Maintainer-block hedge naming section's own failure mode = cut-signal, not warning.",
+      "verdict": "PASS",
+      "evidence": "Maintainer L61(a) beige-averaging watch-for is recoverable by coaching and the prompt already forces conflict-naming; removing the hedge leaves the section defensible.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 44,
+      "rule_lead": "Plug points + UX.",
+      "verdict": "PASS",
+      "evidence": "L24 \"If the list of issues is long\" is the closest \"wait, what?\": the referent is the conflicts/gaps list prompt-1 asked for; paste-ready, files discoverable. See suggestion.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 45,
+      "rule_lead": "Per-exercise leap test — 3 observable Monday outcomes.",
+      "verdict": "REVISE",
+      "evidence": "L34-64 maintainer block: grep -ci \"leap\\|monday\" → 0; no three observable next-working-day outcomes. Harm (trainer cannot tell what the student can do Monday) present. Prior pass refuted blocking status on scope (builder-leader training).",
+      "na_reason": null,
+      "fix_hint": "Add a Leap test: spawns three differently-stanced helpers on memory/; has disagreement named before saving; keeps a frozen plan with one doubted line beside it.",
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 47,
+      "rule_lead": "Per-phase failure mode + escape hatch.",
+      "verdict": "PASS",
+      "evidence": "L61 watch-fors (a)(b)(c) pair failure modes with coaching moves; L62 time budget names the Close being skipped (under 15 min). Closest gap: no named failure for the Close pick (student picks a safe line), still recoverable by the prompt asking.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 48,
+      "rule_lead": "Heavy fan-out prompts get body recovery callout.",
+      "verdict": "REVISE",
+      "evidence": "L7: \"If a helper reads too widely, stop it, narrow its task, then say *\\\"continue\\\"*.\" Three parallel helpers = N>2 signal; callout covers over-reading only, not premature stop (a helper quitting early with fluent notes). Harm (shallow-done passes as complete) present, mild: the plan is shown before saving.",
+      "na_reason": null,
+      "fix_hint": "Add the premature-stop direction: if a helper stops early, say \"there is more here, keep going\".",
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 50,
+      "rule_lead": "Convenience-driven prompts with known shape-bias → body acknowledgment callout.",
+      "verdict": "PASS",
+      "evidence": "Prompt-1 synthesises in the same turn as the stances, but the stances are shown \"side by side, unsummarised\" and the plan is held with \"Show me before saving\"; closest self-charity risk is mitigated in-fence.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 53,
+      "rule_lead": "Body prose must not supply an answer its prompt asks for — position is not the test (widened 2026-08-12).",
+      "verdict": "PASS",
+      "evidence": "L11 \"the call and why on top, then the steps\" names output format (constraint), not what the agents will conclude; L30 \"You can't yet tell if the project plan is right\" supplies no answer. Diff lines L11, L18, L28-30 all re-read.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 62,
+      "rule_lead": "Callouts next to prompts: steer, don't pre-empt.",
+      "verdict": "PASS",
+      "evidence": "L7 callout is a generalising steer (stop → narrow → continue), not a named failure mode the prompt prevents.",
+      "na_reason": null,
+      "fix_hint": null,
+      "blocking": false
+    },
+    {
+      "compendium": "check_pedagogy.md",
+      "rule_index": 64,
+      "rule_lead": "Maintainer blocks point, don't restate. Link architecture doc where they touch delivery.",
+      "verdict": "PASS",
+      "evidence": "Maintainer block L39-64 holds unique design content; no delivery-mechanics paraphrase. (Stale \"Line 3 states the 15 + 7 split\" at L39 is a writing-class fact, see notes.)",
       "na_reason": null,
       "fix_hint": null,
       "blocking": false
@@ -23,18 +273,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "module-level ratio of wow moments, not a per-exercise property",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 3,
-      "rule_lead": "Trust the agentic design — no human backstops.",
-      "verdict": "PASS",
-      "evidence": "Prompt three-minds-one-synthesis-1 (marker L13): \"Show me before saving.\" is the one confirmation, on a user-visible write into ./crux.md (carve-out); agent is given judgement (\"which one you sided with and why\"); no human-observer backstops or if-then rulesets.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -43,28 +285,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "maintainer-side quality calibration scale, no checkable body property",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 6,
-      "rule_lead": "One exercise = one bounded activity.",
-      "verdict": "PASS",
-      "evidence": "L28 \"**Close. Freeze the briefing.**\" is a move inside one synthesis run (maintainer L39: \"Atomic — no phase markers\"); no sub-numbering; stance run, synthesis and Close chain on one artifact (./crux.md).",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 7,
-      "rule_lead": "Modules composable across variants.",
-      "verdict": "PASS",
-      "evidence": "L9-L22 runtime forks via rt-code / rt-cowork divs inside the one library file; no -variant fork file; harm (silent fork drift) absent.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -73,8 +297,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "module/training-scope chain strategy to sendable asset, not judged per exercise",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -83,8 +309,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "LOs live in the module file; the exercise carries no pattern-recognition LO",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -93,58 +321,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "about a move recurring across modules; single-exercise judgement has no earlier face to compare",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 10,
-      "rule_lead": "Student agency — adults decide.",
-      "verdict": "PASS",
-      "evidence": "L30 \"Don't fix it.\": closest to forced pacing, but skipping it creates a dead end (Module 5 checks \"this exact file, doubted line included\") and prompt 4 says \"Leave ./crux.md as it is\", so it sits in the dead-end exception.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 11,
-      "rule_lead": "Delegation — student brings, Claude screens.",
-      "verdict": "PASS",
-      "evidence": "L24 and prompt 3 \"You choose fixes.\": Claude has access to ./crux.md and the call is fit-screening; prompt 4 hands the picking of the doubted line to the student (\"Ask me which line of ## Answer I trust least\"), whose judgement it is.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 12,
-      "rule_lead": "Split mega-exercise when phases = distinct skills + distinct artifacts.",
-      "verdict": "PASS",
-      "evidence": "L39 maintainer: synthesis and Close chain mechanically on one file with no cognitive break; stays one exercise; closest is the separate Close prompt, which consumes the synthesis output directly.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 13,
-      "rule_lead": "Artifact-realism check.",
-      "verdict": "PASS",
-      "evidence": "Ran grep: `memory/_synthesis-m3.md` is named in prompts/three-retrievers-one-curator-5.md (count 2); `module-3/briefing-baseline.md` is consumed by eval-loop-1 / hallucination-bakeoff prompts; ./crux.md from name-your-crux-2 (prompt requires: fields). Subagent spawning is native; no install.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 14,
-      "rule_lead": "Teach principle + technique — default.",
-      "verdict": "PASS",
-      "evidence": "L11 and prompt 1: Rumelt kernel is decomposed in the prompt (\"diagnosis ... guiding policy ... coherent actions (3-5 concrete moves)\") and stances are each defined (Martin's test, reframe), so no black box is invoked; closest is the one-line kernel name at L11, which the fence unpacks.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -153,18 +333,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "authoring-process obligation on the orchestrator; nothing in the body to judge",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 16,
-      "rule_lead": "Forcing functions stay, scripted reactions go. Forcing functions live in prompts, not body prose.",
-      "verdict": "PASS",
-      "evidence": "L7 \"If a helper reads too widely, stop it, steer narrower, then say *continue*\": recovery move in body (carve-out), no bare count-script; the load-bearing forcing functions (conflict-naming, \"Show me before saving\", \"Change nothing in the briefing\") sit in fences 1/2/4. L30 \"Don't fix it.\" is mirrored by prompt 4, so cutting it would not collapse the beat.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -173,8 +345,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no external or corporate infrastructure in the exercise",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -183,8 +357,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no team-promotion or shared-infra move",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -193,8 +369,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "cohort-evaluation method rule, not a body property",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -203,8 +381,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "experiment-evaluation rule; no pre-specified categories in the body",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -213,8 +393,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no verification beat here; L30 defers checking to Module 5",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -223,8 +405,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no verification tiers are built in this exercise",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -233,8 +417,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "memory/rule-authoring process rule, not a body property",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -243,48 +429,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "conversational re-verify rule, not a body property",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 24,
-      "rule_lead": "Cohort execution is trainer-paced + concurrent, not sequential.",
-      "verdict": "PASS",
-      "evidence": "L3 \"~22 minutes\" with maintainer L62 \"~15 min synthesis + ~7 min Close = ~22 min\": one trainer-paced budget, not demo time plus execute time summed.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 25,
-      "rule_lead": "Host-skill optional; maintainer blocks trainer-only.",
-      "verdict": "PASS",
-      "evidence": "grep -ciE \"Nerd\" on file -> 0; maintainer L61 names the coaching actor generically (\"coach any room\"), no host-skill named as actor.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 26,
-      "rule_lead": "Reflection beats: in-chat over file-write.",
-      "verdict": "PASS",
-      "evidence": "L30-32 and prompt 4 write `module-3/briefing-baseline.md`; a downstream reader exists (L30 \"Module 5 checks this exact file, doubted line included\"), so it is not a proof-of-reflection file.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 27,
-      "rule_lead": "Classroom = default delivery; body teaches work, trainer manages room.",
-      "verdict": "PASS",
-      "evidence": "Body L3-L30 has no group, pair, pause-cue or \"discuss with\" sentence (closest L7 \"stop it, steer narrower\", a work move); maintainer is not runtime script; prompts are paste-copied, not live-typed.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -293,38 +441,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no scorer or yardstick loop in this exercise",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 30,
-      "rule_lead": "Reading burden for verification = banned. Claude audits Claude.",
-      "verdict": "PASS",
-      "evidence": "L30 \"Pick the line of `## Answer` you trust least\": reading for doubt, not for correctness or diff errors, and \"Nothing checks it yet. ... Module 5 checks\" defers verification; harm (student doing Claude-on-Claude audit by hand) absent.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 31,
-      "rule_lead": "Self-report + self-audit charity — verify at artifact, over-flag or fresh-session for critique.",
-      "verdict": "PASS",
-      "evidence": "Prompt 1 \"show me the stances side by side, unsummarised, so I read them as three voices\" keeps the artifact, not a summary, as evidence; the one summary-shaped ask, \"Tell me where memory had conflicts or gaps\", is a content ask, not a self-grade.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 32,
-      "rule_lead": "Offered structures need forced-engagement mechanic.",
-      "verdict": "PASS",
-      "evidence": "Prompt 1 offers the Rumelt structure but forces engagement (\"Name where the three stances disagreed and which one you sided with and why; don't smooth the disagreement\"), and L30 makes the student pick the least-trusted line; closest is the offered kernel, which is not taken verbatim by default.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -333,8 +453,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "input is the curated memory/ markdown, not a heterogeneous slide-format folder",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -343,18 +465,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "student does not select a task here; the challenge was set in name-your-crux",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": "34b",
-      "rule_lead": "Maintainer-block hedge naming section's own failure mode = cut-signal, not warning.",
-      "verdict": "PASS",
-      "evidence": "Maintainer L61(a)-(c) watch-fors: removing them leaves the section defensible and each is a trainer-coachable event, not a misreadable premise held up by a hedge; closest is (a) \"will average three stances into beige\".",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -363,8 +477,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no authoring substrate or install choice; plain prompts for the builder-leader tier",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -373,8 +489,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no verification machinery is built",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -383,8 +501,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "context-loading tiers are not taught here",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -393,8 +513,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "generation-step process rule; whether the removals since the pin were asked about cannot be judged from the file",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -403,8 +525,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "rt-code / rt-cowork prompts are symmetric (subagent vs agent only); no runtime constraint forces a fork",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -413,8 +537,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no platform-feature fallback prose; concurrency is not load-bearing for the move",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -423,48 +549,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "eval-architecture design rule, not a body property",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 44,
-      "rule_lead": "Plug points + UX.",
-      "verdict": "PASS",
-      "evidence": "L7 and prompts: every named path (./crux.md, memory/_synthesis-m3.md, module-3/stances/, module-3/briefing-baseline.md) is created by an earlier prompt or this one; no \"wait, what?\" found walking prompt to prompt; closest is L7 \"Stay in the session that wrote `./crux.md`\", which the previous exercise sets up. Plug points live in maintainer L49-51, not a body ## Plug Points section.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 45,
-      "rule_lead": "Per-exercise leap test — 3 observable Monday outcomes.",
-      "verdict": "REVISE",
-      "evidence": "L34-L64 maintainer block: grep -ci \"leap\" on the file -> 0. No three observable Monday outcomes. 39 of 59 exercises carry a leap test; the sibling A101 exercise three-retrievers-one-curator was also filed REVISE on this rule. Harm: a trainer cannot tell whether the student left able to do something on Monday; present here.",
-      "na_reason": null,
-      "fix_hint": "Add a Leap test to the maintainer block: three observable next-working-day outcomes on the student's own challenge (e.g. spawns three differently-stanced subagents against a memory/ folder; asks for disagreement named, not smoothed, before saving; keeps a frozen baseline with one doubted line beside it).",
-      "blocking": true
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 47,
-      "rule_lead": "Per-phase failure mode + escape hatch.",
-      "verdict": "PASS",
-      "evidence": "L61 watch-fors (a) beige averaging -> \"coach any room that slips past it\", (b) dad-joke Rory seat -> coach toward Sutherland's move, (c) subagent invocation new -> \"demo once, then let them drive\"; closest gap is the Close, covered only by the L62 diagnostic (\"under 15 = the doubt-naming beat got skipped\"); see suggestion.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 48,
-      "rule_lead": "Heavy fan-out prompts get body recovery callout.",
-      "verdict": "REVISE",
-      "evidence": "L7: \"If a helper reads too widely, stop it, steer narrower, then say *\\\"continue\\\"*.\" Three parallel subagents is the rule's N>2 signal; the callout sits before the prompt and covers over-reading, but it names neither that a heavy run is expected nor the premature-stop direction (a helper quitting early with a fluent shallow note). Harm: a thin stance note is read as a full voice and the synthesis rests on it; present, though bounded by the under-200-word notes.",
-      "na_reason": null,
-      "fix_hint": "Extend the L7 callout to also name a premature stop and the nudge (\"there's more here\"), and that three helpers at once is a heavy run.",
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -473,18 +561,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no author-then-load pair across exercises",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 50,
-      "rule_lead": "Convenience-driven prompts with known shape-bias → body acknowledgment callout.",
-      "verdict": "PASS",
-      "evidence": "Prompt 1 combines spawn and synthesis in one paste (convenience), but the shape risk (beige averaging) is mitigated inside the fence by \"don't smooth the disagreement\"; the closest passage, prompt 1's one-prompt design, is not an accepted risk needing a callout.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -493,8 +573,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no prompt is engineered to exhibit a behavioural risk as the teaching moment",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -503,8 +585,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no **Session** widget in body (grep 0)",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -513,8 +597,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no widgets used in body (grep 0 for Session/HOX)",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -523,8 +609,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "this is an extracted exercise file, not module prose",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -533,8 +621,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "scope is AE101 only; Agents 101 exercises are exempt",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -543,18 +633,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "scope is point-writing for the AE101 trio; no **The point:** slot here",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 53,
-      "rule_lead": "Body prose must not supply an answer its prompt asks for — position is not the test (widened 2026-08-12).",
-      "verdict": "PASS",
-      "evidence": "L30 \"You can't yet tell if the answer is right. Nothing checks it yet.\": nearest to pre-announcing, but it declares the non-obvious value claim up front (the allowed boundary on (d)) and supplies no prompt output; L5 names activity and subject only.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -563,8 +645,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "audit-fix shaping rule; no audit finding is being repaired and the audience is builder leaders",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -573,8 +657,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no new mid-arc mechanic shipped as infrastructure",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -583,8 +669,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no /clear or close protocol in the exercise",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -593,8 +681,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no reference-page restructuring",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -603,8 +693,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "judge/author scan-method rule, not a body property",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -613,8 +705,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "proposal-time verification rule, not a body property",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -623,8 +717,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "rule for acting on flagged items, not a body property",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -633,18 +729,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "rule for how an audit is discharged, not a body property",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 62,
-      "rule_lead": "Callouts next to prompts: steer, don't pre-empt.",
-      "verdict": "PASS",
-      "evidence": "L7 \"stop it, steer narrower, then say *continue*\" is a steering shape that recovers any cause of over-reading, not a pre-emption of one named failure; harm (callout rot) absent.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -653,18 +741,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "rule about acting on persistent punchlists, not a body property",
-      "fix_hint": null,
-      "blocking": false
-    },
-    {
-      "compendium": "check_pedagogy.md",
-      "rule_index": 64,
-      "rule_lead": "Maintainer blocks point, don't restate. Link architecture doc where they touch delivery.",
-      "verdict": "PASS",
-      "evidence": "Maintainer L57 \"Subagent launch phrasing ... confirmed\" is unique to this file (multi-agent-systems.md:122 points to it); no delivery mechanics restated. Stale L39 \"Line 3 already states the 15 + 7 split\" is a writing-class matter, see notes.",
-      "na_reason": null,
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -673,8 +753,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "prerequisite artefact is from the previous exercise in the same module, not a cross-module send-off",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -683,8 +765,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "three-pass build-order process rule",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_pedagogy.md",
@@ -693,8 +777,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "arc-level story-and-depth rule, not judged per exercise",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -703,8 +789,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -713,8 +801,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -723,8 +813,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -733,8 +825,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -743,8 +837,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -753,8 +849,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -763,8 +861,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -773,8 +873,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -783,8 +885,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -793,8 +897,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -803,8 +909,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -813,8 +921,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -823,8 +933,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -833,8 +945,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -843,8 +957,10 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     },
     {
       "compendium": "check_workshop.md",
@@ -853,24 +969,21 @@
       "verdict": "N/A",
       "evidence": null,
       "na_reason": "no group beat: individual exercise, group_beat_markers false; artefact belongs to the participant",
-      "fix_hint": null,
-      "blocking": false
+      "fix_hint": "",
+      "blocking": false,
+      "carried_from": "fa86cc9ef79cc8ee421c152b968591045312949f91deaf5f31f878617517956b",
+      "carried_shape": "8cff3366bf4c17a3"
     }
   ],
   "suggestions": [
     {
-      "rule": "check_pedagogy.md §47",
-      "line": 61,
-      "now": "(c) subagent invocation is new for most participants — demo once, then let them drive.",
-      "proposed": "(c) subagent invocation is new for most participants — demo once, then let them drive; (d) Close: a student who says the answer all looks fine — ask which line they would cut first if forced, and freeze that one."
+      "rule": "check_pedagogy.md §44",
+      "line": 24,
+      "now": "If the list of issues is long, ask the agent to pick the fixes that matter most for the next session.",
+      "proposed": "If the list of conflicts and gaps is long, ask the agent to pick the fixes that matter most for the next session."
     }
   ],
-  "blocking_findings_count": 1,
-  "nonblocking_findings_count": 1,
-  "notes": "Look-line check (template-owned, check_student_facing §9): L30 names the object (`## Answer`) and the doubt is the student's own, so no REVISE; the beige-averaging tell (maintainer L61a) is catchable by the student because prompt 1 says Show me before saving, but the fence already asks for named disagreement. Cross-class for writing: maintainer L39 says Line 3 states the 15 + 7 split; line 3 now reads only ~22 minutes (split lives at L62), a stale fact. Brief built (85 rules: 69 pedagogy + 16 workshop); prefill parked 0 rows (shape changed). Backing block absent. Diff since 725101ec rewrote body (lead-in trio, The point, What happened removed); judged the whole file.",
-  "resolution": {
-    "settled": "refuted",
-    "at": "2026-11-26",
-    "note": "Both refuters killed every blocking finding, so the row stamps PASS:verify-refuted and this REVISE stays as the record. pedagogy §45 line 34: scope: Refuted on the scope lens: (a) the rule's own wording and (d) the judge binding AE101-shaped text to a builder-leader training. Two of the judge's claims check out, one does not, and the blocking flag is inconsistent with how the same finding was filed elsewhere.\n\nConfirmed:\n- `grep -ci leap` on `curriculum/exercises/three-minds-one-synthesis.md` returns 0.\n- 39 of 59 exercise files mention \"leap\" (59 files counted with `ls`). 39 files also contain \"Leap test\" or \"leap-test\" specifically.\n- Line 34 is the `<!-- maintainer -->` start, so the line is inside the region the rule governs.\n\nNot confirmed:\n- **Sibling claim is false.** The judge says three-retrievers-one-curator \"was also filed REVISE on this rule\". Its stored verdict is `curriculum/evals/instances/agents-101--exercise--three-retrievers-one-curator.pedagogy.json`, which has §45 as N/A, non-blocking, overall PASS.\n- That N/A reason reads: \"engineer own-codebase Monday leap test (AE101/APT101 corpus: 39 of 59 exercises); A101 exercises name-your-crux and three-minds-one-synthesis carry none. Rule question for the maintainer: does §45 reach A101\".\n- **Rule text.** §45 in `/home/user/agents-102-core/memory/check_pedagogy.md` (line 115) says \"3 observable outcomes student exhibits on own codebase by next working day\". Its examples are all engineer moves: worktree, test-first, `CLAUDE.local.md`. The compounded note `2026-05-03-pedagogy-legacy-megaeval-axes-promoted-to-maintainer-block-format.md` says §45 came from legacy AE101 megaeval files. No clause carves out A101, but the \"own codebase\" frame is engineer-side, and this exercise is for builder-leaders working on a challenge and a memory folder.\n- **A101 convention.**\n  - Of the 14 A101-listed exercise files I could check, only 4 carry a leap test.\n  - The ones that do (share-your-work, design-the-sharing-plan, test-the-sharing-plan, personal-site-with-guardrails) are the shared AE101-style exercises.\n  - name-your-crux, eval-loop, hallucination-bakeoff, joint-double-diamond, name-your-challenge and the other native A101 exercises carry none.\n- **Inconsistent treatment.**\n  - build-for-the-gap, personal-agent-homework, three-retrievers-one-curator and module-3-prework were judged N/A.\n  - The A101 REVISE rows for name-your-crux, joint-double-diamond, eval-loop, build-your-challenge-memory and hallucination-bakeoff are all `blocking:false`, and the first three of those exercises have an overall PASS.\n  - Only this file and audit-your-agent carry `blocking:true` on the same finding.\n  - eval-loop's own judge notes this \"may be a rule-scope question (AE101-shaped wording, 'own codebase')\".\n- **Harm claim.** \"A trainer cannot tell whether the student left able to do something on Monday\" is generic. This exercise already has a trainer-readable falsifiable check: the Close, \"freeze the briefing with the doubted line beside it\", which Module 5 consumes. The maintainer block also has time-budget watch-fors for the missed doubt-naming beat.\n\nAt most this is a non-blocking rule-scope question for the maintainer (does §45 reach A101?), not a blocking defect. Applying the fix as blocking would also rewrite a body whose peers are exempt or non-blocking."
-  }
+  "blocking_findings_count": 0,
+  "nonblocking_findings_count": 2,
+  "notes": "Diff-region pass (origin/main..HEAD: project-plan wording at L11, L18, L28-30 and maintainer L41, L61), whole file read. Both REVISE rows (45, 48) are pre-existing, non-blocking, outside the diff; 45 was refuted as blocking on scope in the prior pass. Cross-class for writing: maintainer L39 says line 3 states the 15 + 7 split; line 3 now reads only ~22 minutes. Verdict PASS because no blocking finding."
 }

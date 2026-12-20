@@ -1,216 +1,208 @@
 {
- "class": "slides",
- "file": "curriculum/lectures/when-the-score-stops-moving.md",
- "training": "agents-101",
- "verdict": "PASS",
- "body_sha": "0b780c445d7ffd5f547495398910a444a4afdcdac241415bbce286d12647a0ac",
- "shape_hash": "6515a06352b1a08e",
- "chunk_map": [
-  {
-   "index": 0,
-   "heading": "When the score stops moving (H1 + lede)",
-   "lines": "1-4"
-  },
-  {
-   "index": 1,
-   "heading": "A flat score is information about the judge or the work",
-   "lines": "5-10"
-  },
-  {
-   "index": 2,
-   "heading": "You haven't checked the judge yet",
-   "lines": "11-14"
-  },
-  {
-   "index": 3,
-   "heading": "If the model stops fabricating, what is your judge for?",
-   "lines": "15-20"
-  }
- ],
- "rules_evaluated": [
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 1,
-   "rule_lead": "Referent resolution under a sequential deck read.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "PASS",
-   "evidence": "chunk 2 \"You haven't checked the judge yet\": line 13: \"Do that once for every judge you intend to trust\" — closest; \"that\" resolves to \"marked claims against the judge\" in the same sentence (\"You marked claims against the judge in Module 5\"). \"the judge\" on chunks 1-3 is named in chunk 0 lede (line 3). Harm (dangling referent on a wall) absent."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 2,
-   "rule_lead": "Cross-file and positional callbacks.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "PASS",
-   "evidence": "line 13: \"in Module 5\" — closest; names the module by title/number, not by position (\"the opening lecture\"). No positional callback."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 3,
-   "rule_lead": "Every backward reference points at a beat that exists.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "PASS",
-   "evidence": "chunk 2 line 13: \"You marked claims against the judge in Module 5\" — resolves: evaluations.md Big Idea/prework puts the Module 5 judge there, and exercises/eval-loop.md line 67 says \"beside your five marks from Module 5\". Beat exists (hallucination-bakeoff, Module 5)."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 4,
-   "rule_lead": "Live-demo beats survive a text read.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "N/A",
-   "evidence": null,
-   "na_reason": "no live-demo or guess/reveal beat in a 3-slide lecture"
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 5,
-   "rule_lead": "No orphan slides.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "N/A",
-   "evidence": null,
-   "na_reason": "every chunk carries a self-carrying claim; none is a wait-state (chunk 3 has two paragraphs of content)"
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 6,
-   "rule_lead": "Header self-carries at projection distance.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "chunk 1 \"A flat score is information about the judge or the work\": line 7 body says check both, then names what the judge measures; header true. chunk 3 line 15 header is a question, body line 17 answers its terms (judge, cheaper check). No contradiction."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 7,
-   "rule_lead": "LLM-cadence caps.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "Per-chunk read, closest: line 9 \"Sharper framing, a recommendation that commits, a briefing someone reads to the end\" — three noun phrases, each concrete, not anaphora; line 17 \"Every model release... No release so far\" — a pair. No Not-X-Not-Y-Z, no superlative, no number+retraction, no abstraction stack, no empty verb triplet."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 8,
-   "rule_lead": "Internal dialect never lands on a slide.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "PASS",
-   "evidence": "grep over body view: banned/dialect terms (compendium, forcing function, beat, mood, writing surface) not present; closest line 17 \"what good means in your company\" is plain register. No dialect."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 9,
-   "rule_lead": "Emphasis budget — bold is for handles, and go very lightly.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "greps: no bold (**) anywhere in body lines 1-19 (rg -c \"\\*\\*\" on body = 0). Within budget."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 10,
-   "rule_lead": "Presence precedes content — verify against the composed deck, not long-read.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "PASS",
-   "evidence": "Lecture included by evaluations.md line 33 \"[Lecture: When the score stops moving](lectures/when-the-score-stops-moving.md)\" inside a module section, so reaches composed deck via phase--lecture wrapper; slide_count=3 per body-view signals."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 11,
-   "rule_lead": "Numbering — position is computed, content ordinals are linted.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "check-slide-numbering.js --file → \"OK — 1 files, Phase/Step numbering consistent.\" exit 0. No numbered headers."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 12,
-   "rule_lead": "Page geometry dies at the cut; reading order survives.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": true,
-   "verdict": "PASS",
-   "evidence": "check-slide-deixis.js --file → \"OK — 1 files, no page-geometry pointers across the slide cut.\" exit 0."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 13,
-   "rule_lead": "In-deck links work now; whether they EARN their place is open.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "N/A",
-   "evidence": null,
-   "na_reason": "no links in body (signals.has_urls false; no [..](..) in lines 1-19)"
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 14,
-   "rule_lead": "Slide size — 210 words / 6 bullets, and the cap is machine-checked.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "check-slide-size.js --file → \"slides: 3 limits: 210 words / 6 bullets oversized: 0\" exit 0."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 15,
-   "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "Lecture headings are claims/question: line 5 \"A flat score is information about the judge or the work\" (claim), line 11 \"You haven't checked the judge yet\" (claim), line 15 \"If the model stops fabricating, what is your judge for?\" (question, maintainer L29 attests it stays a question). Closest: line 15 is not a declaration; accepted by maintainer note 2026-09-23."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 16,
-   "rule_lead": "A bullet earns its slot or dies — three classes that read as rigour and carry nothing.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "Closest: line 7 first sentence \"A flat score is information about the judge or the work.\" restates the header verbatim (line 5), but \"Check both.\" and the next sentences add the move and the judge scope, so the slide is not a restatement. line 19 \"The rest is yours to name.\" is a handoff, not a header-restating kicker; maintainer L29 keeps it. No bullet earns a cut."
-  },
-  {
-   "compendium": "check_slides.md",
-   "rule_index": 17,
-   "rule_lead": "A retitled slide re-earns its bullets against the new header.",
-   "chunks_flagged": [],
-   "fix_hint": null,
-   "blocking": false,
-   "verdict": "PASS",
-   "evidence": "git diff 4d9c4af2..HEAD: headers and bodies were rewritten together (old body removed, new three-slide body added). Closest: line 11 header \"You haven't checked the judge yet\" body line 13 answers it. No inherited old-header bullets remain."
-  }
- ],
- "suggestions": [
-  {
-   "rule": "check_slides.md §16",
-   "line": 7,
-   "now": "A flat score is information about the judge or the work. Check both.",
-   "proposed": "Check both the judge and the work."
-  }
- ],
- "blocking_findings_count": 0,
- "nonblocking_findings_count": 0,
- "notes": "Prefill parked 0 rows (shape changed), so all 17 rows are mine. Accept-notes: L23 Quality stamp, L26 law moved in (2026-09-24), L29 story blend M6 counter-voice (2026-09-23). Request mentions a 7-module public version; this lecture's module references (Module 5, Module 3) were verified against the current agents-101 evaluations.md and eval-loop.md only; not re-checked against any other module numbering."
+  "class": "slides",
+  "file": "curriculum/lectures/when-the-score-stops-moving.md",
+  "training": "agents-101",
+  "verdict": "PASS",
+  "body_sha": "3e797a7e27ed0310855d29f3466f21bd21b994ad05cd64816d7896f87efb2392",
+  "shape_hash": "b36fd97241733e8a",
+  "chunk_map": [
+    {
+      "index": 0,
+      "heading": "When the score stops moving",
+      "lines": "1-3"
+    },
+    {
+      "index": 1,
+      "heading": "A flat score is information about the judge or the work",
+      "lines": "5-9"
+    },
+    {
+      "index": 2,
+      "heading": "Check every judge you intend to trust",
+      "lines": "11-13"
+    },
+    {
+      "index": 3,
+      "heading": "If the model stops fabricating, what is your judge for?",
+      "lines": "15-17"
+    }
+  ],
+  "rules_evaluated": [
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 1,
+      "rule_lead": "Referent resolution under a sequential deck read.",
+      "verdict": "PASS",
+      "evidence": "chunk 3 \"If the model stops fabricating\u2026\": line 17: \"this judge will find less\" \u2014 closest; \"this judge\" resolves to \"Your judge\" one sentence earlier in-chunk; chunk 1 line 7 \"this judge\" resolves to \"the judge\" named in the header/lede (chunk 0 line 3). Harm (unresolvable referent on a projected slide) absent.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 2,
+      "rule_lead": "Cross-file and positional callbacks.",
+      "verdict": "PASS",
+      "evidence": "chunk 2 \"Check every judge\u2026\": line 13: \"as in Module 5\" \u2014 closest; names the source by module, not by position or \"the earlier lecture\". Module 5 resolves (exercises/hallucination-bakeoff.md). Harm (positional callback that shifts with deck start) absent.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 3,
+      "rule_lead": "Every backward reference points at a beat that exists.",
+      "verdict": "PASS",
+      "evidence": "chunk 2 line 13: \"Mark a few claims yourself and compare them with the judge's verdicts, as in Module 5\" \u2014 M5 exercise has \"## Mark five claims yourself\" (hallucination-bakeoff.md L46) and compares scorer agreement; beat exists. Chunk 0 line 3 \"flagged claims drop toward zero\" refers to the M6 loop just run (evaluations.md L29 eval-loop precedes this lecture at L31).",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 4,
+      "rule_lead": "Live-demo beats survive a text read.",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": [],
+      "na_reason": "no live-demo / guess-before-reveal beat; three declarative slides"
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 5,
+      "rule_lead": "No orphan slides.",
+      "verdict": "PASS",
+      "evidence": "chunk 3 \"If the model stops fabricating\u2026\": lines 15-17 \u2014 shortest chunk; carries a self-contained claim (\"No model release so far has told anyone what good means in your company\"), so not an orphan.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 6,
+      "rule_lead": "Header self-carries at projection distance.",
+      "verdict": "PASS",
+      "evidence": "chunk 1 \"A flat score is information about the judge or the work\": line 7-9 \u2014 closest; body says check both the judge and the work, matching the header literally. Chunk 2 header \"Check every judge you intend to trust\" matches line 13 move. Chunk 3 question header matches its answer-less body per maintainer note L27.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 7,
+      "rule_lead": "LLM-cadence caps.",
+      "verdict": "PASS",
+      "evidence": "Read each chunk for sub-items: no \"Not X. Not Y. Z.\" (grep \"Not \" \u2192 0 body hits); no anaphora triple; line 9 \"sharper framing, a recommendation that commits, or a project plan\" is a noun list of three, not epistrophe; no superlatives; no number+retraction; no abstraction-noun stack; no verb triplet. Closest: line 9 list \u2014 each leg concrete.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 8,
+      "rule_lead": "Internal dialect never lands on a slide.",
+      "verdict": "PASS",
+      "evidence": "Body vocabulary: judge, claims, score, evidence, project plan \u2014 engineer-room terms from the loop. No surface-as-noun, firing, compendium, beat, mood in body (L1-18). Closest: \"grounded\" (line 7) \u2014 the training's own term from M5/M6, not repo dialect.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 9,
+      "rule_lead": "Emphasis budget \u2014 bold is for handles, and go very lightly.",
+      "verdict": "PASS",
+      "evidence": "bold count in body L1-18 \u2192 0 (no `**`); budget \u22641 per slide, met.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 10,
+      "rule_lead": "Presence precedes content \u2014 verify against the composed deck, not long-read.",
+      "verdict": "PASS",
+      "evidence": "Lecture is included in the module file: curriculum/trainings/agents-101/evaluations.md L31 \"[Lecture: When the score stops moving](lectures/when-the-score-stops-moving.md)\"; renders under .phase--lecture; check-slide-size --file reports slides: 3 (all three ## chunks present in the deck model). Long-read vs deck diff not rendered in this run; unverified mechanically.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 11,
+      "rule_lead": "Numbering \u2014 position is computed, content ordinals are linted.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-numbering.js --file curriculum/lectures/when-the-score-stops-moving.md \u2192 \"OK \u2014 1 files, Phase/Step numbering consistent.\" exit 0; no Phase/Step headers or refs.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 12,
+      "rule_lead": "Page geometry dies at the cut; reading order survives.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-deixis.js --file curriculum/lectures/when-the-score-stops-moving.md \u2192 \"OK \u2014 1 files, no page-geometry pointers across the slide cut.\" exit 0. Closest: line 9 \"When the number stops moving\" \u2014 not a positional pointer.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 13,
+      "rule_lead": "In-deck links work now; whether they EARN their place is open.",
+      "verdict": "N/A",
+      "evidence": null,
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": [],
+      "na_reason": "no in-body links (signals.has_urls false; grep of body for \"](\" \u2192 none)"
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 14,
+      "rule_lead": "Slide size \u2014 210 words / 6 bullets, and the cap is machine-checked.",
+      "verdict": "PASS",
+      "evidence": "node scripts/check-slide-size.js --file curriculum/lectures/when-the-score-stops-moving.md \u2192 \"slides: 3 limits: 210 words / 6 bullets oversized: 0\" exit 0.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 15,
+      "rule_lead": "Heading grammar is the mood switch, and it is load-bearing.",
+      "verdict": "PASS",
+      "evidence": "Lecture headings: \"A flat score is information about the judge or the work\" (claim), \"If the model stops fabricating, what is your judge for?\" (question, maintainer note L27 keeps it a question deliberately). Closest: chunk 2 \"Check every judge you intend to trust\" is imperative on a lecture slide; it is a move-handing header, not a law/consolidation slide, so the claim requirement does not bind.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 16,
+      "rule_lead": "A bullet earns its slot or dies \u2014 three classes that read as rigour and carry nothing.",
+      "verdict": "PASS",
+      "evidence": "Closest: chunk 1 line 7 \"Check both the judge and the work.\" restates the header, but it opens the paragraph that then supplies what each half is (judge measures one thing; grounded-but-vague claims pass), so it frames rather than duplicates. Chunk 3 line 17 \"That part is yours to define.\" closes the slide with the answer the question header promises, not a koan restating the header.",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    },
+    {
+      "compendium": "check_slides.md",
+      "rule_index": 17,
+      "rule_lead": "A retitled slide re-earns its bullets against the new header.",
+      "verdict": "PASS",
+      "evidence": "git diff origin/main..HEAD touches one word (line 9 \"briefing\" \u2192 \"project plan\"); no `##` line changed, so no retitled slide whose bullets still answer an old header. Headers vs bodies match (see rule 6).",
+      "fix_hint": null,
+      "blocking": false,
+      "chunks_flagged": []
+    }
+  ],
+  "suggestions": [],
+  "blocking_findings_count": 0,
+  "nonblocking_findings_count": 0,
+  "notes": "Whole-file judge (pin on Quality line is slides@78d17fc9; ran against full body, diff = one word on line 9, briefing\u2192project plan). Cross-class: maintainer block L24/L27 names headers \"You haven't checked the judge yet\" that no longer exist in the body (body has \"Check every judge you intend to trust\"); stale maintainer prose, not a slides rule. Long-read/deck render diff for rule 10 not run."
 }

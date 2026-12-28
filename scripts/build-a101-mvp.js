@@ -11,6 +11,7 @@ const { createHash } = require('node:crypto');
 const { marked } = require('marked');
 const { JSDOM } = require('jsdom');
 const { createNavigationOverlay, renderCourseNavigation } = require('./a101-mvp-navigation.js');
+const { promptIndex, checkPromptIndex } = require('./a101-prompt-index.js');
 require('../site/layouts/curriculum.js').configureMarked(marked);
 
 const ROOT = path.resolve(__dirname, '..');
@@ -271,6 +272,15 @@ function repackStarter(archive, stage, mapFile, prework, edition = EDITIONS['acm
   else for (const key of teamOnlyPrompts(editionModules(edition))) fs.rmSync(path.join(unpacked, 'prompts', key + '.md'), { force: true });
   fs.writeFileSync(handbook, stripExternalFonts(offline));
   if (pageHtml != null) checkPromptPlaces(pageHtml, fs.readdirSync(path.join(unpacked, 'prompts')));
+  // prework/prompt-index.json: module order, "Prompt N of M" and the prompt
+  // text per runtime, for the a101-prompts mod. Read off the page, checked
+  // against it. Kept out of prompts/, which the agent searches for a pasted
+  // prompt's file name (course-navigation.md).
+  if (pageHtml != null) {
+    const index = promptIndex(pageHtml, edition.workbookUrl);
+    checkPromptIndex(index, fs.readdirSync(path.join(unpacked, 'prompts')), pageHtml);
+    fs.writeFileSync(path.join(unpacked, 'prework/prompt-index.json'), JSON.stringify(index) + '\n');
+  }
 
   // A sorted, nonrecursive file list keeps tar output independent of creation
   // order; fixed mtimes and gzip without a filename preserve repeatable bytes.

@@ -217,5 +217,5 @@
     }
   }
 
-  return { promptOutline: promptOutline, shortView: shortView, install: install, LONG: LONG, CHARS: CHARS };
+  return { promptOutline: promptOutline, shortView: shortView, calloutsOf: calloutsOf, install: install, LONG: LONG, CHARS: CHARS };
 });

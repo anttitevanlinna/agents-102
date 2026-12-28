@@ -6,7 +6,7 @@
 
 **What you do:**
 
-Ask the agent to read Module 2's `memory/` and name the **crux**, Richard Rumelt's term for the one thing that, if solved, releases pressure on everything else. Push back when the first answer restates the problem.
+Finish the last sentence with what you think the **crux** is. The agent tests it against your memory; push back where it misreads you.
 
 {{prompt:name-your-crux-1}}
 
@@ -30,4 +30,4 @@ If the answer only restates the topic, push again. Save when it is good enough.
 **Frameworks:**
 - Rumelt's *Good Strategy / Bad Strategy* — the crux concept. The strategy kernel (diagnosis → guiding policy → coherent actions) shows up later in M3's synthesizer prompt and uses the crux as the diagnosis spine.
 
-**View summary:** You turn a memory full of gathered material into the one question worth answering, Rumelt's crux: the thing that, if solved, releases pressure on everything else. The artifact is a crux file that the retrievers and the synthesis read next.
+**View summary:** You turn a memory full of gathered material into the one question worth answering, Rumelt's crux: the most important part of the challenge that you can actually do something about. The artifact is a crux file that the retrievers and the synthesis read next.

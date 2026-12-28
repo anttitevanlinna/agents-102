@@ -9,15 +9,11 @@ requires:
 produces:
   - id: crux-md
     location: ./crux.md
-callouts:
-  - at: "Rules:"
-    say: Examples of wrong and right answers steer the agent better than adjectives.
 ---
-Look at my challenge memory. Find the load-bearing obstacle: the one thing that, if solved, unlocks the others. Richard Rumelt calls this the "crux."
+Help me find the crux of my challenge, in Richard Rumelt's sense. The word comes from climbing: the crux is the hardest move on the route, the one that decides whether you get up at all. Rumelt uses it for the part of a challenge that matters most and that you can actually do something about. Finding it takes diagnosis: what is really going on beneath the symptoms. A crux is not a goal ("grow revenue"), not a list of problems, and not something out of reach ("the market is slow").
 
-Rules:
-- Not a problem restatement. "We need to build credibility" is a goal, not a crux. "Prospects won't meet us until someone they trust vouches" is a crux: it names the mechanism that blocks everything else.
-- Not a category. "Positioning is unclear" is a category. "Buyers can't tell in 30 seconds whether we sell training or consulting" is specific enough to act on.
-- Test it: if this obstacle moved, would at least three other stuck things release? If not, keep looking. It isn't the crux.
+Read my challenge memory and where I said I was stuck in ./challenge.md. Test what I think below against both: is it the crux, or a goal, a list, a symptom or something out of my reach? If the memory points somewhere deeper, say it in one sentence and show me the lines that point there. I'll push back.
 
-One sentence. Save it to ./crux.md under a `## Crux` heading; show me before saving.
+When we agree, save the crux to ./crux.md under a `## Crux` heading.
+
+I think the crux is:

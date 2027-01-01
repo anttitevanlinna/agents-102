@@ -2,7 +2,7 @@
 // The student's copy of one registry prompt: the body, under the frontmatter
 // fields that say how to run it. A prompt file's other fields are the authoring
 // record (origin, the requires/produces graph, notes to the next author) and
-// stay in the registry.
+// stay in the registry, as does everything from the maintainer marker down.
 //
 //   node scripts/student-prompt.js curriculum/prompts/<key>.md > <out>
 'use strict'
@@ -28,7 +28,9 @@ function studentPrompt(src) {
     }
   }
   if (!kept.some(l => l.startsWith('key:'))) throw new Error('no key field')
-  return '---\n' + kept.join('\n') + '\n---\n' + src.slice(m[0].length)
+  const body = src.slice(m[0].length)
+  const tail = body.indexOf('<!-- maintainer -->')
+  return '---\n' + kept.join('\n') + '\n---\n' + (tail < 0 ? body : body.slice(0, tail).trimEnd() + '\n')
 }
 
 module.exports = { studentPrompt, STUDENT_FIELDS }

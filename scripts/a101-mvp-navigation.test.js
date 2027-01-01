@@ -5,60 +5,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createNavigationOverlay, injectCheckpoint, renderCourseNavigation, COURSE_READING_CUE, EXTRACTION_BOOTSTRAP } = require('./a101-mvp-navigation');
+const { createNavigationOverlay, renderCourseNavigation, COURSE_READING_CUE } = require('./a101-mvp-navigation');
 
 const currentUrl = 'https://training.example/course/index.html#first';
 const nextUrl = 'https://training.example/course/index.html#second';
 const navigation = { currentUrl, nextUrl, nextLabel: 'Continue building' };
-const bootstrap = { ...navigation, key: 'a101-prework-extract-tarball' };
 
-test('preserves request, metadata and maintainer tail while keeping the input hook last', () => {
-  const prefix = '---\nkey: example\nruntime: any\n---\n';
-  const tail = '<!-- maintainer -->\nPrivate authoring notes.\n';
-  const src = prefix + 'Build a page from my profile.\n\nSave it as `module-1/site.html`.\n\nLinkedIn:\n\n' + tail;
-  const output = injectCheckpoint(src, bootstrap);
-  assert.ok(output.startsWith(prefix + 'Build a page from my profile.'));
-  assert.ok(output.endsWith('LinkedIn:\n\n' + tail));
-  assert.ok(output.includes('Save it as `module-1/site.html`.'));
-  assert.ok(output.includes(EXTRACTION_BOOTSTRAP));
-  assert.equal(output.split(COURSE_READING_CUE).length - 1, 1);
-  assert.doesNotMatch(output, /https?:\/\/|Current:|Next:|learning-position\.md|Keep working here|do not start it automatically/);
-  assert.match(output, /Preserve any existing instructions/);
-  assert.doesNotMatch(output, /AGENTS\.md/);
-});
-
-test('preserves a multiline input hook paragraph and CRLF source', () => {
-  const src = 'Make a briefing.\r\n\r\nUse the material I paste here:\r\nMore context:\r\n';
-  const output = injectCheckpoint(src, bootstrap);
-  assert.ok(output.startsWith('Make a briefing.\r\n\r\n' + EXTRACTION_BOOTSTRAP));
-  assert.ok(output.endsWith('Use the material I paste here:\r\nMore context:\r\n'));
-  assert.doesNotMatch(output, /(?<!\r)\n/);
-});
-
-test('keeps a hook on the last line when it shares the first paragraph', () => {
-  const output = injectCheckpoint('Build my page.\nProfile:\n', bootstrap);
-  assert.ok(output.startsWith('Build my page.\n\n' + EXTRACTION_BOOTSTRAP));
-  assert.ok(output.endsWith('\n\nProfile:\n'));
-});
-
-test('appends navigation for a prompt without an input hook', () => {
-  const src = 'Sharpen the file in place.\n\nTell me what changed.\n';
-  const output = injectCheckpoint(src, bootstrap);
-  assert.equal(output, src.trimEnd() + '\n\n' + EXTRACTION_BOOTSTRAP + '\n');
-});
-
-test('ordinary prompts are byte-identical, including open hooks and original whitespace', () => {
-  const source = '---\nkey: ordinary\n---\nBuild my page.\n\nLinkedIn:\n\n';
-  assert.equal(injectCheckpoint(source, { ...navigation, key: 'ordinary' }), source);
+test('the reading cue names the navigation guide', () => {
   assert.equal(COURSE_READING_CUE, 'Read prework/course-navigation.md before helping with Agents 101 work.');
-});
-
-test('rejects invalid absolute URLs, anchors, labels and empty prompts', () => {
-  for (const url of ['/relative#first', 'javascript:alert(1)', 'https://example.com/', 'https://a:b@example.com/#first', 'https://example.com/#bad%20anchor']) {
-    assert.throws(() => injectCheckpoint('Do the work.', { ...navigation, nextUrl: url }));
-  }
-  assert.throws(() => injectCheckpoint('Do the work.', { ...navigation, nextLabel: 'Go\nelsewhere' }));
-  assert.throws(() => injectCheckpoint('', navigation));
 });
 
 function fixture(t) {
@@ -80,7 +34,7 @@ test('creates only overlay prompt files, leaves canonical source unchanged and i
   assert.deepEqual(files, [path.join(overlayDir, 'prompts', 'first.md')]);
   const generated = fs.readFileSync(files[0], 'utf8');
   assert.equal(fs.readFileSync(path.join(prompts, 'first.md'), 'utf8'), src);
-  assert.equal(generated, injectCheckpoint(src, navigation));
+  assert.equal(generated, src, 'the overlay prompt is byte-identical to its source');
   assert.deepEqual(fs.readdirSync(overlayDir), ['prompts']);
   assert.deepEqual(fs.readdirSync(path.join(overlayDir, 'prompts')), ['first.md']);
   createNavigationOverlay(options);
@@ -88,11 +42,12 @@ test('creates only overlay prompt files, leaves canonical source unchanged and i
 });
 
 test('validates every checkpoint before writing output', t => {
-  const { overlayDir, options } = fixture(t);
+  const { prompts, overlayDir, options } = fixture(t);
   const invalid = [
     { ...options.checkpoints[0], key: 'unknown' },
     { ...options.checkpoints[0], key: '../first' },
-    { ...options.checkpoints[0], nextAnchor: '#invalid/path' }
+    { ...options.checkpoints[0], nextAnchor: '#invalid/path' },
+    { ...options.checkpoints[0], nextLabel: 'Go\nelsewhere' }
   ];
   for (const checkpoint of invalid) {
     assert.throws(() => createNavigationOverlay({ ...options, checkpoints: [checkpoint] }));
@@ -101,7 +56,12 @@ test('validates every checkpoint before writing output', t => {
   assert.throws(() => createNavigationOverlay({ ...options, checkpoints: [...options.checkpoints, { ...options.checkpoints[0], key: 'unknown' }] }), /Unknown prompt/);
   assert.throws(() => createNavigationOverlay({ ...options, checkpoints: [...options.checkpoints, ...options.checkpoints] }), /duplicate/);
   assert.equal(fs.existsSync(overlayDir), false);
-  assert.throws(() => createNavigationOverlay({ ...options, workbookUrl: currentUrl }));
+  for (const workbookUrl of [currentUrl, '/relative', 'javascript:alert(1)', 'https://a:b@example.com/', 'https://example.com/a b']) {
+    assert.throws(() => createNavigationOverlay({ ...options, workbookUrl }));
+  }
+  fs.writeFileSync(path.join(prompts, 'first.md'), ' \n');
+  assert.throws(() => createNavigationOverlay(options), /Empty prompt source/);
+  assert.equal(fs.existsSync(overlayDir), false);
 });
 
 test('refuses output into canonical prompt directory or a linked alias', t => {

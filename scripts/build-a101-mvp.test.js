@@ -9,7 +9,7 @@ const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { retitleTrainerDemos, dropSlidesSaidByCallouts, WORKBOOK_URL, stripExternalFonts, applyLoaderFraming, preworkSection, moveContentsAfterPrework, prependOfflinePrework, versionStarterDownload, SETUP_SCRIPT } = require('./build-a101-mvp.js');
-const { renderCourseNavigation, COURSE_READING_CUE, EXTRACTION_BOOTSTRAP } = require('./a101-mvp-navigation.js');
+const { renderCourseNavigation, COURSE_READING_CUE } = require('./a101-mvp-navigation.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DELIVERY = path.join(ROOT, 'curriculum/delivery/agents-101-mvp');
@@ -271,7 +271,6 @@ test('ACME edition builds a complete learner route with edition-local downloads 
     extractionBlock.querySelector('.copy-btn').click();
     await Promise.resolve();
     assert.equal(copied.at(-1), extractionBlock.querySelector('code').textContent.trimEnd());
-    assert.ok(copied.at(-1).includes(EXTRACTION_BOOTSTRAP), 'extraction alone installs the course context loader');
     assert.doesNotMatch(prework.textContent, /Customize|Read CLAUDE\.md before working in this folder/);
     const attachSteps = prework.querySelector('.rt-cowork .folder-intro');
     assert.match(attachSteps.textContent, /make a folder called agents-101 in Documents and add that folder to the session/, 'Cowork learners get the outcome, not a click list');
@@ -319,9 +318,7 @@ test('ACME edition builds a complete learner route with edition-local downloads 
       assert.ok(document.getElementById(checkpoint.currentAnchor.replace(/^#/, '')), `current anchor exists: ${checkpoint.currentAnchor}`);
       assert.ok(document.getElementById(checkpoint.nextAnchor.replace(/^#/, '')), `next anchor exists: ${checkpoint.nextAnchor}`);
     }
-    const bootstraps = promptTexts.filter(text => text.includes(COURSE_READING_CUE));
-    assert.ok(bootstraps.length > 0);
-    assert.ok(bootstraps.every(text => text.startsWith('Download the course files') && text.split(COURSE_READING_CUE).length === 2), 'only extraction runtime variants carry one course bootstrap each');
+    assert.ok(promptTexts.every(text => !text.includes(COURSE_READING_CUE)), 'the reading cue ships in the starter, never in a prompt');
     const archiveLinks = [...document.querySelectorAll('a[href]')]
       .map(anchor => anchor.getAttribute('href')).filter(href => href.includes('agents-101-starter.tar.gz'));
     assert.ok(archiveLinks.length);
@@ -346,8 +343,9 @@ test('ACME edition builds a complete learner route with edition-local downloads 
     const archive = path.join(trainingDir, 'agents-101-starter.tar.gz');
     const listing = execFileSync('tar', ['tzf', archive], { encoding: 'utf8', env });
     assert.doesNotMatch(listing, /(?:^|\/)\.(?:claude|agents)(?:\/|$)/m);
-    assert.doesNotMatch(listing, /^\.\/(?:CLAUDE|AGENTS)\.md$/m);
+    assert.doesNotMatch(listing, /^\.\/AGENTS\.md$/m);
     execFileSync('tar', ['xzf', archive, '-C', unpacked], { env });
+    assert.equal(fs.readFileSync(path.join(unpacked, 'CLAUDE.md'), 'utf8'), COURSE_READING_CUE + '\n', 'the starter plants the reading cue and nothing else');
     assert.equal(fs.readFileSync(path.join(unpacked, 'prework/snake.html'), 'utf8'), firstGame, 'later starter extraction preserves the game already built');
     const baselineFileBody = fs.readFileSync(path.join(unpacked, 'prompts/personal-site-with-guardrails-1.md'), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').trimEnd();
     assert.equal(baselineCopy, baselineFileBody, 'rendered Copy and local starter carry the identical checkpoint prompt body');
@@ -380,7 +378,7 @@ test('ACME edition builds a complete learner route with edition-local downloads 
         assert.equal(offlinePrework.outerHTML, expectedPrework.window.document.getElementById('prework').outerHTML, 'offline setup uses the same renderer output; only links to missing companion sections point online');
       } finally { expectedPrework.window.close(); }
       for (const link of offlinePrework.querySelectorAll('a[href^="#"]')) assert.ok(offline.window.document.getElementById(link.getAttribute('href').slice(1)), `offline local link resolves: ${link.getAttribute('href')}`);
-      assert.ok(offlineHtml.includes('Make me a Snake game and link to the file here.') && offlineHtml.indexOf('Make me a Snake game and link to the file here.') < offlineHtml.indexOf('Download the course files into this folder'));
+      assert.ok(offlineHtml.includes('Make me a Snake game and link to the file here.') && offlineHtml.indexOf('Make me a Snake game and link to the file here.') < offlineHtml.indexOf('Download the course files from '));
       assert.ok(offlinePrework.compareDocumentPosition(offline.window.document.getElementById('theory-m1')) & offline.window.Node.DOCUMENT_POSITION_FOLLOWING);
       assert.equal(offlinePrework.querySelectorAll('.walkthrough-media').length, 3);
       const setupScript = offline.window.document.querySelector('script[data-a101-setup]');
@@ -389,12 +387,8 @@ test('ACME edition builds a complete learner route with edition-local downloads 
     } finally { offline.window.close(); }
     for (const checkpoint of checkpoints) {
       const prompt = fs.readFileSync(path.join(unpacked, 'prompts', `${checkpoint.key}.md`), 'utf8');
-      if (checkpoint.key === 'a101-prework-extract-tarball') assert.ok(prompt.includes(EXTRACTION_BOOTSTRAP));
-      else {
-        const canonical = fs.readFileSync(path.join(ROOT, 'curriculum/prompts', `${checkpoint.key}.md`), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').split('<!-- maintainer -->')[0].trimEnd();
-        assert.equal(prompt.replace(/^---\n[\s\S]*?\n---\n/, '').trimEnd(), canonical, `ordinary archive prompt stays canonical: ${checkpoint.key}`);
-        assert.ok(!prompt.includes(COURSE_READING_CUE));
-      }
+      const canonical = fs.readFileSync(path.join(ROOT, 'curriculum/prompts', `${checkpoint.key}.md`), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').split('<!-- maintainer -->')[0].trimEnd();
+      assert.equal(prompt.replace(/^---\n[\s\S]*?\n---\n/, '').trimEnd(), canonical, `archive prompt stays canonical: ${checkpoint.key}`);
       assert.ok(!prompt.includes(WORKBOOK_URL), `return URL belongs in context file: ${checkpoint.key}`);
       assert.doesNotMatch(prompt, /Current:|Next:|prework\/learning-position\.md/);
       assert.ok(guide.includes(`${WORKBOOK_URL}${checkpoint.currentAnchor}`));

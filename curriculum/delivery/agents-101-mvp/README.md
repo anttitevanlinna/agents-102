@@ -18,11 +18,11 @@ A Mac/Windows setup picker appears before the first folder step. It detects the 
 
 Two text-only video placeholders cover folder selection and adding the course files. The captions identify the steps each planned video will show.
 
-`course-navigation.md` ships at `prework/course-navigation.md`; the builder appends one return row per distinct task in `checkpoints.json`. The four calendar variants share one row; Modules 2 to 8 each return on their debrief. A row tagged `module` is dropped by an edition that leaves that module out. The guide owns navigation, completion distinctions and local position recovery. Canonical exercise prompts remain unchanged except for the edition's starter-extraction overlay.
+`course-navigation.md` ships at `prework/course-navigation.md`; the builder appends one return row per distinct task in `checkpoints.json`. The four calendar variants share one row; Modules 2 to 8 each return on their debrief. A row tagged `module` is dropped by an edition that leaves that module out. The guide owns navigation, completion distinctions and local position recovery. Every prompt ships as its canonical source reads.
 
 In Cowork, the learner receives the game in the session. The learner looks for the file or game board in the reply. The next activity saves the same game to `prework/snake.html` in the learner’s folder. CLI and other local runtimes use the canonical local-file request. Until starter setup is complete, the learner bookmarks their workbook section to resume manually. Extracting the starter preserves the game.
 
-After extraction, the request adds the course-only reading cue `Read prework/course-navigation.md before helping with Agents 101 work.` to `CLAUDE.md`, preserving existing instructions. It reads the guide and returns the learner to the calendar exercise. Pause and Resume explicitly name the guide once it is available.
+The starter carries a root `CLAUDE.md` with one line, the course-only reading cue `Read prework/course-navigation.md before helping with Agents 101 work.` The prompt says nothing about it. Pause and Resume explicitly name the guide once it is available.
 
 This is an explicitly authorized ACME-edition exception to the canonical empty-root start. It changes the delivery architecture; it does not relax the evidence required by the onboarding outcomes. The learner still authors actual working rules in the Module 2 debrief and preserves the navigation cue there.
 

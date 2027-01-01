@@ -10,7 +10,7 @@ const { gzipSync } = require('node:zlib');
 const { createHash } = require('node:crypto');
 const { marked } = require('marked');
 const { JSDOM } = require('jsdom');
-const { createNavigationOverlay, renderCourseNavigation } = require('./a101-mvp-navigation.js');
+const { createNavigationOverlay, renderCourseNavigation, COURSE_READING_CUE } = require('./a101-mvp-navigation.js');
 const { promptIndex, checkPromptIndex } = require('./a101-prompt-index.js');
 require('../site/layouts/curriculum.js').configureMarked(marked);
 
@@ -266,6 +266,8 @@ function repackStarter(archive, stage, mapFile, prework, edition = EDITIONS['acm
     if (fs.existsSync(path.join(unpacked, name))) throw new Error(`Prewritten root instructions must not ship: ${name}`);
   }
   fs.copyFileSync(mapFile, path.join(unpacked, 'prework/course-navigation.md'));
+  // The one root instruction the starter carries: where the navigation guide is.
+  fs.writeFileSync(path.join(unpacked, 'CLAUDE.md'), COURSE_READING_CUE + '\n');
   const handbook = path.join(unpacked, 'agents-101-handbook.html');
   let offline = prependOfflinePrework(applyLoaderFraming(fs.readFileSync(handbook, 'utf8'), { required: false }), prework, edition.workbookUrl);
   if (edition.open) offline = addLicenceLine(dropTeamModules(offline, unpacked));

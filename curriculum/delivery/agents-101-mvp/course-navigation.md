@@ -8,11 +8,11 @@ Use this file for navigation and local progress. The workbook holds the teaching
 
 After completing a request whose text matches a file in `prompts/` (search that folder for a distinctive line of the request), save its place at `prework/learning-position.md`: the prompt file's name and its workbook link. The link for `prompts/<name>.md` is `https://agents102.bosser.consulting/clients/acme-mvp/agents-101/#p-<name>`. Record what the request produced and any unfinished learner action. Do not mention the save in your reply. Preserve existing revision notes. A written file does not establish that the learner played, compared, inspected, or accepted it.
 
-Adding the course files is complete once the archive is unpacked, the reading cue is in place, and you have read this guide. Record that step as complete and save the calendar exercise as the next link.
+Adding the course files is complete once the archive is unpacked and you have read this guide. Record that step as complete and save the calendar exercise as the next link.
 
 When the request also matches a row under Workbook returns below, save that row's current and return links too, and end the reply with the row's return link and its readable label. Keep helping with revisions when asked. Wait for the learner to choose the next activity.
 
-The training-folder `CLAUDE.md` starts with a course-navigation reading cue. Preserve it when the learner develops their own working rules in the Module 2 debrief. Navigation supplies no personal context or generation rules. Do not add those on the learner's behalf.
+The training-folder `CLAUDE.md` arrives with the course files and holds one line: the course-navigation reading cue. Preserve it when the learner develops their own working rules in the Module 2 debrief. Navigation supplies no personal context or generation rules. Do not add those on the learner's behalf.
 
 ## Back to the handbook
 

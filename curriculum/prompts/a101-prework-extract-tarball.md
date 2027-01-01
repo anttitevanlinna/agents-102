@@ -8,7 +8,7 @@ requires:
     source: external
 produces:
   - id: working-tree-scaffold
-    location: working dir (prework/, memory/, sources/, agents/, module-4/policies/)
+    location: working dir (CLAUDE.md, prework/, memory/, sources/, agents/, module-4/policies/)
     consumed-by:
       - module:getting-going
       - module:building-agent-systems
@@ -16,19 +16,8 @@ produces:
       - module:security
 ---
 
-Download the course files into this folder and unpack them. Use the shell:
-
-  curl -fLO <CONTENT_URL>
-  tar xzf agents-101-starter.tar.gz
-
-If `agents-101-starter.tar.gz` is already in the folder, skip the download. If the download fails, say why in one line and wait: I will download it in my browser and drag it into this folder.
-
-(Leave `agents-101-starter.tar.gz` behind after unpacking. It is harmless.)
-
-Then list what's in the folder and confirm these folders exist:
-prework/, memory/, sources/, agents/, and module-4/policies/.
-If tar is not available, tell me what error you got.
+Download the course files from <CONTENT_URL> and unpack them in this folder. Then show me what's in it.
 
 <!-- maintainer -->
 
-Approval: prompt-ok Antti 2026-11-25 (home-to-M1 card batch). Body = his curl version of 2026-11-18 without the username and password line, which the free edition has no use for.
+Approval: Antti 2026-12-31, prompt walk card 1 ("should be in planted claude.md and not in prompt. Otherwise OK"). Cue line for prework/course-navigation.md ships as `CLAUDE.md` in the handbook editions' starter archive; a blocked download is the agent's to explain, and the page under the prompt gives the by-hand route.

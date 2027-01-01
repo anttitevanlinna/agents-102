@@ -6,9 +6,6 @@ const path = require('node:path');
 const ANCHOR = /^[a-z0-9][a-z0-9_-]*$/i;
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COURSE_READING_CUE = 'Read prework/course-navigation.md before helping with Agents 101 work.';
-const EXTRACTION_KEY = 'a101-prework-extract-tarball';
-const EXTRACTION_BOOTSTRAP = 'For course navigation, add this line to the `CLAUDE.md` file in this folder if it is not already there: '
-  + COURSE_READING_CUE + ' Preserve any existing instructions. Then read that navigation file.';
 
 function absoluteUrl(value, { fragment = true } = {}) {
   if (typeof value !== 'string' || /[\s\x00-\x1f<>`()[\]]/.test(value)) {
@@ -39,40 +36,14 @@ function anchor(value) {
   return value.replace(/^#/, '');
 }
 
-// Keep the normal request first and the learner's trailing input hook last.
-function injectCheckpoint(src, { currentUrl, nextUrl, nextLabel, key }) {
+// Learner work requests ship byte-identical to their canonical prompt sources.
+// The course context travels in the starter's CLAUDE.md, never in a prompt.
+function checkedPrompt(src, { currentUrl, nextUrl, nextLabel }) {
   if (typeof src !== 'string' || !src.trim()) throw new Error('Empty prompt source');
   absoluteUrl(currentUrl);
   absoluteUrl(nextUrl);
   label(nextLabel);
-  // Only installation bootstraps the course context. All later learner work
-  // requests remain byte-identical to their canonical prompt sources.
-  if (key !== EXTRACTION_KEY) return src;
-  const newline = src.includes('\r\n') ? '\r\n' : '\n';
-  const frontmatter = src.match(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/);
-  const prefix = frontmatter ? frontmatter[0] : '';
-  const remaining = src.slice(prefix.length);
-  const tailAt = remaining.indexOf('<!-- maintainer -->');
-  const body = tailAt < 0 ? remaining : remaining.slice(0, tailAt);
-  const tail = tailAt < 0 ? '' : remaining.slice(tailAt);
-  const trimmed = body.trimEnd();
-  if (!trimmed.trim()) throw new Error('Empty prompt body');
-
-  const cue = EXTRACTION_BOOTSTRAP;
-
-  let insertion = trimmed.length;
-  // A final colon paragraph is the open hook for text pasted by the learner.
-  if (/:[ \t]*$/.test(trimmed)) {
-    const paragraphBreaks = [...trimmed.matchAll(/\r?\n[ \t]*\r?\n/g)];
-    const lastBreak = paragraphBreaks.at(-1);
-    insertion = lastBreak ? lastBreak.index + lastBreak[0].length : trimmed.lastIndexOf('\n') + 1;
-    if (insertion === 0) throw new Error('Cannot insert navigation before a hook-only prompt');
-  }
-  const before = trimmed.slice(0, insertion).trimEnd();
-  const after = trimmed.slice(insertion);
-  return prefix + before + newline + newline + cue
-    + (after ? newline + newline + after : '')
-    + newline + (tail ? newline + tail : '');
+  return src;
 }
 
 function prospectiveRealPath(value) {
@@ -115,8 +86,7 @@ function createNavigationOverlay({ root, overlayDir, workbookUrl, checkpoints })
     if (fs.existsSync(destination) && fs.lstatSync(destination).isSymbolicLink()) {
       throw new Error('Overlay prompt destination must not be a symlink');
     }
-    const text = injectCheckpoint(fs.readFileSync(source, 'utf8'), {
-      key,
+    const text = checkedPrompt(fs.readFileSync(source, 'utf8'), {
       currentUrl: workbookUrl + '#' + anchor(currentAnchor),
       nextUrl: workbookUrl + '#' + anchor(nextAnchor),
       nextLabel
@@ -151,4 +121,4 @@ function renderCourseNavigation(template, { workbookUrl, checkpoints }) {
   return template.trimEnd() + '\n\n## Workbook returns\n\n| Completed request | Current section | Return after request |\n| --- | --- | --- |\n' + rows.join('\n') + '\n';
 }
 
-module.exports = { createNavigationOverlay, injectCheckpoint, renderCourseNavigation, COURSE_READING_CUE, EXTRACTION_BOOTSTRAP };
+module.exports = { createNavigationOverlay, renderCourseNavigation, COURSE_READING_CUE };

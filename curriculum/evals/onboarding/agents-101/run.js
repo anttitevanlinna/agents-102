@@ -142,7 +142,7 @@ function material(html) {
     return found;
   };
   const prompts = {
-    extract: find('Extract the starter tarball'), baseline: find('Build me a one-page personal site'),
+    extract: find('Download the course files from'), baseline: find('Build me a one-page personal site'),
     pause: find('Help me pause Agents 101'), resume: find('Help me resume Agents 101'),
     snake: cliSnake?.textContent.trimEnd() || find('Build me a snake game'), package: find('Write a rules file'), critic: find('First ask me which line on my site')
   };
@@ -179,8 +179,8 @@ function contractChecks(edition, content, out) {
     catch (error) { rows.push({ outcome, id, status: 'fail', reason: error.message }); }
   };
   const files = snapshot(unpacked);
-  const noRoot = !files['CLAUDE.md'] && !files['AGENTS.md'];
-  check('ONB-01', 'rendered-start', () => content.anchors.includes('start-learning') && content.anchors.includes('prework') && noRoot);
+  const plantedRoot = Boolean(files['CLAUDE.md']) && read(path.join(unpacked, 'CLAUDE.md')) === NAVIGATION_LOADER && !files['AGENTS.md'];
+  check('ONB-01', 'rendered-start', () => content.anchors.includes('start-learning') && content.anchors.includes('prework') && plantedRoot);
   check('ONB-02', 'starter-homes', () => ['prework', 'memory', 'sources', 'agents', 'module-4/policies'].every(name => fs.statSync(path.join(unpacked, name)).isDirectory()));
   check('ONB-02', 'repeat-extraction-preserves-work', () => {
     write(path.join(unpacked, 'module-1/site.html'), 'Learner-owned output.');
@@ -195,7 +195,7 @@ function contractChecks(edition, content, out) {
     const bootstrap = ['CLAUDE.md', 'AGENTS.md'].filter(name => fs.existsSync(path.join(unpacked, name))).map(name => read(path.join(unpacked, name))).join('\n');
     return routeClosed(cp, body, guide, content.anchors, bootstrap || content.prompts.extract);
   }));
-  check('ONB-04', 'learner-owned-context', () => noRoot && !Object.keys(files).some(name => /^(?:\.claude|\.agents|module-1)\//.test(name)) && ['memory', 'sources', 'agents'].every(name => fs.readdirSync(path.join(out, 'contract-learner', name)).filter(entry => !['.keep', 'learner-note.md'].includes(entry)).length === 0) && content.prompts.baseline.endsWith('LinkedIn:'));
+  check('ONB-04', 'learner-owned-context', () => plantedRoot && !Object.keys(files).some(name => /^(?:\.claude|\.agents|module-1)\//.test(name)) && ['memory', 'sources', 'agents'].every(name => fs.readdirSync(path.join(out, 'contract-learner', name)).filter(entry => !['.keep', 'learner-note.md'].includes(entry)).length === 0) && content.prompts.baseline.endsWith('LinkedIn:'));
   check('ONB-05', 'pause-payload-available', () => content.anchors.includes('pause-learning') && content.prompts.pause.startsWith('Help me pause Agents 101'));
   check('ONB-06', 'resume-payload-available', () => content.anchors.includes('resume-learning') && content.prompts.resume.startsWith('Help me resume Agents 101'));
   check('ONB-07', 'fallback-targets-exist', () => ['prework', 'resume-learning', 'start-learning'].every(anchor => content.anchors.includes(anchor)));

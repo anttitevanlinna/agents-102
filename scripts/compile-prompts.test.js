@@ -147,10 +147,10 @@ test('Agents 101 security skill installs once at the selected project-skills pat
   const author = registry['author-security-skill-3'];
   const install = registry['author-security-skill-4'];
 
-  assert.match(author.runtimeVariants.cli.text, /\.claude\/skills\/agent-audit\/SKILL\.md/);
-  assert.match(author.runtimeVariants['codex-cli'].text, /\.agents\/skills\/agent-audit\/SKILL\.md/);
-  assert.match(author.runtimeVariants['copilot-cli'].text, /\.agents\/skills\/agent-audit\/SKILL\.md/);
-  assert.doesNotMatch(author.runtimeVariants['codex-cli'].text, /Claude|~\/\.claude/);
+  assert.match(install.runtimeVariants.cli.text, /\.claude\/skills\/agent-audit\//);
+  assert.match(install.runtimeVariants['codex-cli'].text, /\.agents\/skills\/agent-audit\//);
+  assert.match(install.runtimeVariants['copilot-cli'].text, /\.agents\/skills\/agent-audit\//);
+  for (const prompt of [author, install]) assert.doesNotMatch(prompt.runtimeVariants['codex-cli'].text, /Claude|~\/\.claude/);
   assert.deepEqual(Object.keys(install.runtimeVariants), [
     'desktop', 'cli', 'codex-desktop', 'codex-cli', 'copilot-app', 'copilot-cli'
   ]);

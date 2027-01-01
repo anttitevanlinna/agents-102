@@ -6,7 +6,7 @@
 
 **What you do:**
 
-You run a benchmark on your own briefing: 30 claims, four detection methods, and a scorer that checks each claim against the evidence. Keep the method that scores best, or the best two together. The winner becomes your judge file.
+You run a benchmark on your own briefing: 30 claims, four detection methods, and a scorer that checks each claim against the evidence. Keep the method that scores best. The winner becomes your judge file.
 
 ## Phase 1: The target and the benchmark
 
@@ -57,7 +57,6 @@ A fifth agent, the scorer, scores the four detector files against the 30 claims:
 
 - precision: of what the detector flagged, how much was ungrounded?
 - recall: of the ungrounded claims, how many did the detector catch?
-- coverage: did the detector look at the claim pool?
 
 {{prompt:hallucination-bakeoff-5}}
 
@@ -79,7 +78,7 @@ The agent then asks which row surprised you most. Answer in one sentence.
 
 *10 min*
 
-Keep the winner, or the two-method ensemble. Save it as a judge file: a named, reusable prompt you can run against any briefing.
+Keep the winner. Save it as a judge file: a named, reusable prompt you can run against any briefing.
 
 {{prompt:hallucination-bakeoff-8}}
 

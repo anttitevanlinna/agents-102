@@ -45,7 +45,7 @@ Each round the agent turns the work into sharper rules and drops what the work d
 
 ## Get a cold read
 
-**Then get a cold read.** The agent asks for your own picks first, then starts a second, independent agent that sees only the site.
+You pick first. Then a second agent, the critic, reads the site cold.
 
 {{prompt:a101-m1-debrief-cold-critic}}
 

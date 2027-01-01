@@ -48,7 +48,7 @@ Say in one sentence what you believe about work. A rough try is enough. The agen
 
 *8 min*
 
-List 3-5 strengths, one line each. They set what the site claims about you.
+List 3-5 strengths a close colleague would name, one line each. They set what the site claims about you.
 
 {{prompt:personal-site-with-guardrails-4}}
 

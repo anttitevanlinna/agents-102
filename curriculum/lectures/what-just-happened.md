@@ -6,9 +6,9 @@
 
 The rules file keeps what context the agent needs, what generic looks like, what a stronger pass does differently, and which rule should survive into the next session.
 
-## Why the agent went easy on its own site
+## Why the agent goes easy on its own work
 
-When the agent picked three generic claims in its own site, the picks were mild.
+Ask the agent what's wrong with its own work and you get a mild answer.
 
 The LLM is tuned to be helpful and agreeable, and that holds when it grades its own work. A self-review is the same kind of output as the work it reviews.
 

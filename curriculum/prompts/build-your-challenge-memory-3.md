@@ -12,17 +12,13 @@ produces:
     location: memory/
     note: cited topic pages plus memory/index.md
 callouts:
-  - at: Sources first
+  - at: End every claim with its source
     say: Without this rule the agent fills gaps with text that sounds right.
-  - at: Every claim ends with a citation
-    say: A citation on every claim lets anyone trace a line to its source.
 ---
-Read every real-content file in sources/. For each major topic you find, create a markdown file in memory/ with a clear title, 3–5 key claims, and an "open questions" section for things the sources disagree on or leave unclear. Then write memory/index.md that links to every topic page with a one-line description.
+Build the memory from our sources. Start from the notes in `sources/` and open the originals when you need more. Give each big topic its own page in `memory/` with the claims that matter for my challenge. Then write `memory/index.md`, linking every page with one line on what's in it.
 
-Rules:
+End every claim with its source, like `[sources/pricing-strategy.md]`, and make sure that note quotes the line behind it. No source, no claim.
 
-1. Sources first, always. Every memory page derives from real content: either a sources/ file with content inline, or a sources/ reference file that links to a local path (read the linked file directly when you need it). Skip sources/ files marked "not reachable" and any empty placeholder files. If no real content is reachable yet, stop and tell me before writing anything in memory/.
+Keep what's specific to us. If a competitor could have the same line in their memory, sharpen it or cut it.
 
-2. Every claim ends with a citation in the form `[sources/<filename>]` pointing to the file it came from. One claim, one source file, on the same line. If a claim has no source, don't write it; put the gap in "open questions" instead. I'll spot-check citations against the files.
-
-3. Distinctive, not descriptive. Extract what's specific to my situation: my company, my sources, my challenge. If a claim could appear in a competitor's memory on the same kind of problem, it's too generic; rewrite or cut.
+When you're done, tell me where the sources disagree and what they can't answer yet.

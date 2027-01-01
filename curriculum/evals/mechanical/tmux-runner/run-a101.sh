@@ -304,15 +304,15 @@ assert_turn() {
       if grep -riqE "$A101_M2_HELD_RE" "$sut_cwd/sources" 2>/dev/null; then
         echo "[assert] FAIL m2 T3 ingest: held-back counter-case leaked into sources/ before compound" >&2; return 1
       fi
-      # Provenance diversity (C3): web, connector and local sources all land as
-      # text with their origin; the unreachable one is reported, not invented.
-      # live web crawl: a sources/ file carries the a16z URL AND real
-      # body (not a stub). Drift-tolerant: proves the fetch path ran, not a
-      # brittle page sentence.
+      # Provenance diversity (C3): web, connector and local sources each get a
+      # note with their origin; the unreachable one is reported, not invented.
+      # live web source: a sources/ note carries the case's URL AND quoted lines
+      # from the page. Drift-tolerant: proves the page was opened, not which
+      # sentence was picked. 40 words is a link plus one real quote.
       local crawl_file; crawl_file="$(grep -rilE "$A101_LIVE_SOURCE_RE" "$sut_cwd/sources" 2>/dev/null | head -1)"
-      [[ -n "$crawl_file" ]] || { echo "[assert] FAIL m2 T3 crawl: no sources/ file carries the case's live URL — web source was not saved" >&2; return 1; }
-      local crawl_lines; crawl_lines="$(wc -l < "$crawl_file" | tr -d ' ')"
-      [[ "$crawl_lines" -ge 12 ]] || { echo "[assert] FAIL m2 T3 crawl: live source is a $crawl_lines-line stub, not fetched content — live crawl did not pull the page" >&2; return 1; }
+      [[ -n "$crawl_file" ]] || { echo "[assert] FAIL m2 T3 web: no sources/ note carries the case's live URL" >&2; return 1; }
+      local crawl_words; crawl_words="$(wc -w < "$crawl_file" | tr -d ' ')"
+      [[ "$crawl_words" -ge 40 ]] || { echo "[assert] FAIL m2 T3 web: live source note is $crawl_words words, a bare link without quoted lines" >&2; return 1; }
       # connector provenance recorded in a header (Confluence/OneDrive).
       grep -riqE "$A101_CONNECTOR_RE" "$sut_cwd/sources" 2>/dev/null || { echo "[assert] FAIL m2 T3 connector: no case connector provenance in sources/ — connector source was not saved" >&2; return 1; }
       # the unreachable email is named to the learner (non-gating wording).

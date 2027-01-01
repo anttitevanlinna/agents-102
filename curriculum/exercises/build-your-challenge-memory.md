@@ -62,7 +62,7 @@ Then ask the agent to check its own pages for generic claims:
 
 {{prompt:build-your-challenge-memory-4}}
 
-That list is your first quality check.
+Take the rewrites that are true for you. That's your first quality check.
 
 Ask for a plan whenever a task changes many files or builds on earlier steps. Skip the plan when one focused prompt will do.
 

@@ -54,7 +54,7 @@ Read the plan. Does the topic split match how you actually think about your cust
 
 Ask Claude to audit its own pages for generic top claims.
 
-{{prompt:build-your-challenge-memory-4}}
+{{prompt:apt101-d1-soft-pages}}
 
 Could a competitor's memory carry this top claim? If yes, it's soft. That list is your first quality check.
 
@@ -103,7 +103,7 @@ The memory sits still until something reads it. Next, each of you gives it a job
 
 **Role in Day 1:** beat 6, after lunch; each person's own material becomes a memory pointed at the bet. Day 2's overnight digest and every Day 2 prompt read it.
 
-**Reuse:** keys `build-your-challenge-memory-3`, `-4`, `-7`, `-8` (`-5` and `-6` are used in `apt101-send-it-off`; `-9` is not used in this training). Framing in prose: "challenge" = the bet seen from this person's seat; sources come in through this training's own `apt101-d1-curate-sources` and `apt101-d1-ingest-sources`.
+**Reuse:** keys `build-your-challenge-memory-3`, `-7`, `-8` (`-5` and `-6` are used in `apt101-send-it-off`; `-9` is not used in this training). Framing in prose: "challenge" = the bet seen from this person's seat; sources come in through this training's own `apt101-d1-curate-sources` and `apt101-d1-ingest-sources`, and the soft-page check is `apt101-d1-soft-pages`.
 
 **Frameworks:** none named in body; the three layers (sources, memory, rules file) and "sharper, not longer" are named by *Your material is the moat* after, so the take-stock section stops at what each person saw.
 

@@ -7,6 +7,7 @@
 a101_case_dir() {
   local runner_root="$1" case_name="$2"
   case "$case_name" in
+    harbor-rooks) printf '%s\n' "$runner_root/fixtures/agents-101-harbor" ;;
     nordveil) printf '%s\n' "$runner_root/fixtures/agents-101-synthetic" ;;
     finnish-psychologist) printf '%s\n' "$runner_root/fixtures/agents-101-finnish-psychologist" ;;
     *) return 1 ;;
@@ -17,7 +18,7 @@ a101_load_case() {
   local runner_root="$1" case_name="$2"
   local resolved
   resolved="$(a101_case_dir "$runner_root" "$case_name")" || {
-    echo "unknown Agents 101 case: $case_name (expected nordveil or finnish-psychologist)" >&2
+    echo "unknown Agents 101 case: $case_name (expected nordveil, finnish-psychologist, or harbor-rooks)" >&2
     return 2
   }
   [[ -f "$resolved/case.sh" ]] || {

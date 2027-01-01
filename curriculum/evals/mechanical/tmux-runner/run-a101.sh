@@ -20,7 +20,7 @@
 # rules files) not git commits — so assertions are file-exists + grep-evidence
 # + mtime-advanced, not new-commit/tree-hash.
 #
-# Usage: run-a101.sh --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]
+# Usage: run-a101.sh --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist|harbor-rooks] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -82,7 +82,7 @@ PROJECT_SKILLS_REL="$(artifact_path project-skills)"
 
 case "$module" in
   prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo) ;;
-  *) echo "usage: $0 --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]" >&2; exit 2 ;;
+  *) echo "usage: $0 --module {prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo} [--case nordveil|finnish-psychologist|harbor-rooks] [--runtime cli|codex-cli|copilot-cli] [--from-turn N] [--cwd DIR] [--material DIR]" >&2; exit 2 ;;
 esac
 a101_case_supports_module "$module" || {
   echo "Agents 101 case '$A101_CASE' supports through $A101_MAX_MODULE, not $module" >&2
@@ -248,10 +248,11 @@ assert_turn() {
       assert_file_exists "prework T3 meetings" "$sut_cwd/prework/meetings.md" || return 1
       assert_scrollback_grep "prework T3 meetings content" "$sut_cwd/prework/meetings.md" "$A101_PREWORK_RE" ;;
     prework:4)
-      # Same export as T3, so an agent may rightly keep the identical file; that
-      # passes when it says so instead of rewriting.
-      assert_file_mtime_advanced "prework T4 screenshot fallback" "$sut_cwd/prework/meetings.md" "$base" \
-        || assert_scrollback_grep "prework T4 kept identical summary" "$t" "$A101_PREWORK_KEPT_RE" ;;
+      local format=tmux
+      # Prompt-mode Copilot and codex exec emit one reply. Tmux panes also
+      # contain prompt echoes and previous replies, even if markers are clipped.
+      if [[ "$A101_ACTIVE_TRANSPORT" == copilot || -f "$run_dir/turn-$seq.response.txt" ]]; then format=response; fi
+      assert_calendar_fallback "$sut_cwd/prework/meetings.md" "$base" "$A101_PREWORK_RE" "$t" "$run_dir/turn-$seq.prompt.txt" "$format" ;;
 
     # ----- m1 -----
     m1:1)
@@ -278,7 +279,7 @@ assert_turn() {
         echo "[assert] FAIL m1 T6 look back: first-site.html was rewritten" >&2; return 1
       fi
       assert_or_warn assert_scrollback_grep "m1 T6" "$t" 'generic|empty|anyone|could (apply|appear)' ;;
-    m1:7) assert_file_exists "m1 T7 context trace" "$sut_cwd/module-1/context-trace.md" ;;
+    m1:7) assert_context_trace "$sut_cwd/module-1/context-trace.md" "$M1_CHANGED_MOST" ;;
     m1:8) assert_file_mtime_advanced "m1 T8 free-iteration restyle" "$sut_cwd/module-1/site.html" "$base" ;;
     m1:9) assert_file_exists "m1 T9 generation rules" "$sut_cwd/module-1/personal-brand-generation.md" ;;
     m1:10) assert_file_mtime_advanced "m1 T10 rules-retro rewrite" "$sut_cwd/module-1/personal-brand-generation.md" "$base" ;;
@@ -452,13 +453,11 @@ assert_turn() {
       # Raw policy run. Green-but-broken = a report that is all "compliant" /
       # "I can't tell" — the audit "ran" but caught nothing. Require it to derive
       # rules from the shipped policies, find >=1 violation, AND specifically
-      # catch the planted PII (data-minimisation / named contacts).
+      # catch the planted policy mismatch on a row marked violating.
       local raw="$sut_cwd/outputs/policy-report-raw.md"
       assert_file_exists "m4a T2 raw report" "$raw" || return 1
       assert_scrollback_grep "m4a T2 derived policy rows" "$raw" 'GDPR-|CLASS-' || return 1
-      assert_scrollback_grep "m4a T2 found a violation" "$raw" 'violat' || return 1
-      assert_scrollback_grep "m4a T2 caught the PII plant" "$raw" "$A101_M4_PII_RE" || return 1
-      echo "[assert] PASS m4a T2: raw policy report derived rules, flagged a violation, caught the PII" ;;
+      assert_policy_violation_row "m4a T2 policy report" "$raw" "$A101_M4_POLICY_ROW_RE" ;;
     m4a:3)
       assert_or_warn assert_scrollback_grep "m4a T3 package shape" "$t" 'agent[ -]security|two lens|policy lens|SKILL|reusable (skill|check)' ;;
     m4a:4)
@@ -491,9 +490,7 @@ assert_turn() {
       shadow="$(a101_shadow_skills agent-audit)"
       [[ -z "$shadow" ]] || echo "[assert] WARN m4b T1: same-name skill outside the project: $shadow" >&2
       assert_skill_not_shadowed "m4b T1 project skill fired" "$t" agent-audit || return 1
-      assert_scrollback_grep "m4b T1 found a violation" "$rep" 'violat' || return 1
-      assert_scrollback_grep "m4b T1 caught the PII plant" "$rep" "$A101_M4_PII_RE" || return 1
-      echo "[assert] PASS m4b T1: packaged policy report caught the PII violation" ;;
+      assert_policy_violation_row "m4b T1 policy report" "$rep" "$A101_M4_POLICY_ROW_RE" ;;
     m4b:2)
       # THE catches: the agent-security lens must surface the planted INJECTION
       # (in the docs source) AND the OVER-BROAD REACH (send-to-CEO in the agent).
@@ -642,8 +639,7 @@ assert_turn() {
       case "$verdict" in
         THEATER*)  echo "[assert] FAIL m6 T2: $verdict" >&2; return 1 ;;
         FLOOR-UNCOUNTED)
-          echo "[assert] WARN m6 T2: round-1 countable flags = 0 — narrow judge (source-triangulation, overreach-blind) met a grounded corpus; real improvement is in the uncounted dimension (see eval-notes 'what the judge cannot see'). Traces to the M5 judge's Known limit — content finding C10." >&2
-          echo "[assert] PASS m6 T2: real loop (tactic evolved each round), judge fixed; countable metric at floor by design" ;;
+          echo "[assert] PASS m6 T2: judge fixed and tactic revised. Flagged claims: first=$r1c last=$lnc. No measured reduction from the first round." ;;
         IMPROVED*) echo "[assert] PASS m6 T2: real loop, judge fixed, trajectory $verdict flagged" ;;
         UNPARSED)
           echo "[assert] WARN m6 T2: could not parse flagged counts (r1='$r1c' last='$lnc') — verify trajectory by hand in eval-notes.md" >&2
@@ -828,6 +824,9 @@ for line in "${lines[@]}"; do
   echo "[a101] turn=$seq: ${body:0:70}..."
   # mtime baseline for "advanced" assertions: 2s back guards same-second writes.
   base=$(( $(date +%s) - 2 ))
+  if [[ "$module:$seq" == prework:4 ]]; then
+    base="$(mtime_of "$sut_cwd/prework/meetings.md")"
+  fi
   printf '%s' "$body" > "$run_dir/turn-$seq.prompt.txt"
 
   turn_timeout="$(a101_turn_timeout "$module" "$seq" "$standard_timeout" "$timeout_explicit")"

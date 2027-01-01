@@ -10,7 +10,7 @@
 # Reversible: any pre-existing training dir is moved to a timestamped backup,
 # not deleted. Restore command is printed at the end.
 #
-# Usage: arrange-agents-101.sh [--case nordveil|finnish-psychologist] [--cwd DIR] [--material DIR]
+# Usage: arrange-agents-101.sh [--case nordveil|finnish-psychologist|harbor-rooks] [--cwd DIR] [--material DIR]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

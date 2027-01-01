@@ -58,9 +58,16 @@ codex_open() {
   export RUNNER_TMUX_SOCKET="runner-$(basename "$run_dir")"
   codex_prepare_home "$run_dir"
 
-  local codex_bin="${CODEX_BIN:-codex}" launch_cmd
-  printf -v launch_cmd 'env CODEX_HOME=%q %q --no-alt-screen --enable multi_agent_v2 --dangerously-bypass-approvals-and-sandbox -C %q' \
-    "$CODEX_HOME" "$codex_bin" "$CODEX_CWD"
+  local launch_cmd
+  local -a args=(env "CODEX_HOME=$CODEX_HOME" "${CODEX_BIN:-codex}")
+  if [[ -n "${CODEX_RUNNER_MODEL:-}" ]]; then
+    args+=(--model "$CODEX_RUNNER_MODEL")
+  fi
+  if [[ -n "${CODEX_RUNNER_EFFORT:-}" ]]; then
+    args+=(-c "model_reasoning_effort=$CODEX_RUNNER_EFFORT")
+  fi
+  args+=(--no-alt-screen --enable multi_agent_v2 --dangerously-bypass-approvals-and-sandbox -C "$CODEX_CWD")
+  printf -v launch_cmd '%q ' "${args[@]}"
   pane_start "$CODEX_SESSION" "$CODEX_CWD" "$launch_cmd"
   _codex_tui_wait_ready "${CODEX_RUNNER_WARMUP:-30}"
 }

@@ -16,7 +16,9 @@ export CODEX_HOME="$TMP/operator"
 export CODEX_AUTH_SOURCE="$TMP/operator/auth.json"
 export CODEX_BIN="$RUNNER/fixtures/fake-codex-tui"
 export FAKE_CODEX_TUI_LOG="$TMP/args.log"
-export CODEX_RUNNER_WARMUP=1
+export CODEX_RUNNER_WARMUP=5
+export CODEX_RUNNER_MODEL=gpt-6.2-sol
+export CODEX_RUNNER_EFFORT=low
 
 source "$RUNNER/transports/codex-tmux.sh"
 
@@ -25,6 +27,7 @@ codex_open "$TMP/work" "$TMP/run"
 adapter_home="$CODEX_HOME"
 codex_turn "$TMP/prompt.txt" 1 10
 
+grep -Fq -- '--model gpt-6.2-sol -c model_reasoning_effort=low' "$FAKE_CODEX_TUI_LOG"
 grep -q -- '--no-alt-screen' "$FAKE_CODEX_TUI_LOG"
 grep -q -- '--enable multi_agent_v2' "$FAKE_CODEX_TUI_LOG"
 grep -q -- '--dangerously-bypass-approvals-and-sandbox' "$FAKE_CODEX_TUI_LOG"

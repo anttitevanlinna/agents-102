@@ -21,7 +21,7 @@
 # that ran it (--chain-dir) and checks it was THIS training dir; it never
 # arranges, because arranging moves the dir's prior modules to a backup.
 #
-# Usage: chain-agents-101.sh [--case nordveil|finnish-psychologist]
+# Usage: chain-agents-101.sh [--case nordveil|finnish-psychologist|harbor-rooks]
 #          [--from prework|m1|m2|m3|m4a|m4b|m5|m6|m7|m8|solo] [--to ...]
 #          [--runtime cli|codex-cli|copilot-cli] [--chain-dir DIR]
 #          [--no-arrange | --arrange] [--cwd DIR] [--material DIR]

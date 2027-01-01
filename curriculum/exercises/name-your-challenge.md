@@ -18,7 +18,7 @@ Not a fit: *last year's re-org*, *becoming a better leader*, *understanding AI*.
 
 **Write the brief.**
 
-The agent asks you three questions, one at a time, and writes `./challenge.md`.
+The agent asks you one question at a time and writes `./challenge.md`.
 
 {{prompt:name-your-challenge-1}}
 

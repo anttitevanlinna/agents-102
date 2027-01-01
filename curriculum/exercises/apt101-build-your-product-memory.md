@@ -24,7 +24,7 @@ Several prompts read all of `sources/` or `memory/` at once. If one starts readi
 
 Ask Claude to survey what it can reach and ask about your world, then propose a curation plan.
 
-{{prompt:build-your-challenge-memory-1}}
+{{prompt:apt101-d1-curate-sources}}
 
 Answer for your own seat. Push back, sharpen, add what's missing. Hold each item against the door: if it isn't on the *in* list, it isn't in the plan.
 
@@ -34,7 +34,7 @@ Answer for your own seat. Push back, sharpen, add what's missing. Hold each item
 
 Ask Claude to create one file in `sources/` for every source in the plan.
 
-{{prompt:build-your-challenge-memory-2}}
+{{prompt:apt101-d1-ingest-sources}}
 
 Look at Claude's three lists. Anything not reachable stays a reference unless you share the file. Never type or paste content yourself; that's the agent's job. Aim for eight to ten items with real content. Stripping is the one edit you make yourself, in your own editor, before Claude sees the file. Strip what the door says to strip before you share it: names, phone numbers, the customer's company.
 
@@ -103,7 +103,7 @@ The memory sits still until something reads it. Next, each of you gives it a job
 
 **Role in Day 1:** beat 6, after lunch; each person's own material becomes a memory pointed at the bet. Day 2's overnight digest and every Day 2 prompt read it.
 
-**Reuse:** keys `build-your-challenge-memory-1`, `-2`, `-3`, `-4`, `-7`, `-8` (`-5` and `-6` are used in `apt101-send-it-off`; `-9` is not used in this training). Framing in prose: "challenge" = the bet seen from this person's seat; the "revisit after Module 4" line in `-1` is overridden by the door.
+**Reuse:** keys `build-your-challenge-memory-3`, `-4`, `-7`, `-8` (`-5` and `-6` are used in `apt101-send-it-off`; `-9` is not used in this training). Framing in prose: "challenge" = the bet seen from this person's seat; sources come in through this training's own `apt101-d1-curate-sources` and `apt101-d1-ingest-sources`.
 
 **Frameworks:** none named in body; the three layers (sources, memory, rules file) and "sharper, not longer" are named by *Your material is the moat* after, so the take-stock section stops at what each person saw.
 

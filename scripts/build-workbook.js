@@ -242,7 +242,6 @@ const THEORY_HANDBOOK_MANIFEST = {
       'lectures/module-2-prework',
     ]],
     ['M2', [
-      'exercises/name-your-challenge',
       'exercises/build-your-challenge-memory',
       'lectures/compounding',
       'exercises/personal-agent-homework',

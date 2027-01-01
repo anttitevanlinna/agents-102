@@ -9,7 +9,7 @@ requires:
 produces:
   - id: curation-seed
     location: "scrollback"
-    note: "scouting list; read by apt101-d1-the-door and build-your-challenge-memory-1"
+    note: "scouting list; read by apt101-d1-the-door and apt101-d1-curate-sources"
 ---
 Read ./challenge.md. Then ask me where the material on this bet lives in my own work. Ask one question at a time: interview notes, ticket exports, analytics, retro notes, shared folders, and anything else I name.
 

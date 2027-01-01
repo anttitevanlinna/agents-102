@@ -6,7 +6,7 @@ runtime: any
 origin: exercises/build-your-challenge-memory
 requires:
   - id: challenge-sources
-    source: prompt:build-your-challenge-memory-2
+    source: prompt:build-your-challenge-memory-1
 produces:
   - id: challenge-memory
     location: memory/

@@ -7,7 +7,7 @@ requires:
   - id: m7-handover
     source: prompt:share-your-work-handover
   - id: challenge-sources
-    source: prompt:build-your-challenge-memory-2
+    source: prompt:build-your-challenge-memory-1
   - id: m3-curated-memory
     source: prompt:three-retrievers-one-curator-5
   - id: m5-evidence-artifacts

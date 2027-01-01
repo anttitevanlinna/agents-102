@@ -6,23 +6,18 @@ origin: exercises/build-your-challenge-memory
 requires:
   - id: challenge-md
     source: prompt:name-your-challenge-1
-  - id: curation-seed
-    source: prompt:name-your-challenge-2
 produces:
-  - id: curation-plan
-    location: scrollback
-    note: agreed source plan used by the next prompt
+  - id: challenge-sources
+    location: sources/
+    note: one file per agreed source, text plus where it came from
 callouts:
-  - at: Two rules for the plan
-    say: You decide what the agent may read. The agent asks before taking more.
+  - at: Show me what you found
+    say: You decide what goes in. The memory is only as good as what it reads.
+  - at: When we agree
+    say: One file per source lets every later claim point to where it came from.
 ---
-I'm building a knowledge memory for one specific challenge I'm working on. Do this in three steps:
+Find me the sources for a memory about my challenge. Search everything you can reach from here: wiki, docs, mail, chat and the web. Look for people who have done this themselves, too.
 
-1. Check what connectors are enabled right now. Name the ones you can reach (wiki, docs, storage, chat, email) and the ones that would be useful but aren't connected.
+Show me what you found, which ones you'd put in and why, and what you couldn't reach. I'll steer. Leave out anything sensitive: board material, personal mail, customer data, HR records.
 
-2. Then ask me where my work material lives: my team's wiki (whatever the tool), my shared drives and docs, email threads, chat channels, personal notes, favourite practitioner blogs. Get specific: tool names, the 2–3 most relevant spaces/folders, the people I've been talking to about this challenge.
-   Ask one question at a time. Wait for my answer before asking the next. Do not show me the question list.
-
-3. Then propose a curation plan covering three kinds of material: (a) internal knowledge: which searches in which tools, (b) recent work: which threads, folders, decks, (c) outside-in: 2–3 working practitioners or specific articles worth reading (not vendor blogs).
-
-Two rules for the plan. First: only recommend sources I would feel comfortable sharing with an LLM today. If something is likely to be sensitive (board material, personal emails, customer data, HR records), flag it as "skip for now" and leave it out of the plan. Second: curate only the paths and spaces I actually name. If you spot nearby material I didn't name (a sibling folder, other files in the same drive), list what you see and ask before including any of it. Never pull it in on your own. I'll push back where the plan is off.
+When we agree, save each source as its own file in `sources/`: the text, where it came from and why it matters here.

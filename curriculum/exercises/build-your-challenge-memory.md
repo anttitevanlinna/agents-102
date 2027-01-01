@@ -1,48 +1,50 @@
 # Exercise: Build your challenge *memory*
 
-**Time:** 47 minutes.
+**Time:** 57 minutes.
+
+**Session** *(new, "Module 2 - Building agent systems")*
 
 **What you do:**
 
-Build a memory around the challenge in `./challenge.md`: the board paper due in three weeks, the re-org you're shaping. Keep the challenge narrow enough that 5–8 topic pages cover it.
+Pick one real challenge and build a memory around it: a folder of notes and sources the agent reads before answering.
 
-Keep the same session running. The empty `sources/`, `memory/`, and `agents/` folders are in place from prework.
+The empty `sources/`, `memory/`, and `agents/` folders are in place from prework.
 
-## Phase 1: Curate, ingest, build
+## Phase 1: Pin the challenge, find the sources, build the memory
 
-*20 min*
+*30 min*
 
-Phase 1 runs in three steps: the agent helps you plan which sources to use, saves each source or a pointer to it in `sources/`, then builds `memory/` from them.
+**Step 1. Pin the challenge.** Choose an initiative you own and are working on now, one that produces work: a memo, a plan, a decision, a brief, a campaign, a rollout.
+
+Good: *The Q2 pricing redesign: usage-based vs. seats, pilot cohort, sales briefing.*
+
+Not a fit: *last year's re-org*, *becoming a better leader*, *understanding AI*.
+
+The agent asks you one question at a time and writes `./challenge.md`.
+
+{{prompt:name-your-challenge-1}}
+
+If the brief doesn't sound like what keeps you up at night, tell the agent what to change. Keep the scope narrow. A memory about "our company" collects everything and sharpens nothing.
+
+## Find the sources
+
+**Step 2. Find the sources.** The agent searches what it can reach and shows you what it found. You steer.
 
 **Always comply with your company's AI policy.** Its rules on what can go through an LLM hold here. If in doubt, check before uploading.
 
 **Ease yourself in.** Bring only what you'd share with a smart assistant without a second thought. If a thread, deck or doc feels sensitive, skip it.
 
-## Approve the plan before the files change
-
-Several steps here re-read `sources/` or `memory/` and rewrite many files. Ask the agent for a plan first.
-
-If the agent starts reading before it shows the plan, stop it, narrow the task, and say *"continue"*. For something simple, set a limit: *"10 sources max"*.
-
----
-
-## Curate the source plan
-
-**Step 1. Curate.** The agent checks which sources it can reach and asks where your material lives.
+**What the agent reads.** <span class="rt-cli">The CLI agent reads any path you name; use absolute paths outside the training folder.</span><span class="rt-desktop">The desktop agent reads files you attach; attach outside sources before sending.</span><span class="rt-cowork">The agent reads your selected working folders; add a folder or attach a file for one message.</span>
 
 {{prompt:build-your-challenge-memory-1}}
 
-Push back on the plan: sharpen it, add what's missing.
+Sharpen the list and add what's missing. Aim for 8–10 sources. If the agent can't reach one you want, share the file.
 
-## Ingest the sources
+## Approve the plan before the files change
 
-**Step 2. Ingest.** The agent saves the content of each source in `sources/`.
+The next steps re-read `sources/` or `memory/` and rewrite many files. Ask the agent for a plan first.
 
-**What the agent reads.** <span class="rt-cli">The CLI agent reads any path you name; use absolute paths outside the training folder.</span><span class="rt-desktop">The desktop agent reads files you attach; attach outside sources before sending.</span><span class="rt-cowork">The agent reads your selected working folders; add a folder or attach a file for one message.</span>
-
-{{prompt:build-your-challenge-memory-2}}
-
-The agent reports three lists: saved as content, linked by local path, and not reachable. Aim for 8–10 items across the first two. The third list is usually empty. To include an item from it, share the file with the agent.
+If the agent starts reading before it shows the plan, stop it, narrow the task, and say *"continue"*. For something simple, set a limit: *"10 sources max"*.
 
 ## Build the memory under a plan
 
@@ -135,20 +137,23 @@ This was **Recipe 2**: sources, memory, rules file. For your next challenge, the
 
 **Trainer artifacts required (must exist before training day):**
 - Working directory: `sources/`, `memory/`, `agents/` already in place from prework (empty). No starter `CLAUDE.md` at root — student writes it in the Module 2 Debrief from session evidence (per `curriculum/CLAUDE.md` Material Distribution rule).
-- Opener exercise (`name-your-challenge.md`) runs first in Module 2 — produces `./challenge.md`, which this exercise keys off
+- Step 1 produces `./challenge.md`; everything after keys off it. Prework hands over only the nudge ("bring a live challenge"), since students skip prework.
 - Prework: Confluence + OneDrive connectors configured in Claude Code before the session (separate prework item)
 
 **Plug points:**
 - The challenge itself — participant-chosen. Sponsor may suggest a shared challenge theme if a cohort needs more cohesion (e.g., "everyone picks a challenge related to our Q3 OKR").
 - Internal wiki tool — Confluence is the default; Notion, SharePoint wiki, Guru, or similar all work. Swap the prompt language to match.
-- Practitioner sources — the Phase 1 curation prompt asks Claude to suggest; trainer can pre-curate a reading list for common challenge types if the cohort is time-pressed.
+- Practitioner sources — the sources prompt asks the agent to look for people who have done it themselves; trainer can pre-curate a reading list for common challenge types if the cohort is time-pressed.
 
 **Philosophy callout (sparing):**
 - Belief #2 — act on the future — lands implicitly: the challenge the participant brings is the future they're already acting on. Not named in body.
 
+**One exercise, one sources prompt (Antti, 2027-01-01).** Naming the challenge is step 1 here, not a page of its own, and one prompt finds, agrees and saves the sources. "Agent seeks, student can steer": the agent searches before it asks, so the learner never lists by hand what the agent can look up.
+
 **Deferred facilitator notes:**
-- Watch-fors: participant picks a challenge too broad ("digital transformation") — redirect to one concrete decision; too few sources make it through curation — fallback is to let Claude propose public-web substitutes; connector sign-in issues (live support via Slack/Teams during delivery, not in the student's read); Claude fires all three Phase 2 questions at once (tell the participant to answer in order — not a real break); Phase 3 "it got longer not sharper" failure mode; Phase 3 source-hunt running long (cap at 3 minutes — imperfect sources are fine, the integration is the lesson); Close "put it to work" question too vague (push back: "that's a topic, not a decision — what's the question you'd actually answer for your CEO?").
-- Decision points: if a cohort is uniformly short on internal-wiki access, pivot Phase 1 curation to OneDrive + internet-only — still teaches the move.
+- Challenge watch-fors: a generic brief ("improve sales performance") → redirect in the first few minutes, a 2-minute narrowing talk with the room helps; something already decided → a low-energy post-mortem, push for something still open. One-sentence test: if they can't state the challenge in one sentence, the brief isn't ready. No live challenge at all (rare) → a teammate's challenge they're close to, or a live org-wide decision the cohort can discuss.
+- Watch-fors: participant picks a challenge too broad ("digital transformation") — redirect to one concrete decision; too few sources make the list — ask the agent for public-web substitutes; connector sign-in issues (live support via Slack/Teams during delivery, not in the student's read); Claude fires all three Phase 2 questions at once (tell the participant to answer in order — not a real break); Phase 3 "it got longer not sharper" failure mode; Phase 3 source-hunt running long (cap at 3 minutes — imperfect sources are fine, the integration is the lesson); Close "put it to work" question too vague (push back: "that's a topic, not a decision — what's the question you'd actually answer for your CEO?").
+- Decision points: if a cohort is uniformly short on internal-wiki access, point the sources prompt at OneDrive + the web only — still teaches the move.
 - Claude Code project setup verification belongs in prework, not here.
 
-**View summary:** You build a folder of curated notes and sources that the agent reads before answering, then watch it compile claims grounded in your world rather than the open internet. The artifact is a memory that persists between sessions and sharpens each run.
+**View summary:** You pin one live challenge, then build a folder of sources and notes the agent reads before answering. Every claim it makes is grounded in your world rather than the open internet. The artifact is a memory that persists between sessions and sharpens each run.

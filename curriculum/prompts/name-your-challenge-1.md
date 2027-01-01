@@ -2,7 +2,7 @@
 key: name-your-challenge-1
 dest: Claude Code
 runtime: any
-origin: exercises/name-your-challenge
+origin: exercises/build-your-challenge-memory
 produces:
   - id: challenge-md
     location: ./challenge.md

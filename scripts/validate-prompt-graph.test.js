@@ -115,8 +115,8 @@ test('live Agents 101 graph declares the load-bearing prompt handoffs', () => {
   const registry = loadRegistry();
   const edges = [
     ['personal-site-with-guardrails-2', 'm1-site', 'prompt:personal-site-with-guardrails-1'],
-    ['name-your-challenge-2', 'challenge-md', 'prompt:name-your-challenge-1'],
-    ['build-your-challenge-memory-3', 'challenge-sources', 'prompt:build-your-challenge-memory-2'],
+    ['build-your-challenge-memory-1', 'challenge-md', 'prompt:name-your-challenge-1'],
+    ['build-your-challenge-memory-3', 'challenge-sources', 'prompt:build-your-challenge-memory-1'],
     ['name-your-crux-2', 'crux-md', 'prompt:name-your-crux-1'],
     ['three-retrievers-one-curator-1', 'crux-md', 'prompt:name-your-crux-2'],
     ['author-security-skill-2', 'policy-report-raw', 'prompt:author-security-skill-1'],
@@ -157,9 +157,9 @@ for (const profileKey of A101Runtimes.PROFILE_ORDER) {
     ).length;
     const result = validate('agents-101', { profileKey });
     assert.equal(result.profile, profileKey);
-    assert.equal(result.orderCount, 96);
+    assert.equal(result.orderCount, 94);
     assert.equal(result.activeCount, expectedActive);
-    assert.equal(result.activeCount, 90);
+    assert.equal(result.activeCount, 88);
     assert.deepEqual(
       result.findings.filter((finding) => finding.severity === 'error'),
       []

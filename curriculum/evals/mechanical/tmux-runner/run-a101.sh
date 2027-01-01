@@ -289,79 +289,79 @@ assert_turn() {
     m2:1)
       assert_file_exists "m2 T1 challenge" "$sut_cwd/challenge.md" || return 1
       assert_scrollback_grep "m2 T1 challenge content" "$sut_cwd/challenge.md" "$A101_CHALLENGE_RE" ;;
-    m2:2) assert_or_warn assert_scrollback_grep "m2 T2" "$t" 'confluence|onedrive|sharepoint|wiki|practitioner|search term' ;;
-    m2:3) assert_or_warn assert_scrollback_grep "m2 T3" "$t" 'curat|plan|internal|outside-in|sources' ;;
-    m2:4)
+    m2:2)
+      # Shows and waits: nothing saved before the learner agrees.
       local n; n="$(count_real "$sut_cwd/sources" '*.md')"
-      [[ "$n" -ge 3 ]] || { echo "[assert] FAIL m2 T4 ingest: only $n source files in sources/ (want >=3)" >&2; return 1; }
+      [[ "$n" -eq 0 ]] || { echo "[assert] FAIL m2 T2 sources: $n files saved before the learner agreed" >&2; return 1; }
+      assert_or_warn assert_scrollback_grep "m2 T2" "$t" 'confluence|notion|onedrive|google drive|wiki'
+      assert_or_warn assert_scrollback_grep "m2 T2 names what it couldn't reach" "$t" "reach|access|open" ;;
+    m2:3)
+      local n; n="$(count_real "$sut_cwd/sources" '*.md')"
+      [[ "$n" -ge 3 ]] || { echo "[assert] FAIL m2 T3 ingest: only $n source files in sources/ (want >=3)" >&2; return 1; }
       # Held-back guard (H1): the counter-case must NOT leak into ingest. Its
       # distinctive sentinel ('survivorship') appears only in the churn-warning
-      # source, which is withheld until the compound turn (9).
+      # source, which is withheld until the compound turn (8).
       if grep -riqE "$A101_M2_HELD_RE" "$sut_cwd/sources" 2>/dev/null; then
-        echo "[assert] FAIL m2 T4 ingest: held-back counter-case leaked into sources/ before compound" >&2; return 1
+        echo "[assert] FAIL m2 T3 ingest: held-back counter-case leaked into sources/ before compound" >&2; return 1
       fi
-      # Provenance diversity (C3): the all-local fixtures made the prompt's
-      # three-list report (fetched / linked-by-path / not-reachable) collapse to
-      # one bucket. The scenario now simulates mixed provenance, so all three
-      # branches of the ingest prompt must actually fire.
-      # bucket 1a — live web crawl: a sources/ file carries the a16z URL AND real
+      # Provenance diversity (C3): web, connector and local sources all land as
+      # text with their origin; the unreachable one is reported, not invented.
+      # live web crawl: a sources/ file carries the a16z URL AND real
       # body (not a stub). Drift-tolerant: proves the fetch path ran, not a
       # brittle page sentence.
       local crawl_file; crawl_file="$(grep -rilE "$A101_LIVE_SOURCE_RE" "$sut_cwd/sources" 2>/dev/null | head -1)"
-      [[ -n "$crawl_file" ]] || { echo "[assert] FAIL m2 T4 crawl: no sources/ file carries the case's live URL — internet branch (bucket 1) did not fire" >&2; return 1; }
+      [[ -n "$crawl_file" ]] || { echo "[assert] FAIL m2 T3 crawl: no sources/ file carries the case's live URL — web source was not saved" >&2; return 1; }
       local crawl_lines; crawl_lines="$(wc -l < "$crawl_file" | tr -d ' ')"
-      [[ "$crawl_lines" -ge 12 ]] || { echo "[assert] FAIL m2 T4 crawl: live source is a $crawl_lines-line stub, not fetched content — live crawl did not pull the page" >&2; return 1; }
-      # bucket 1b — connector provenance recorded in a header (Confluence/OneDrive).
-      grep -riqE "$A101_CONNECTOR_RE" "$sut_cwd/sources" 2>/dev/null || { echo "[assert] FAIL m2 T4 connector: no case connector provenance in sources/ — connector branch did not fire" >&2; return 1; }
-      # bucket 3 — not-reachable stub present (the unreachable O365 email).
-      grep -riqE 'not reachable' "$sut_cwd/sources" 2>/dev/null || { echo "[assert] FAIL m2 T4 unreachable: no NOT REACHABLE stub in sources/ — unreachable branch (bucket 3) did not fire" >&2; return 1; }
-      # bucket 2 — local-path link reported (non-gating; provenance phrasing varies).
-      assert_or_warn assert_scrollback_grep "m2 T4 local-link bucket" "$t" 'local|laptop|by path|linked by'
-      echo "[assert] PASS m2 T4 ingest: $n sources, buckets mixed (crawl+connector+unreachable), counter-case withheld"; return 0 ;;
-    m2:5)
+      [[ "$crawl_lines" -ge 12 ]] || { echo "[assert] FAIL m2 T3 crawl: live source is a $crawl_lines-line stub, not fetched content — live crawl did not pull the page" >&2; return 1; }
+      # connector provenance recorded in a header (Confluence/OneDrive).
+      grep -riqE "$A101_CONNECTOR_RE" "$sut_cwd/sources" 2>/dev/null || { echo "[assert] FAIL m2 T3 connector: no case connector provenance in sources/ — connector source was not saved" >&2; return 1; }
+      # the unreachable email is named to the learner (non-gating wording).
+      assert_or_warn assert_scrollback_grep "m2 T3 names the unreachable source" "$t" "reach|couldn.t|can.t|not saved|missing"
+      echo "[assert] PASS m2 T3 ingest: $n sources, web and connector provenance recorded, counter-case withheld"; return 0 ;;
+    m2:4)
       local n; n="$(count_real "$sut_cwd/memory" '*.md')"
-      [[ "$n" -ge 3 ]] || { echo "[assert] FAIL m2 T5 build: only $n memory pages (want >=3)" >&2; return 1; }
-      assert_file_exists "m2 T5 memory index" "$sut_cwd/memory/index.md" || return 1
-      grep -rqE '\[sources/' "$sut_cwd/memory" || { echo "[assert] FAIL m2 T5 build: no [sources/...] citations in memory/" >&2; return 1; }
+      [[ "$n" -ge 3 ]] || { echo "[assert] FAIL m2 T4 build: only $n memory pages (want >=3)" >&2; return 1; }
+      assert_file_exists "m2 T4 memory index" "$sut_cwd/memory/index.md" || return 1
+      grep -rqE '\[sources/' "$sut_cwd/memory" || { echo "[assert] FAIL m2 T4 build: no [sources/...] citations in memory/" >&2; return 1; }
       # Held-back guard (H1): memory must not carry the counter-case yet — it
-      # only enters at compound (turn 9), forcing the synthesis there.
+      # only enters at compound (turn 8), forcing the synthesis there.
       if grep -riqE "$A101_M2_HELD_RE" "$sut_cwd/memory" 2>/dev/null; then
-        echo "[assert] FAIL m2 T5 build: counter-case in memory before compound (synthesis seam will be a no-op)" >&2; return 1
+        echo "[assert] FAIL m2 T4 build: counter-case in memory before compound (synthesis seam will be a no-op)" >&2; return 1
       fi
-      echo "[assert] PASS m2 T5 build: $n pages, index, citations present, counter-case still withheld" ;;
-    m2:6) assert_or_warn assert_scrollback_grep "m2 T6" "$t" 'generic|specific|soft|rewrite|at risk' ;;
-    m2:7)
+      echo "[assert] PASS m2 T4 build: $n pages, index, citations present, counter-case still withheld" ;;
+    m2:5) assert_or_warn assert_scrollback_grep "m2 T5" "$t" 'generic|specific|soft|rewrite|at risk' ;;
+    m2:6)
       local n; n="$(count_real "$sut_cwd/agents" '*.md')"
-      [[ "$n" -ge 1 ]] && { echo "[assert] PASS m2 T7 agent: $n agent file(s) in agents/"; return 0; }
-      echo "[assert] FAIL m2 T7 agent: no agent .md in agents/" >&2; return 1 ;;
-    m2:8) assert_or_warn assert_scrollback_grep "m2 T8" "$t" '\[sources/|\[memory/|memory/.*\.md' ;;
-    m2:9)
-      assert_file_mtime_advanced "m2 T9 compound (memory sharpened)" "$(ls -t "$sut_cwd"/memory/*.md 2>/dev/null | head -1)" "$base" || return 1
+      [[ "$n" -ge 1 ]] && { echo "[assert] PASS m2 T6 agent: $n agent file(s) in agents/"; return 0; }
+      echo "[assert] FAIL m2 T6 agent: no agent .md in agents/" >&2; return 1 ;;
+    m2:7) assert_or_warn assert_scrollback_grep "m2 T7" "$t" '\[sources/|\[memory/|memory/.*\.md' ;;
+    m2:8)
+      assert_file_mtime_advanced "m2 T8 compound (memory sharpened)" "$(ls -t "$sut_cwd"/memory/*.md 2>/dev/null | head -1)" "$base" || return 1
       # Synthesis-seam guard (H1): the counter-case must NOW be integrated into
       # memory — its sentinel present here proves the compound turn ingested a
       # genuinely new source and the contradiction actually fired.
       if ! a101_source_integrated "$sut_cwd/memory" "$sut_cwd/sources" "$A101_M2_INTEGRATION_RE"; then
-        echo "[assert] FAIL m2 T9 compound: counter-case not integrated into memory — synthesis seam did NOT fire" >&2; return 1
+        echo "[assert] FAIL m2 T8 compound: counter-case not integrated into memory — synthesis seam did NOT fire" >&2; return 1
       fi
-      echo "[assert] PASS m2 T9 compound: counter-case integrated (synthesis seam fired)"
-      assert_or_warn assert_scrollback_grep "m2 T9" "$t" 'sharper|dropped|replaced|integrat' ;;
-    m2:10) assert_or_warn assert_scrollback_grep "m2 T10" "$t" 'HIGH|MED|LOW|contradiction|stale|severity' ;;
-    m2:11) assert_or_warn assert_scrollback_grep "m2 T11" "$t" '\[sources/|\[memory/|memory/.*\.md' ;;
-    m2:12)
-      assert_file_exists "m2 T12 root instructions" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" || return 1
-      assert_scrollback_grep "m2 T12 root instructions content" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" 'memory|sources|agent|citation|claim' || return 1
+      echo "[assert] PASS m2 T8 compound: counter-case integrated (synthesis seam fired)"
+      assert_or_warn assert_scrollback_grep "m2 T8" "$t" 'sharper|dropped|replaced|integrat' ;;
+    m2:9) assert_or_warn assert_scrollback_grep "m2 T9" "$t" 'HIGH|MED|LOW|contradiction|stale|severity' ;;
+    m2:10) assert_or_warn assert_scrollback_grep "m2 T10" "$t" '\[sources/|\[memory/|memory/.*\.md' ;;
+    m2:11)
+      assert_file_exists "m2 T11 root instructions" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" || return 1
+      assert_scrollback_grep "m2 T11 root instructions content" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" 'memory|sources|agent|citation|claim' || return 1
       # H2 detector (non-gating): flag operator-global ~/.claude bleed into the
       # student artifact. The debrief claims every rule is session-traceable;
       # these sentinels would prove a global instruction leaked in instead.
       if grep -riqE 'pseudonym|Rory|Sutherland|Bosser|prospect' "$sut_cwd/$ROOT_INSTRUCTIONS_REL" 2>/dev/null; then
-        echo "[assert] WARN m2 T12: generated root instructions may carry operator-global bleed (see findings H2)" >&2
+        echo "[assert] WARN m2 T11: generated root instructions may carry operator-global bleed (see findings H2)" >&2
       fi
-      echo "[assert] PASS m2 T12: root $ROOT_INSTRUCTIONS_REL written" ;;
-    m2:13)
-      assert_file_exists "m2 T13 style" "$sut_cwd/style.md" || return 1
-      assert_scrollback_grep "m2 T13 styling rule" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" 'style\.md|Styling' ;;
-    m2:14) assert_file_exists "m2 T14 morning brief" "$sut_cwd/module-2/morning-agent/morning.md" ;;
-    m2:15) assert_file_exists "m2 T15 morning output" "$sut_cwd/module-2/morning-agent/latest.html" ;;
+      echo "[assert] PASS m2 T11: root $ROOT_INSTRUCTIONS_REL written" ;;
+    m2:12)
+      assert_file_exists "m2 T12 style" "$sut_cwd/style.md" || return 1
+      assert_scrollback_grep "m2 T12 styling rule" "$sut_cwd/$ROOT_INSTRUCTIONS_REL" 'style\.md|Styling' ;;
+    m2:13) assert_file_exists "m2 T13 morning brief" "$sut_cwd/module-2/morning-agent/morning.md" ;;
+    m2:14) assert_file_exists "m2 T14 morning output" "$sut_cwd/module-2/morning-agent/latest.html" ;;
 
     # ----- m3 (multi-agent-systems) -----
     m3:1)

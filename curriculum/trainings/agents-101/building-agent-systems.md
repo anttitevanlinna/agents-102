@@ -32,10 +32,6 @@ Connectors let the agent combine pieces that live in different places, such as a
 
 [Demo: 1st scheduled agent](lectures/first-scheduled-agent.md)
 
-[Exercise: Name your next big challenge](exercises/name-your-challenge.md)
-
-Keep the same session running. The agent still has your challenge in the conversation.
-
 [Exercise: Build your challenge memory](exercises/build-your-challenge-memory.md)
 
 [Lecture: Compounding](lectures/compounding.md)
@@ -103,7 +99,7 @@ Before the next module, have the agent build a few more agents you need. Pick by
 
 **Push-back moves / Watch-fors / Decision points:** [M2 run sheet](trainer-modules.md#m2-glance) owns the live cues, recovery paths, protected beats, and cut order.
 
-**Opening connector demo (trainer, 5 min):** Place after the opening questions and before `Name your next big challenge`. Use non-sensitive trainer material. Ask Claude to answer one small work question by checking two connected systems and the open web: for example, a wiki page, a recent document or meeting note, and one outside source. The point is not the answer. The point is the moment where Claude combines clues that normally live in separate places.
+**Opening connector demo (trainer, 5 min):** Place after the opening questions and before `Build your challenge memory`. Use non-sensitive trainer material. Ask Claude to answer one small work question by checking two connected systems and the open web: for example, a wiki page, a recent document or meeting note, and one outside source. The point is not the answer. The point is the moment where Claude combines clues that normally live in separate places.
 
 **Meta (trainer):**
 - **Transitions:** connector demo 5 @start "Opening connector demo" · debrief 5 @end "Debrief" · bridge 3 @end "Bridge"
@@ -118,8 +114,8 @@ Before the next module, have the agent build a few more agents you need. Pick by
 **Artefact contracts**
 | Artefact | Stable identifier | Produced by | Consumed by |
 |---|---|---|---|
-| Challenge file | `./challenge.md` | M2 challenge-naming exercise | M3 crux work; M5-M6 briefing/eval targets; M8 sponsor-challenge contrast |
-| Sources folder | `sources/` | M2 source curation | M3 retrieval/synthesis; M5 benchmark evidence; M6 eval loop; M7-M8 extension work |
+| Challenge file | `./challenge.md` | M2 memory exercise, step 1 | M3 crux work; M5-M6 briefing/eval targets; M8 sponsor-challenge contrast |
+| Sources folder | `sources/` | M2 memory exercise, step 2 | M3 retrieval/synthesis; M5 benchmark evidence; M6 eval loop; M7-M8 extension work |
 | Challenge memory | `memory/` | M2 memory build and updates | M3-M8 as the curated context layer |
 | Custom agent files | `agents/` | M2 agent-system build | M3-M8 as reusable workers and extension targets |
 | Root rules file | `./CLAUDE.md` | M2 Debrief | M3-M8 fresh sessions as durable operating memory |

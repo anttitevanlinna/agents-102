@@ -62,11 +62,11 @@ Read Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf55591489
 
 **Time:** 37 minutes. 5 to choose the challenge, 5 to check connectors, 15 for the plan-mode primer, 2 for the readiness note, 10 for Karpathy.
 
-**Role in Module 2:** Lightweight prework designed to survive being skipped. The challenge-naming lives in the main session, not prework (`name-your-challenge.md`, first 15 min of Module 2): students skip prework, and Module 2 Phase 1 stalls for anyone who arrives without a pinned challenge. Connector verification and plan-mode primer stay in prework — they're *useful* before class but not load-bearing if missed (fallback: facilitator triages connector issues live, Code gets a 60-second plan-mode primer and Cowork gets the prompt-level simulation in Phase 1).
+**Role in Module 2:** Lightweight prework designed to survive being skipped. The challenge-naming lives in the main session, not prework (`build-your-challenge-memory.md`, step 1): students skip prework, and Module 2 Phase 1 stalls for anyone who arrives without a pinned challenge. Connector verification and plan-mode primer stay in prework — they're *useful* before class but not load-bearing if missed (fallback: facilitator triages connector issues live, Code gets a 60-second plan-mode primer and Cowork gets the prompt-level simulation in Phase 1).
 
 **Dependencies:**
 - Claude Code installed, training directory created (training prework Step 0).
 
 **Watch-fors:**
-- A student who arrives without any challenge in mind — fallback in `name-your-challenge.md` maintainer notes (assign a teammate's challenge, or a live org-wide decision).
+- A student who arrives without any challenge in mind — fallback in `build-your-challenge-memory.md` maintainer notes (assign a teammate's challenge, or a live org-wide decision).
 - A student whose connectors didn't sign in — facilitator triages in the first five minutes of Module 2.

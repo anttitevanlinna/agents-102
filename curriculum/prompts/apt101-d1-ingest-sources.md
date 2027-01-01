@@ -1,11 +1,11 @@
 ---
-key: build-your-challenge-memory-2
+key: apt101-d1-ingest-sources
 dest: Claude Code
 runtime: any
-origin: exercises/build-your-challenge-memory
+origin: exercises/apt101-build-your-product-memory
 requires:
   - id: curation-plan
-    source: prompt:build-your-challenge-memory-1
+    source: prompt:apt101-d1-curate-sources
 produces:
   - id: challenge-sources
     location: sources/

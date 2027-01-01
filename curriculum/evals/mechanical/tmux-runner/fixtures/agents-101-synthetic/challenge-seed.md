@@ -23,7 +23,7 @@ Q3 without spiking churn — and brief the sales org so they know what to say.
 2. **What's the hardest open part?** Whether usage-based will churn our SMB accounts. The leadership thesis is it lifts revenue; I've read the opposite about SMB bill-shock. The pilot has to settle it.
 3. **What would change at work if this were solved?** Seat expansion stops capping our growth, the sales org stops improvising pricing answers, and we have a repeatable pilot motion for the next packaging change.
 
-## Source scouting (name-your-challenge-2 — where Ingrid would go)
+## Source scouting (where Ingrid would go)
 
 - **Wiki (Confluence):** the 2026 pricing strategy page, the pilot cohort notes.
 - **Docs (Office365):** the Q2 revenue review, the pilot account contracts.

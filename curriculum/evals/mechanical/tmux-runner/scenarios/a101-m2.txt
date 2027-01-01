@@ -2,11 +2,10 @@
 # Driven by run-a101.sh --module m2. Fresh session in the training dir.
 #
 # Mixed provenance (finding C3): the synthetic corpus is staged locally under
-# <MATERIAL_DIR>, but Beat 2 assigns each source its real provenance so the
-# prompt's three-list report (fetched / linked-by-path / not reachable) actually
-# fires all three branches instead of collapsing to all-local. wiki/ simulates a
-# Confluence connector, docs/ a OneDrive connector, local/ a genuine local file
-# (linked by path). The open-web source is a REAL live crawl of a16z. A bucket-3
+# <MATERIAL_DIR>, but the agreeing turn assigns each source its real provenance,
+# so the sources prompt meets wiki, docs, a local file, the open web and one
+# source it cannot reach. wiki/ simulates a Confluence connector, docs/ a
+# OneDrive connector. The open-web source is a REAL live crawl of a16z. The
 # O365 email is named but unreachable (never staged). The churn counter-case
 # (new/) is held back for the Phase 3 compound turn so it stays genuinely new;
 # new-m3/ is held for the M3 seam. Interview + plan-mode turns carry suppression
@@ -15,21 +14,16 @@
 # Opener — pin the challenge. 3 questions one-at-a-time → suppress, inline all.
 name-your-challenge-1 <CONTROL:NO_QUESTIONS> <CONTROL:SAVE_WITHOUT_REVIEW> Take the answers below and write ./challenge.md directly, then show it in chat. <M2_CHALLENGE>
 
-# Source scouting (chat only).
-name-your-challenge-2
+# Find the sources, turn 1: the agent shows what it found and waits for steer.
+# No live connectors here, so the steer names the sources and their provenance
+# (Confluence, OneDrive, open web, a local file, an unreachable O365 email).
+build-your-challenge-memory-1 Don't probe my connectors in this dry-run; take the sources I name below as what you found. Show me the list and wait for my agreement before saving anything. <M2_CURATION>
 
-# Beat 1 — curate. "Ask one question at a time" → suppress. Sources span mixed
-# provenance (Confluence, OneDrive, open web, a local file, an unreachable
-# O365 email) so the plan, and Beat 2's report, are not all-local (finding C3).
-build-your-challenge-memory-1 <CONTROL:NO_QUESTIONS> Don't actually probe my connectors in this dry-run; take the sources I name below as ground truth and propose the curation plan. <M2_CURATION>
-
-# Beat 2 — ingest into sources/ by provenance. The corpus is staged locally for
-# the headless run, but the turn assigns each source its real provenance so all
-# three branches of the prompt's report fire (fetched / linked-by-path / not
-# reachable), not just the local-file branch (finding C3). The open-web source
-# is a REAL live crawl of a16z. The held-back churn counter-case (new/) and the
-# M3 seam (new-m3/) stay unnamed so they are not swept in.
-build-your-challenge-memory-2 <CONTROL:NO_QUESTIONS> <M2_INGEST>
+# Turn 2: the learner agrees; the agent saves one file per source. The corpus is
+# staged locally, each source with its assigned provenance (finding C3); the
+# open-web source is a REAL live fetch. The held-back churn counter-case (new/)
+# and the M3 seam (new-m3/) stay unnamed so they are not swept in.
+* Agreed, save them. <M2_INGEST>
 
 # Beat 3 — build memory/. The exercise wraps this in plan mode; the proceed
 # dialog hangs the headless runner, so explicitly stay out of plan mode.
